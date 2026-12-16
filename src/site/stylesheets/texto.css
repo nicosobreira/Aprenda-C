@@ -17,5 +17,6 @@
 
 .md-typeset p code,
 .md-typeset li code {
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  word-break: normal;
 }

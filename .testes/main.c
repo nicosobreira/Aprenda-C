@@ -1,23 +1,29 @@
+#include <stdbool.h>
 #include <stdio.h>
 
 int main(void)
 {
-    double taxa = 0.1;
+    int valor = 22;
+    int idades[5] = {60, 18, 22, 34, 22};
 
-    double arrecadado = 1000.0;
-    double meta = arrecadado * 2.0;
-
-    int meses = 0;
-
-    while (arrecadado < meta)
+    bool achou = false;
+    for (int i = 0; i < 5; i++)
     {
-        arrecadado = arrecadado * (1.0 + taxa);
-        meses = meses + 1;
-
-        printf("Mês %d: R$ %.2f\n", meses, arrecadado);
+        if (idades[i] == valor)
+        {
+            achou = true;
+            break;
+        }
     }
 
-    printf("Demorou %d meses para dobrar!\n", meses);
+    if (achou)
+    {
+        printf("Sim");
+    }
+    else
+    {
+        printf("Não");
+    }
 
     return 0;
 }

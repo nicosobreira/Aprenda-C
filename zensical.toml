@@ -39,10 +39,11 @@ nav = [
 ]
 
 extra_javascript = [
-  "javascripts/admonitions.js",
-  "javascripts/katex.js",
   "https://unpkg.com/katex@0/dist/katex.min.js",
   "https://unpkg.com/katex@0/dist/contrib/auto-render.min.js",
+  "javascripts/admonitions.js",
+  "javascripts/katex.js",
+  "javascripts/tempo-leitura.js",
 ]
 extra_css = [
   "https://unpkg.com/katex@0/dist/katex.min.css",
@@ -101,7 +102,7 @@ permalink = true
 
 [project.markdown_extensions.pymdownx.snippets]
 auto_append = [
-    "includes/abbreviations.md",
+  "src/includes/abbreviations.md",
 ]
 
 [project.markdown_extensions.pymdownx.arithmatex]

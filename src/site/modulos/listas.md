@@ -1,12 +1,12 @@
-# Listas
+# Arrays
 
 <!-- TODO: Mudar o nome dessa módulo para `Arrays`. Deixar claro que um array é uma lista com valores **finitos** e que não pode aumentar. -->
 
-Até agora, quando precisávamos armazenar informações, criamos variáveis _individuais_ para cada dado: uma variável para a idade, outra para a nota de uma prova ou para o saldo de uma conta. Mas pense em uma situação em que tenhamos que **agrupar valores do mesmo tipo**, como na hora de calcular a **média de temperatura** nos dias úteis da **semana** e notas de um aluno, como faríamos isso? Nesse módulo veremos o conceito de **listas** (formalmente chamadas de **arrays** ou **vetores**), que vai nos possibilitar agrupar vários valores do mesmo tipo.
+Até agora, quando precisávamos armazenar informações, criamos variáveis _individuais_ para cada dado: uma variável para a idade, outra para a nota de uma prova ou para o saldo de uma conta. Mas pense em uma situação em que tenhamos que **agrupar valores do mesmo tipo**, como na hora de calcular a **média de temperatura** nos dias úteis da **semana** ou a média das notas de uma sala, como faríamos isso? Nesse módulo veremos os **arrays** (também chamados de **vetores**), que nos possibilitam **agrupar vários valores do mesmo tipo em um único nome**.
 
 ## O Problema
 
-Pensando no que vimos até agora, poderíamos criar 5 variáveis para armazenar a temperatura, depois somamos as temperaturas e dividimos por `5`:
+Vamos pensar no problema de calcular a média da temperatura nos dias úteis na semana. Com o que vimos até agora, criamos 5 variáveis para armazenar as temperaturas ao longo dos dias e calculamos a média ao final:
 
 ```c
 #include <stdio.h>
@@ -29,7 +29,7 @@ int main(void)
 
 > Ufa! Cansei os dedos de tanto digitar!
 
-O tamanho do código é um problema, mas o mais importante é não conseguir expandir o cálculo da média para mais dias (como aumentar para 7 ou 30) de maneira simples.
+O tamanho do código é um problema, mas o mais importante é não conseguir **expandir o cálculo da média para mais dias** - como aumentar para 7 ou 30 - de maneira simples.
 
 A seguir, veremos como as listas são declaradas e como as usamos para resolver esse problema.
 
@@ -41,41 +41,35 @@ Para declarar uma lista em C, informamos o **tipo** dos elementos, o **nome** da
 double temperaturas[5];
 ```
 
-A linha acima reserva **espaço na memória** para guardar exatamente 5 números do tipo `double`.
+A declaração acima reserva _espaço na memória_ para guardar exatamente 5 números do tipo `#!c double` na variável `temperaturas`. Já a declaração abaixo guarda 10 valores do tipo `#!c int` na variável `idades`:
+
+```c
+int idades[10];
+```
 
 ### Acessando os Elementos pelo Índice
 
-Cada posição dentro de uma lista é identificada por um número chamado de **índice**. Em C (e na maioria das linguagens de programação), os índices das listas **sempre começam no número 0**.
+Cada posição dentro de uma lista é identificada por um número chamado de **índice**. Em C (e na maioria das linguagens de programação), os índices das listas **sempre começam no número 0**. Se declaramos uma lista com 3 elementos, os seus índices válidos serão: `0`, `1`, `2` (**não teremos um índice `3`**).
 
-Se declaramos uma lista com 3 elementos, os seus índices válidos serão: `0`, `1`, `2` (**não teremos um índice `3`**).
+Podemos **alterar** o valor de índice `1` (posição 2) da lista `temperaturas` da seguinte forma:
 
-Para ler ou alterar o valor de uma posição específica, usamos o nome da variável seguido do índice entre colchetes. Veja uma solução para uma versão menor do problema:
+```c hl_lines="3"
+double temperaturas[5];
 
-```c
-#include <stdio.h>
-
-int main(void)
-{
-    // Declaração
-    double temperaturas[3];
-
-    // Alteração
-    temperaturas[0] = 20.0;
-    temperaturas[1] = 21.0;
-    temperaturas[2] = 22.0;
-
-    // Leitura
-    double media = (temperaturas[0] + temperaturas[1] + temperaturas[2]) / 3.0;
-
-    printf("A média da temperatura em 3 dias foi %f°C\n", media);
-
-    return 0;
-}
+temperaturas[1] = 21.0;
 ```
 
-Abaixo do comentário `Declaração` declaramos uma lista do tipo `double` chamada `temperaturas`, que possui 3 elementos. A seguir alteramos cada elemento dessa lista, usando o `=` para atribuir valores aos elementos. Depois acessamos cada valor para calcular a média.
+Já para **ler** esse mesmo valor fazemos:
 
-Agora reescrevendo o problema original:
+```c hl_lines="5"
+double temperaturas[5];
+
+temperaturas[1] = 21.0;
+
+printf("A temperatura do 2º dia foi: %gºC\n", temperaturas[1]);
+```
+
+Agora reescrevendo no problema:
 
 ```c
 #include <stdio.h>
@@ -92,41 +86,74 @@ int main(void)
 
     double media = (temperaturas[0] + temperaturas[1] + temperaturas[2] + temperaturas[3] + temperaturas[4]) / 5.0;
 
-    printf("A média de temperatura é %f°C\n", media);
+    printf("A média de temperatura é %g°C\n", media);
 
     return 0;
 }
 ```
 
-O código ainda possui os mesmos problemas. Primeiro, vamos resolver as atribuições, depois as leituras.
+O mais estranho é que a linguagem C **não verifica** se um índice está dentro do array. Olhe a saída do `gcc` com e sem as flags de aviso no código a seguir, que altera e lê o valor de índice `9` mas não mostra nada:
+
+```c title="Código"
+#include <stdio.h>
+
+int main(void)
+{
+    int idades[3];
+
+    idades[9] = 18;
+
+    printf("A décima idade não existe, mas seu valor é: %d\n", idades[9]);
+
+    return 0;
+}
+```
+
+=== "Com flags de aviso"
+
+    ```console title="Compilação"
+    $ gcc -Wall -Wextra -o main main.c
+    $ ./main
+    A décima idade não existe, mas seu valor é: 18
+    ```
+
+=== "Sem as flags"
+
+    ```console title="Compilação"
+    $ gcc -o main main.c
+    $ ./main
+    A décima idade não existe, mas seu valor é: 18
+    ```
+
+Essa é uma particulariedade do **compilador** - o erro está no código, é só o `gcc` que não o "vê". Mais para frente veremos como contornar essa limitação.
 
 ## Inicialização
 
 Assim como variáveis normais, se você declarar uma lista e não atribuir valores aos seus elementos, ela conterá **valores aleatórios** (o "lixo de memória").
 
-Podemos inicializar uma lista no momento de sua declaração usando chaves (`{}`):
+Podemos inicializar os elementos um por um (como vimos na seção acima) ou todos juntos no momento da declaração da lista, usando da seguinte sintaxe.
 
 ```c
 double temperaturas[3] = {20.0, 21.0, 22.0};
 ```
 
-Se você quiser inicializar **todos os elementos com o valor zero**, pode usar o seguinte atalho:
+Também é possível inicializar **todos os elementos com zero**, com o seguinte atalho:
 
 ```c
-double temperaturas[5] = {0};
+int idades[5] = {0};
 ```
 
-> Quando você fornece menos valores do que o tamanho total da lista, o compilador preenche automaticamente as posições restantes com `0`.
+!!! nota
 
-Ainda é possível omitir o tamanho da lista entre `[]` ao inicializar a lista da seguinte maneira:
+    Quando você fornece menos valores do que o tamanho total da lista, o compilador preenche automaticamente as posições restantes com `0`.
+
+Ao declarar os elementos com as chaves (`{}`), é possível **omitir o tamanho** da lista entre os colchetes, já que o compilador consegue descobrir ele automaticamente:
 
 ```c
 double temperaturas[] = {20.0, 21.0, 22.0, 23.0, 24.0, 25.0, 26.0};
 ```
 
-Aqui, estamos alocando uma lista com 7 elementos.
-
-Reescrevendo o código, temos:
+Reescrevendo no problema, temos:
 
 ```c
 #include <stdio.h>
@@ -145,7 +172,7 @@ int main(void)
 
 ## Percorrendo uma Lista com `for`
 
-A verdadeira força das listas surge quando as combinamos com **estruturas de repetição**. Em vez de acessar cada posição manualmente, usamos a variável de controle do `for` loop como o **índice** da lista.
+A verdadeira força das listas surge quando as combinamos com **estruturas de repetição**. Em vez de acessar cada posição manualmente, usamos a variável de controle do `for` como o **índice** da lista.
 
 Podemos aplicar isso na hora em que calculamos a média. Veja:
 
@@ -157,10 +184,12 @@ int main(void)
     double temperaturas[3] = {20.0, 21.0, 22.0};
 
     double soma = 0;
+
     for (int i = 0; i < 3; i++)
     {
         soma += temperaturas[i];
     }
+
     double media = soma / 3.0;
 
     printf("A média de temperatura é %f°C\n", media);
@@ -169,123 +198,87 @@ int main(void)
 }
 ```
 
-Somamos os três elementos da lista `temperaturas` usando um `for` loop: declaramos uma variável chamada `i` que serve como o **í**ndice da lista; depois, verificamos se `i` é menor que 3, ou seja, o tamanho da lista; ao final, incrementamos a variável `i` por 1, avançando para o próximo índice.
+Somamos os três elementos da lista `temperaturas` usando um `#! for` loop: declaramos uma variável chamada `i` que serve como o **índice** da lista; depois, verificamos se `i` é estritamente menor que 3, ou seja, o tamanho da lista. Ao final, incrementamos a variável `i` por 1, avançando para o próximo índice.
 
-Antes de continuarmos, vamos fazer um exercício para relembrarmos a importância das constantes. Reescreva esse programa para calcular a média de temperatura para **5 dias**. Pense em quais lugares do código temos que fazer alterações e por quê.
+---
 
-<details>
-<summary>Resposta</summary>
-
-A solução é trocar os `3` por `5`, já que:
-
-1. Temos que armazenar 5 **elementos**.
-2. Temos que somar esses 5 **elementos**.
-3. A média é resultado da soma dividida pelo total de **elementos**.
+Como vimos em [Estruturas de Repetição](./repeticao.md), usamos o `#!c for` quando sabemos o número de iterações do loop e o `#!c while` quando não sabemos. No problema a seguir você deverá o `#!c while` para descobrir se um array **possui ou não** um elemento; o código inicial é esse:
 
 ```c
 #include <stdio.h>
 
 int main(void)
 {
-    double temperaturas[5] = {20.0, 21.0, 22.0, 23.0, 24.0};
+    int valor = 22;
+    int idades[5] = {60, 18, 22, 34, 22};
 
-    double soma = 0;
-    for (int i = 0; i < 5; i = i + 1)
-    {
-        soma += temperaturas[i];
-    }
-    double media = soma / 5.0;
-
-    printf("A média de temperatura é %f°C\n", media);
+    // ...
 
     return 0;
 }
 ```
 
-</details>
+Você deve criar um programa que verifique se o `valor` **existe** no array de cinco elementos chamado `idades`. A saída do programa deve ser "Sim" caso o elemento exista e "Não", caso contrário. Com as variáveis de exemplo acima a saída esperada é a seguinte:
 
-Note a repetição da palavra "elementos". Essa pequena alteração no total de elementos já pediu por uma refatoração minuciosa no código - basta esquecer de trocar o `3` pelo `5` em um lugar no código que o programa quebra. Com o que vimos até agora, a solução esperada seria declarar uma variável constante que armazena o total de elementos. Como a seguir:
-
-```c
-#include <stdio.h>
-
-int main(void)
-{
-    const int total = 7;
-    double temperaturas[total] = {20.0, 21.0, 22.0, 23.0, 24.0, 25.0, 26.0};
-
-    double soma = 0;
-    for (int i = 0; i < total; i = i + 1)
-    {
-        soma += temperaturas[i];
-    }
-    double media = soma / total;
-
-    printf("A média de temperatura é %f°C\n", media);
-
-    return 0;
-}
+```console
+$ ./achar
+Sim, o valor 22 está no índice 2 do array.
 ```
 
-Mas veja a saída do compilador:
+Percebe que só **uma** mensagem foi exibida, mesmo que 22 esteja em `idades` duas vezes.
 
-```
-$ gcc -o main main.c
-main.c: In function ‘main’:
-main.c:6:34: error: variable-sized object may not be initialized except with an empty initializer
-    6 |     double temperaturas[total] = {20.0, 21.0, 22.0, 23.0, 24.0, 25.0, 26.0};
-      |                                  ^
+Teste com os seguintes valores:
 
-```
+=== "Teste 1"
 
-É a linha da saída que contém o `error:` que nos interessa. Ela fala que "um objeto de tamanho variável talvez não seja inicializado, exceto com um inicializador vazio". Esse tal de "objeto" é a lista `temperaturas`, o "inicializador" são os valores entre as chaves (`{}`) e o "**tamanho variável**" se refere à variável `total` que passamos na declaração da lista. Esse erro nos diz que nem sempre é possível criar uma lista **com valores padrões** usando uma variável como o tamanho, **mesmo que ela seja constante**. O motivo disso ficará claro em [Adicionar Referência](). Mas a parte do "exceto com um inicializador vazio" é interessante, isso quer dizer que podemos usar uma variável como o tamanho **apenas** se **não colocarmos valores padrões**, como no código a seguir:
+    ```c
+        int valor = 22;
+        int idades[5] = {60, 18, 22, 34, 22};
+    ```
 
-```c
-#include <stdio.h>
+=== "Teste 2"
 
-int main(void)
-{
-    const int total = 7;
-    double temperaturas[total];
+    ```c
+        int valor = 18;
+        int idades[5] = {18, 22, 30, 40, 20};
+    ```
 
-    // Atribuir os 7 valores...
+=== "Teste 3"
 
-    double soma = 0;
-    for (int i = 0; i < total; i = i + 1)
-    {
-        soma += temperaturas[i];
-    }
-    double media = soma / total;
+    ```c
+        int valor = 12;
+        int idades[5] = {13, 14, 15, 16, 17};
+    ```
 
-    printf("A média de temperatura é %f°C\n", media);
+??? resposta
 
-    return 0;
-}
-```
-
-O problema é que agora temos que atribuir cada valor de temperatura nas linhas abaixo. A seguir veremos uma solução possível para esse problema, em [Inserir Referência]() veremos outra. Mas antes, devemos entender o que quer dizer "armazenar valores na memória".
+    aas
 
 ## O que acontece por debaixo dos panos?
 
-Agora que entendemos a sintaxe básica, vamos entender **como o computador gerencia uma lista na memória RAM**.
+Vimos que declarar um array "reserva espaço na memória", mas o que isso significa? Agora que entendemos a sintaxe básica dos arrays, vamos entender **como o computador organiza um**.
 
-Primeiro, vamos ver uma visão um pouco **abstrata** de como a memória funciona.
+### Onde ficam as variáveis?
 
-<!-- Entenderemos a memória de verdade no módulo [Memória](./memoria.md). -->
+O computador tem dois tipos principais de memória:
 
-### O que é memória
+- As **não voláteis** (HD e SSD), que mantêm os dados mesmo sem energia, por isso guardam fotos, vídeos e os próprios programas, como o executável que o GCC gera.
+- Já as **voláteis** (RAM) perdem os dados ao desligar o computador, pois guardam os bits em circuitos que precisam de energia constante.
 
-Pare e pense: onde os valores das variáveis ficam armazenados?
-Talvez sua resposta seja que "elas ficam na memória RAM do computador", mas o que é exatamente essa memória RAM?
+O processador lê e escreve diretamente na RAM, mas não no disco - é essa diferença que faz a memória RAM ser mais rápida. Ao executar `./main`, o sistema operacional **copia o programa do disco para a RAM**, e é lá que as variáveis vivem. Isso compensa porque a RAM é muito mais rápida para responder: o primeiro byte chega em dezenas de nanossegundos, contra dezenas de microssegundos em um SSD. Se a RAM levasse 1 segundo para responder, o SSD levaria alguns minutos.
 
-Por ora, pense na memória RAM como uma sequência de blocos bem pequenos que, juntos, formam uma grande lista (de tamanho fixo), muito parecida com a que estamos lidando. Cada bloco possui um **tamanho fixo**, que é determinado pelo _hardware_, nos computadores modernos (incluindo celulares) o mais comum é **1 byte**.
+### Blocos e endereços
 
-> Lembre-se de que **1 bit** é um valor que pode ser `0` ou `1`; **1 byte** nada mais é do que um conjunto de 8 bits.
+!!! nota
 
-Assim como as listas, cada byte possui um **endereço** único, que é literalmente um **número** usado para identificar esse byte na memória, ou seja, um **índice**. O tamanho do endereço também depende do _hardware_; você provavelmente já ouviu falar em "computadores de 32 bits" e "de 64 bits", esses 32 e 64 bits indicam o tamanho de cada endereço.
+    Lembre-se de que **1 bit** é um valor que pode ser `0` ou `1`; **1 byte** nada mais é do que um conjunto de 8 bits.
 
-Usamos o operador `&` (o "e" comercial) para ver o **endereço de memória de uma variável** da seguinte forma: `&variavel` - apenas se `variavel` já foi declarada!
-Agora, vamos exibir esse endereço de forma numérica:
+Pense na RAM como uma sequência de "blocos" bem pequenos que, juntos, formam uma grande lista. Cada bloco tem **tamanho fixo**, determinado pelo _hardware_, e nos computadores modernos ele é de **1 byte**.
+
+Assim como os elementos de um array, cada byte possui um **endereço** único - que é um **número** usado para o identificar na memória, ou seja, um **índice**. O tamanho do endereço também depende do _hardware_.
+
+Usamos o operador `#!c &` (o "e" comercial) para ver o **endereço de memória de uma variável** da seguinte forma: `#!c &variavel`.
+Para exibir esse endereço em **hexadecimal** usamos o `%p` no `#!c printf`:
 
 ```c
 #include <stdio.h>
@@ -300,23 +293,43 @@ int main(void)
 }
 ```
 
-Execute o programa várias vezes e perceberá que o valor do endereço muda constantemente, isso é devido a como o sistema operacional reserva a memória para o programa - caso nada seja inicializado, a variável vai receber o valor armazenado no endereço de memória atual.
+!!! importante "Sistema Hexadecimal"
 
-> Caso queira saber mais, pesquise por [Endereçamento Virtual](https://en-wikipedia-org.translate.goog/wiki/Virtual_address_space?_x_tr_sl=en&_x_tr_tl=pt&_x_tr_hl=pt&_x_tr_pto=tc).
+    O `%p` mostra o endereço em **hexadecimal**, e não em decimal. A saída será algo como:
 
-<!-- TODO: Melhorar esse parágrafo -->
+    ```
+    Endereço de idade: 0x7ffe4b2c1a3c
+    ```
 
-Você pode ter se assustado com o tamanho do endereço, mas pense que um computador moderno, que possui no mínimo uns 4GB de RAM (Giga ou _G_ é um prefixo que indica $10^9$ e _B_ significa bytes), tem capacidade de armazenar $4 \times 10^9$ bytes, ou seja, $4000000000$ bytes. Lembre-se de que não é apenas o seu programa que está em execução, aplicativos no fundo e até o próprio sistema operacional utilizam a RAM, favorecendo aparecer endereços maiores.
+    Em [Variáveis](./variaveis.md#bits-e-o-sistema-binário), vimos que o sistema decimal usa 10 símbolos por dígito (`0` a `9`) e o binário usa 2 (`0` e `1`). O hexadecimal usa **16 símbolos**: os dez dígitos de sempre e as letras `A` a `F`, que valem de 10 a 15.
+
+    | Decimal | Binário | Hexadecimal |
+    | :-: | :-: | :-: |
+    | 0 a 9 | `0000` a `1001` | `0` a `9` |
+    | 10 | `1010` | `A` |
+    | 11 | `1011` | `B` |
+    | 12 | `1100` | `C` |
+    | 13 | `1101` | `D` |
+    | 14 | `1110` | `E` |
+    | 15 | `1111` | `F` |
+
+    Os pesos das posições são potências de **16**, assim como eram potências de 2 no binário. O prefixo `0x` indica que o número é hexadecimal, e não faz parte do valor: sem ele, `10` seria dez, e `0x10` vale $1 \times 16 + 0 = 16$.
+
+    **Por que usar hexadecimal para endereços?** Porque cada dígito hexadecimal corresponde a exatamente **4 bits**, então um byte (8 bits) são sempre **2 dígitos**. A conversão com o binário é direta, sem nenhuma conta. Lembra do `0100 0011`, que vale 67? Separando em grupos de 4 bits, temos `0100` = `4` e `0011` = `3`, ou seja, `0x43`. Conferindo: $4 \times 16 + 3 = 67$.
+
+    Escrever um endereço de 64 bits em binário exigiria 64 dígitos, e em hexadecimal bastam 16 (o `printf` omite os zeros à esquerda, por isso o nosso tem menos). É um jeito compacto de escrever bits, sem perder a ligação com eles.
+
+Execute o programa várias vezes e perceberá que o valor do endereço muda constantemente; isso é devido a como o sistema operacional reserva a memória para o programa - caso nada seja inicializado, a variável vai receber um valor aleatório sem nenhuma conexão com o valor que estava antes no mesmo endereço; esse é o lixo de memória.
 
 ### Alocação Contígua na Memória
 
-Quando você declara `double temperaturas[5];`, o compilador não espalha esses 5 números em lugares aleatórios da memória. Ele reserva 40 **bytes contíguos (lado a lado)** na memória RAM - isso mesmo: 40!
+Quando você declara `#!c double temperaturas[5];`, o compilador não espalha esses 5 números em lugares aleatórios da memória. Ele reserva 40 **bytes contíguos (lado a lado)** na memória RAM - isso mesmo: 40!
 
-Cada variável do tipo `double` não ocupa apenas 1 byte, mas sim **8 bytes**. Uma lista de 5 doubles ocupará $5 \times 8$ bytes, ou seja, 40 bytes. Já uma lista com 10 doubles ocupará 80 bytes ($10 \times 8$).
+Cada variável do tipo `#!c double` não ocupa apenas 1 byte, mas sim **8 bytes**. Uma lista de 5 doubles ocupará $5 \times 8$ bytes, ou seja, 40 bytes. Já uma lista com 10 doubles ocupará 80 bytes ($10 \times 8$).
 
-Para ver o tamanho **em bytes** de uma variável ou tipo, usamos o operador `sizeof`.
+Para ver o tamanho **em bytes** de um tipo ou variável, usamos o operador `#!c sizeof`.
 
-> O formatador `%zu` é utilizado para imprimir o tipo de retorno do `sizeof`, que é chamado de `size_t`.
+> O formatador `%zu` é utilizado para imprimir o tipo de retorno do `#!c sizeof`, que é chamado de `#!c size_t`.
 
 ```c
 int main(void)

@@ -1,0 +1,33 @@
+# https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# Markdown: o conteúdo de admonitions (!!!, ???) e abas (===) usa 4 espaços.
+[*.md]
+indent_size = 4
+
+# Código C do guia (Allman, 4 espaços, C11)
+[*.{c,h}]
+indent_size = 4
+
+# Scripts shell
+[*.sh]
+indent_size = 4
+
+# Formatos de configuração e web: 2 espaços
+[*.{js,css,json,jsonc,toml,yml,yaml,nix}]
+indent_size = 2
+
+# Arquivos de lock são gerados por ferramentas, não formate
+[{flake.lock,uv.lock}]
+indent_style = unset
+indent_size = unset
+trim_trailing_whitespace = unset
+insert_final_newline = unset

@@ -112,3 +112,9 @@
 .highlight .hll {
   background-color: color-mix(in srgb, var(--cor-acento) 10%, transparent);
 }
+
+.tempo-leitura {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.8rem;
+  margin-top: -0.5rem;
+}

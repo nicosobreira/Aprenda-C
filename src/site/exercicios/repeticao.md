@@ -1,725 +1,186 @@
-# Exercícios: Estruturas de Repetições
+# Exercícios: Estrutura de Repetição
 
-## Formato da entrada
+## Prevendo a saída
 
-Nesses exercícios vamos usar uma formatação diferente para pedir dados do usuário. Primeiro vou mostrar como ela é, depois como implementá-la:
+Sem compilar, diga o que os trechos a seguir imprimem. Rastrear o código **na mão**, como fizemos na tabela de iterações, pode te ajudar a prevêr a saída.
 
-> Esse bloco indica como a entrada e saída do programa deve funcionar.
+```c title="Trecho A"
+int n = 10;
 
-```
-Digite um número de 1 a 10.
-> 5
-
-Você digitou 5.
-
-```
-
-Usamos do `>` seguido de um espaço para indicar **as entradas do nosso programa**.
-Caso o usuário digite algo inválido, a saída deve ficar dessa forma:
-
-```
-Digite um número de 1 a 10.
-> texto
-Digite um número inteiro!
-> 0
-Digite um número maior ou igual a 1!
-> 11
-Digite um número menor ou igual a 10!
-> 5
-
-Você digitou 5.
-
-```
-
-Em C fica assim:
-
-```c
-const int min = 1;
-const int max = 10;
-
-printf("Digite um número de 1 a 10.\n");
-
-int numero;
-bool leitura_valida = false;
-do
+while (n > 0)
 {
-    printf("> ");
+    printf("%d ", n);
 
-    int r = scanf("%d", &numero);
-    if (r != 1)
-    {
-        while (getchar() != '\n')
-        {
-        }
-
-        printf("Digite um número inteiro!\n");
-    }
-    else if (numero < min)
-    {
-        printf("Digite um número maior ou igual a %d!\n", min);
-    }
-    else if (numero > max)
-    {
-        printf("Digite um número menor ou igual a %d!\n", max);
-    }
-    else
-    {
-        leitura_valida = true;
-    }
-} while (!leitura_valida);
+    n = n - 3;
+}
 
 printf("\n");
 
-printf("Você digitou 5.\n");
+printf("n vale %d\n", n);
 ```
 
-## Contador de Pares
+```c title="Trecho B"
+int x = 1;
 
-Crie um programa que:
+while (x < 100)
+{
+    x = x * 2;
+}
 
-1. Leia um inteiro **positivo** chamado `numero` do usuário.
-2. Imprima **todos os números pares** entre 0 e `numero` (incluindo o `numero`, caso ele seja par).
-
-### Exemplo
-
-Sem erros na entrada:
-
+printf("x vale %d\n", x);
 ```
-Descubra quais são os inteiros pares entre 0 e algum número da sua escolha!
-> 9
-
-0
-2
-4
-6
-8
-
-```
-
-Com erros:
-
-```
-Descubra quais são os inteiros pares entre 0 e algum número da sua escolha!
-> texto
-Digite um número inteiro!
-> -1
-Digite um número maior ou igual a 0!
-> 2
-
-0
-2
-
-```
-
-### Incremento
-
-Vimos na seção passada que poderíamos usar o `++` para incrementar uma variável em 1.
-Mas também podemos usar da seguinte sintaxe:
-
-```c
-int numero = 10;
-numero += 1;
-```
-
-Note que é possível **trocar o 1 por outro número**, como o 2, por exemplo.
-
----
 
 ??? resposta
 
-    === "Usando `while`"
+    **Trecho A**
 
-        ```c
-        #include <stdbool.h>
-        #include <stdio.h>
+    ```
+    10 7 4 1
+    n vale -2
+    ```
 
-        int main(void)
-        {
-            printf("Descubra quais são os inteiros pares entre 0 e algum número da sua escolha!\n");
+    O `n` começa em `#!c 10`, e a cada iteração diminui `#!c 3`: o `#!c 10`, o `#!c 7`, o `#!c 4` e o `#!c 1` são impressos. Depois do `#!c 1`, `n` vira `#!c -2`, a condição `#!c -2 > 0` é falsa e o loop termina. Repare que o `#!c -2` **nunca é impresso dentro do loop**, mas **é** o valor final de `n`.
 
-            int numero;
-            bool leitura_valida = false;
-            do
-            {
-                printf("> ");
+    **Trecho B**
 
-                int r = scanf("%d", &numero);
-                if (r != 1)
-                {
-                    while (getchar() != '\n')
-                    {
-                    }
+    ```
+    x vale 128
+    ```
 
-                    printf("Digite um número inteiro!\n");
-                }
-                else if (numero < 0)
-                {
-                    printf("Digite um número maior ou igual a %d!\n", 0);
-                }
-                else
-                {
-                    leitura_valida = true;
-                }
-            } while (!leitura_valida);
+    `x` percorre `#!c 1`, `#!c 2`, `#!c 4`, `#!c 8`, `#!c 16`, `#!c 32`, `#!c 64` e `#!c 128`. Com `x` valendo `#!c 64`, a condição `#!c 64 < 100` ainda é verdadeira, então ele dobra mais uma vez e **ultrapassa** `#!c 100`. O `#!c while` só percebe isso **na próxima verificação**.
 
-            printf("\n");
+## Múltiplos de 3 ou 5
 
-            int contador = 0;
-            while (contador <= numero)
-            {
-                printf("%d\n", contador);
+Esse exercício **não tem modelo**: some todos os números **menores que 1000** que sejam múltiplos de `#!c 3` **ou** de `#!c 5`. Use o que vimos em [Condicionais](./condicionais.md): o operador módulo (`#!c %`) e o "OU" (`#!c ||`).
 
-                contador += 2;
-            }
+A saída esperada é:
 
-            return 0;
-        }
-        ```
-
-    === "Usando o `for`"
-
-        Aqui, vou apenas trocar o `while` pelo `for`, mas você deve colocar a leitura da entrada do usuário.
-
-        ```c
-        for (int contador = 0; contador <= numero; contador += 2)
-        {
-            printf("%d\n", contador);
-        }
-        ```
-
-        Variáveis que são incrementadas, chamadas de **contadores**, normalmente possuem **nomes menores** quando o contexto permite.
-        É mais comum o uso de nomes como: `i`, `j` e `k`.
-
-        ```c
-        for (int i = 0; i <= numero; i += 2)
-        {
-            printf("%d\n", i);
-        }
-        ```
-
-## Jogo da Adivinhação
-
-Crie um programa que:
-
-1. Gere um número aleatório de 1 até 100 chamado `aleatorio`.
-2. Peça para o usuário tentar adivinhar qual é esse número.
-
-Cada tentativa deve ser **contada** em uma variável chamada `jogadas`. Em caso de **erro de digitação** a variável `jogadas` **não deve ser incrementada**.
-
-### Exemplo
-
-Sem erros na entrada:
-
+```console
+$ ./main
+Soma dos múltiplos de 3 ou 5 menores que 1000:
+233168
 ```
-Um número inteiro entre 1 e 100 foi gerado.
-Tente adivinhar o número.
-> 50
-
-O número é menor.
-> 20
-
-O número é maior.
-> 22
-
-Você acertou! Foram 3 jogada(s)!
-
-```
-
-Com erros:
-
-```
-Um número inteiro entre 1 e 100 foi gerado.
-Tente adivinhar o número.
-> texto
-Digite um número inteiro!
-> 0
-Digite um número maior ou igual a 1!
-> 101
-Digite um número menor ou igual a 100!
-> 5
-
-O número é menor.
-> 2
-
-Você acertou! Foram 2 jogada(s)!
-
-```
-
-### Gerando números aleatórios
-
-Para gerar um número aleatório em C, usamos a função `rand`, declarada no _header_ `stdlib.h`, que gera um valor inteiro não negativo.
-
-```c
-#include <stdio.h>   // Para o printf
-#include <stdlib.h>  // Para o rand
-
-int main(void)
-{
-    int aleatorio = rand();
-
-    printf("O número aleatório é: %d\n", aleatorio);
-
-    return 0;
-}
-```
-
-Rode esse programa várias vezes e perceberá duas coisas:
-
-1. Os números **não são aleatórios**; e
-2. Eles são **grandes**.
-
-O motivo disso está em como os computadores geram números aleatórios. Os computadores, por serem máquinas lógicas e determinísticas, não conseguem gerar números **verdadeiramente aleatórios**, mas sim usam de fórmulas matemáticas complexas onde o número atual depende do anterior, a fim de gerar números **pseudoaleatórios**. Sendo assim, é necessário um **ponto de partida** para que essas fórmulas comecem. Esse ponto é chamado de **_seed_**.
-A função `rand` já vem com uma _seed_ padrão, por isso temos que mudá-la **dentro da nossa função main**. Mudamos a _seed_ com outra função também declarada em `stdlib.h`, chamada `srand`.
-
-```c
-#include <stdio.h>   // Para o printf
-#include <stdlib.h>  // Para o rand e srand
-
-int main(void)
-{
-    srand(50);
-
-    int aleatorio = rand();
-
-    printf("O número aleatório é: %d\n", aleatorio);
-
-    return 0;
-}
-```
-
-Conseguimos mudar a **seed**, mas se rodarmos o programa mais de uma vez o mesmo valor aparece. Assim como a seed padrão da função `rand`, o nosso novo valor continua sendo **constante**. Para resolvermos esse problema vamos utilizar o **tempo atual** em segundos, a partir da função `time`, declarada no _header_ `time.h`.
-
-```c
-#include <stdio.h>   // Para o printf
-#include <stdlib.h>  // Para o rand e srand
-#include <time.h>    // Para o time
-
-int main(void)
-{
-    srand(time(NULL));
-
-    int aleatorio = rand();
-
-    printf("O número aleatório é: %d\n", aleatorio);
-
-    return 0;
-}
-```
-
-Veremos o que é esse `NULL` em [Memória I](./memoria/README.md), por ora veja ele como algo que indica à função `time` que queremos que o tempo atual seja **retornado** como um inteiro.
-
-#### Limitando o valor entre 1 e 100
-
-Agora que temos números imprevisíveis, precisamos resolver o problema de serem muito grandes. Para limitar o número entre 1 e 100, usamos o operador de **resto da divisão matemática** (`%`).
-
-Se dividirmos qualquer número por 100, o resto dessa divisão sempre será algo entre 0 e 99. Somando 1 a esse resultado, garantimos que o número gerado estará exatamente entre 1 e 100:
-
-```c
-int aleatorio = 1 + rand() % 100
-```
-
-De forma mais genérica, podemos limitar um número aleatório entre dois inteiros `min` e `max` dessa forma:
-
-```c
-const int min = 5;
-const int max = 10;
-
-int aleatorio = min + rand() % (max - min + 1);
-```
-
----
 
 ??? dica
 
-    Separe a lógica em **dois** `do while`, um **externo** e outro **interior**, de modo que o interior apenas valide a entrada, sem nenhuma comparação com a variável `aleatorio`.
+    Um número é múltiplo de `#!c 3` quando o **resto** da divisão dele por `#!c 3` vale `#!c 0`. Você vai precisar de um `#!c if` (ou de uma variável `#!c bool`) **dentro** do `#!c while`. Atenção: a atualização do contador **não** pode ficar dentro do `#!c if`. Por quê?
 
 ??? resposta
 
-    ```c
+    Esse problema une as duas ideias que vimos: o `#!c while` percorre os números, e o `#!c if` decide **quais** entram na soma. Como em [Condicionais](./condicionais.md), damos um nome à condição:
+
+    ```c hl_lines="16-19 21-24"
     #include <stdbool.h>
     #include <stdio.h>
-    #include <stdlib.h>
-    #include <time.h>
 
     int main(void)
     {
-        srand(time(NULL));
+        const int limite = 1000;
 
-        const int min = 1;
-        const int max = 100;
+        int soma = 0;
+        int contador = 1;
 
-        int aleatorio = min + rand() % (max - min + 1);
-
-        printf("Um número inteiro entre %d e %d foi gerado.\n", min, max);
-        printf("Tente adivinhar o número.\n");
-
-        int jogadas = 0;
-
-        int tentativa;
-        do
+        while (contador < limite)
         {
-            bool leitura_valida = false;
-            do
+            bool eh_multiplo = (contador % 3 == 0) || (contador % 5 == 0);
+
+            if (eh_multiplo)
             {
-                printf("> ");
-
-                int r = scanf("%d", &tentativa);
-                if (r != 1)
-                {
-                    while (getchar() != '\n')
-                    {
-                    }
-
-                    printf("Digite um número inteiro!\n");
-                }
-                else if (tentativa < min)
-                {
-                    printf("Digite um número maior ou igual a %d!\n", min);
-                }
-                else if (tentativa > max)
-                {
-                    printf("Digite um número menor ou igual a %d!\n", max);
-                }
-                else
-                {
-                    leitura_valida = true;
-                }
-            } while (!leitura_valida);
-
-            printf("\n");
-
-            if (tentativa > aleatorio)
-            {
-                printf("O número é menor.\n");
-            }
-            else if (tentativa < aleatorio)
-            {
-                printf("O número é maior.\n");
+                soma = soma + contador;
             }
 
-            jogadas += 1;
-        } while (tentativa != aleatorio);
+            contador = contador + 1;
+        }
 
-        printf("Você acertou! Foram %d jogada(s)!\n", jogadas);
+        printf("Soma dos múltiplos de %d ou %d menores que %d:\n", primeiro_divisor, segundo_divisor, limite);
+        printf("%d\n", soma);
 
         return 0;
     }
     ```
 
-## Menu de Caixa Eletrônico
+    A atualização do contador fica **fora** do `#!c if`, já que ele precisa avançar **sempre**. Se estivesse dentro, ele só avançaria nos múltiplos, e no primeiro número que **não** fosse múltiplo (como o `#!c 1`) o programa entraria em um loop infinito.
 
-Por último, crie um programa que **simule um caixa eletrônico**.
+## Sequência de Collatz
 
-Primeiro, será um exibido um **menu**, explicando o uso do caixa. Ele vai contar com essas opções:
+Os exercícios anteriores têm algo em comum: já sabíamos **quantas iterações** teríamos, ou ao menos tínhamos como calcular. Agora, um problema de **contagem desconhecida**, como os juros.
 
-1. Ver o saldo atual;
-2. Depositar dinheiro; e
-3. Sair do caixa.
+Dado um número inteiro **positivo**, aplique repetidamente a regra a seguir **até chegar em 1**:
 
-O usuário deve **começar** o programa com **R$ 1000.00** na conta.
+- Se o número for **par**, divida-o por 2.
+- Se o número for **ímpar**, multiplique-o por 3 e some 1.
 
-### Exemplos
+Conte quantos **passos** foram necessários. Por exemplo, partindo do `#!c 6` a sequência é `#!c 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1`, ou seja, 8 passos.
 
-Sem erros na entrada:
+```c
+#include <stdio.h>
 
-```
---- OPÇÕES ---
-1. Ver Saldo
-2. Depositar
-3. Sair
+int main(void)
+{
+    // Entrada:
 
-> 1
-Seu saldo é de R$ 1000.00
+    const int numero_inicial = 27;
 
-> 2
+    // Saída:
 
-Deseja depositar quanto? [Digite 0 para sair]
-> 10.25
-
-> 1
-Seu saldo é de R$ 1010.25
-
-> 3
-Até mais!
-
+    return 0;
+}
 ```
 
-Com erros:
+Para `#!c 27`, a saída esperada é:
 
+```console
+$ ./main
+Começando em 27, chegou em 1 após 111 passos.
 ```
---- OPÇÕES ---
-1. Ver Saldo
-2. Depositar
-3. Sair
 
-> texto
-Digite um número inteiro!
-> 0
-Opção inválida. Digite um número de 1 a 3!
-> 4
-Opção inválida. Digite um número de 1 a 3!
-> 2
+!!! atenção
 
-Deseja depositar quanto? [Digite 0 para sair]
-> -10
-Digite um número positivo!
-> texto
-Digite um número real!
-> 0
+    Se você errar a condição do `#!c while`, o programa cai em um loop infinito. Use ++ctrl+c++ para interrompê-lo. Teste **apenas** com números positivos: com `#!c 0`, o número é par, `#!c 0 / 2` vale `#!c 0` e o loop **nunca** termina.
 
-> 3
-Até mais!
-```
+??? dica
+
+    Você precisa de um **contador** (`passos`) e de uma variável que **muda** a cada iteração (o número atual). Por que não podemos alterar a `numero_inicial` diretamente? Qual é a condição para o loop **continuar**?
 
 ??? resposta
 
-    !!! aviso
-
-        Não se esqueça de importar os _headers_ caso necessário!
-
-    Vamos criar duas variáveis constantes que vão nos dizer a primeira opção e a última.
+    Como `numero_inicial` é constante, criamos uma variável `atual` para acompanhar a sequência. O loop continua **enquanto** `atual` for **diferente** de `#!c 1`. Dentro dele, um `#!c if` escolhe a regra e o contador registra o passo:
 
     ```c
-    const int primeira_opcao = 1;
-    const int ultima_opcao = 3;
-    ```
+    #include <stdio.h>
 
-    Em seguida, declaramos a variável `saldo` com o valor de R$ 1000.0 e mostramos as opções disponíveis.
-
-    ```c
-    double saldo = 1000.0;
-
-    printf("--- OPÇÕES ---\n");
-    printf("1. Ver Saldo\n");
-    printf("2. Depositar\n");
-    printf("3. Sair\n");
-    printf("\n");
-    ```
-
-    Para sair do caixa, o usuário deve digitar o número `3`, caso contrário o caixa deve continuar ligado. Implementamos essa lógica com um _while loop_ junto a uma variável booleana chamada `caixa_esta_ligado`, com o valor `true`.
-
-    ```c
-    bool caixa_esta_ligado = true;
-    while (caixa_esta_ligado)
+    int main(void)
     {
-        // Continuação ...
-    }
-    ```
+        // Entrada:
 
-    Agora, pedimos por um valor de 1 a 3, ou seja, de `primeira_opcao` até `ultima_opcao`, dentro do _while loop_.
+        const int numero_inicial = 27;
 
-    ```c
-        int opcao;
+        // Saída:
 
-        bool leitura_valida = false;
-        do
+        int atual = numero_inicial;
+        int passos = 0;
+
+        while (atual != 1)
         {
-            printf("> ");
-
-            int r = scanf("%d", &opcao);
-            if (r != 1)
+            if (atual % 2 == 0)
             {
-                while (getchar() != '\n')
-                {
-                }
-
-                printf("Digite um número inteiro!\n");
-            }
-            else if (opcao < primeira_opcao)
-            {
-                printf("Digite um número maior ou igual a %d!\n", primeira_opcao);
-            }
-            else if (opcao > ultima_opcao)
-            {
-                printf("Digite um número menor ou igual a %d!\n", ultima_opcao);
+                atual = atual / 2;
             }
             else
             {
-                leitura_valida = true;
-            }
-        } while (!leitura_valida);
-    ```
-
-    Por enquanto, vamos criar uma série de `if` e `else if` para cada opção que não fazem nada - com exceção da opção `3`, que muda a variável `caixa_esta_ligado` para `false`, desligando o caixa:
-
-    ```c
-        if (opcao == 1)
-        {
-            // Opção 1
-        }
-        else if (opcao == 2)
-        {
-            // Opção 2
-        }
-        else if (opcao == 3)
-        {
-            caixa_esta_ligado = false;
-        }
-
-        printf("\n"); // Quebra linha visual
-    ```
-
-    Implementar a opção `1` é fácil, é só exibir o saldo atual:
-
-    ```c
-            // Opção 1
-            printf("Seu saldo é de R$ %.2f\n", saldo);
-    ```
-
-    Para a opção `2` temos que (1) ler um valor `double` do usuário e (2) somar esse valor à variável `saldo`. Fazemos isso no código a seguir:
-
-    ```c
-            // Opção 2
-            printf("\n"); // Quebra linha visual
-            printf("Deseja depositar quanto? [Digite 0 para sair]\n");
-
-            double deposito;
-
-            bool leitura_valida = false;
-            do
-            {
-                printf("> ");
-
-                int r = scanf("%lf", &deposito);
-                if (r != 1)
-                {
-                    while (getchar() != '\n')
-                    {
-                    }
-
-                    printf("Digite um número real!\n");
-                }
-                else if (deposito < 0)
-                {
-                    printf("Digite um número positivo!\n");
-                }
-                else
-                {
-                    leitura_valida = true;
-                }
-            } while (!leitura_valida);
-
-            saldo += deposito;
-    ```
-
-    Ao final exibimos uma mensagem de despedida e retornamos `0`:
-
-    ```c
-    printf("Até mais!\n");
-
-    return 0;
-    ```
-
-    O código final, com tudo junto, está aqui em baixo.
-
-    ??? nota "Código completo"
-
-        ```c
-        #include <stdbool.h>
-        #include <stdio.h>
-
-        int main(void)
-        {
-            const int primeira_opcao = 1;
-            const int ultima_opcao = 3;
-
-            double saldo = 1000.0;
-
-            printf("--- OPÇÕES ---\n");
-            printf("1. Ver Saldo\n");
-            printf("2. Depositar\n");
-            printf("3. Sair\n");
-            printf("\n");
-
-            bool caixa_esta_ligado = true;
-            while (caixa_esta_ligado)
-            {
-                int opcao;
-
-                bool leitura_valida = false;
-                do
-                {
-                    printf("> ");
-
-                    int r = scanf("%d", &opcao);
-                    if (r != 1)
-                    {
-                        while (getchar() != '\n')
-                        {
-                        }
-
-                        printf("Digite um número inteiro!\n");
-                    }
-                    else if (opcao < primeira_opcao)
-                    {
-                        printf("Digite um número maior ou igual a %d!\n", primeira_opcao);
-                    }
-                    else if (opcao > ultima_opcao)
-                    {
-                        printf("Digite um número menor ou igual a %d!\n", ultima_opcao);
-                    }
-                    else
-                    {
-                        leitura_valida = true;
-                    }
-                } while (!leitura_valida);
-
-                if (opcao == 1)
-                {
-                    printf("Seu saldo é de R$ %.2f\n", saldo);
-                }
-                else if (opcao == 2)
-                {
-                    printf("\n");
-                    printf("Deseja depositar quanto? [Digite 0 para sair]\n");
-
-                    double deposito;
-
-                    bool leitura_valida = false;
-                    do
-                    {
-                        printf("> ");
-
-                        int r = scanf("%lf", &deposito);
-                        if (r != 1)
-                        {
-                            while (getchar() != '\n')
-                            {
-                            }
-
-                            printf("Digite um número real!\n");
-                        }
-                        else if (deposito < 0)
-                        {
-                            printf("Digite um número positivo!\n");
-                        }
-                        else
-                        {
-                            leitura_valida = true;
-                        }
-                    } while (!leitura_valida);
-
-                    saldo += deposito;
-                }
-                else if (opcao == 3)
-                {
-                    caixa_esta_ligado = false;
-                }
-
-                printf("\n");
+                atual = atual * 3 + 1;
             }
 
-            printf("Até mais!\n");
-
-            return 0;
+            passos = passos + 1;
         }
-        ```
 
-## Reflexões
+        printf("Começando em %d, chegou em %d após %d passos.\n", numero_inicial, destino, passos);
 
-Em todos os exercícios, nos pedimos para o usuário digitar algum valor com restrições; como um inteiro no intervalo de 1 a 100 ou um inteiro maior que 0.
-Perceba que o código praticamente **não muda** de exercício para exercício. A lógica é a mesma, a única diferença é a mensagem que informa ao usuário o que ele deve digitar.
+        return 0;
+    }
+    ```
 
-À medida que o programa cresce, temos que ficar copiando e colando o **mesmo código**, o que torna o código difícil de entender - como no exercício 3.
+    Nesse problema **não há como saber** quantas iterações teremos sem executar o programa. A sequência de `#!c 27`, por exemplo, sobe até `#!c 9232` antes de descer. Ainda mais curioso: ninguém conseguiu provar que **todo** número positivo chega em `#!c 1`. Essa é a famosa *Conjectura de Collatz*, um problema em aberto da matemática.
 
-No próximo capítulo veremos as **funções**, que vão nos permitir reutilizar as lógicas de leitura em diversos lugares, eliminando o copia e cola.
+    Para quem quiser um desafio extra, modifique o programa para também mostrar o **maior valor** atingido na sequência (para `#!c 27`, são `#!c 9232`).
+
