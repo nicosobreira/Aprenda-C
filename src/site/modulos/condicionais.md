@@ -32,7 +32,7 @@ int main(void)
 }
 ```
 
-O `#!c if` e `#!c else` são chamados de **comandos**, eles avaliam um **resultado**, formalmente chamado de **expressão**, que fica entre os parênteses (`()`). Nesse caso é a variável `vai_chover` que está sendo avaliada: se seu valor for `true`, então o *bloco* de código referente ao `#!c if` irá rodar, senão é o *bloco* abaixo do `#!c else`.
+O `#!c if` e `#!c else` são chamados de **comandos**, eles avaliam um **resultado**, formalmente chamado de **expressão**, que fica entre os parênteses (`()`). Nesse caso é a variável `vai_chover` que está sendo avaliada: se seu valor for `true`, então o _bloco_ de código referente ao `#!c if` irá rodar, senão é o _bloco_ abaixo do `#!c else`.
 
 Mude o valor da variável `vai_chover` para `#!c false` e veja como a saída muda.
 
@@ -63,7 +63,7 @@ int main(void)
 }
 ```
 
-Da mesma forma que podemos pensar que o aluno *passa* na matéria ao tirar **6 ou mais**, pensar que o aluno *reprova* ao tirar **menos que 6** também é válido. Usamos o **"menor que"** (`#!c <`) para alterar a lógica do código, mas mantendo o mesmo resultado:
+Da mesma forma que podemos pensar que o aluno _passa_ na matéria ao tirar **6 ou mais**, pensar que o aluno _reprova_ ao tirar **menos que 6** também é válido. Usamos o **"menor que"** (`#!c <`) para alterar a lógica do código, mas mantendo o mesmo resultado:
 
 ```c
 #include <stdio.h>
@@ -192,7 +192,7 @@ int main(void)
 }
 ```
 
-Note que temos que repetir duas vezes a mensagem `"Você passou!"`. A linguagem C nos oferece os chamados **operadores booleanos**, que são operações que resultam em apenas `#!c true` ou `#!c false` a partir de uma **relação lógica**. Nesse caso, a relação lógica é o "E", ou seja, para o aluno **reprovar** é necessário que *ele tire menos que 6* **e** *tenha frequência menor que 9*. Escrevemos essa operação como `#!c &&`:
+Note que temos que repetir duas vezes a mensagem `"Você passou!"`. A linguagem C nos oferece os chamados **operadores booleanos**, que são operações que resultam em apenas `#!c true` ou `#!c false` a partir de uma **relação lógica**. Nesse caso, a relação lógica é o "E", ou seja, para o aluno **reprovar** é necessário que _ele tire menos que 6_ **e** _tenha frequência menor que 9_. Escrevemos essa operação como `#!c &&`:
 
 ```c hl_lines="8"
 #include <stdio.h>
@@ -226,7 +226,7 @@ Basta que uma dessas condições seja falsa para que o aluno passe na matéria, 
 
 ### "OU"
 
-No parágrafo anterior, vimos que se o aluno tiver *nota maior ou igual a 6* **ou** *frequência maior ou igual a 9* ele **passa**. O C possui o operador "OU", escrito como `#!c ||`, que traz essa ideia:
+No parágrafo anterior, vimos que se o aluno tiver _nota maior ou igual a 6_ **ou** _frequência maior ou igual a 9_ ele **passa**. O C possui o operador "OU", escrito como `#!c ||`, que traz essa ideia:
 
 ```c hl_lines="8"
 #include <stdio.h>
@@ -409,7 +409,7 @@ Dizemos que a multiplicação tem **precedência** sobre a soma. Os operadores l
 | 2º | `#!c <`, `#!c <=`, `#!c >`, `#!c >=` | `#!c nota >= 6.0` |
 | 3º | `#!c ==`, `#!c !=` | `#!c nota != 0.0` |
 | 4º | `#!c &&` | `#!c a && b` |
-| 5º | `#!c ||` | `#!c a || b` |
+| 5º | `#!c | | ` | `#!c a | | b` |
 
 O `#!c !` é resolvido primeiro, depois as comparações, **depois o `#!c &&` e por último o `#!c ||`**.
 
@@ -840,7 +840,7 @@ O GCC é um compilador muito esperto, mas ele só nos avisa do que desconfia se 
       |         [01;35m^~~~[m
 ```
 
-Tudo o que escrevemos depois do `gcc` e começa com `-` é uma **flag** (ou opção): um pedido que muda o comportamento do compilador. Já usamos uma flag, o `-o`, que escolhe o nome do executável. A flag `-Wall` vem de *warnings all*, do inglês "todos os avisos", e liga um conjunto grande de **verificações extras**. Dentre esses diversas verificações existe o `-Wparentheses`, que é a **flag** que gerou o aviso.
+Tudo o que escrevemos depois do `gcc` e começa com `-` é uma **flag** (ou opção): um pedido que muda o comportamento do compilador. Já usamos uma flag, o `-o`, que escolhe o nome do executável. A flag `-Wall` vem de _warnings all_, do inglês "todos os avisos", e liga um conjunto grande de **verificações extras**. Dentre esses diversas verificações existe o `-Wparentheses`, que é a **flag** que gerou o aviso.
 
 Vamos ler a saída:
 
@@ -989,7 +989,7 @@ if (tem_convite)
 }
 ```
 
-A indentação sugeria que o `#!c else` pertencia ao primeiro `#!c if`, mas não é isso que o compilador entende. Esse problema se chama ***dangling else***, do inglês "else pendente", e o GCC também avisa sobre ele com a `-Wall`:
+A indentação sugeria que o `#!c else` pertencia ao primeiro `#!c if`, mas não é isso que o compilador entende. Esse problema se chama _**dangling else**_, do inglês "else pendente", e o GCC também avisa sobre ele com a `-Wall`:
 
 ```ansi-color
 [01mmain.c:9:8:[m [01;35mwarning: [msuggest explicit braces to avoid ambiguous ‘[01melse[m’ [[01;35m-Wdangling-else[m]

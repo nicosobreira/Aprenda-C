@@ -10,7 +10,7 @@ Para fazer esses exercícios, sugiro **reduzir o uso de IA**. Em caso de dúvida
 
 Como ainda não sabemos como pedir dados para os usuários enquanto o programa está em execução, vamos utilizar um padrão de **entrada** e **saída** para os exercícios.
 
-Os exercícios vão **dar as entradas** e pedir para você criar uma solução entre o *comentário* `// Saída:` e o `return 0;`.
+Os exercícios vão **dar as entradas** e pedir para você criar uma solução entre o _comentário_ `// Saída:` e o `return 0;`.
 
 !!! atenção
 
@@ -171,7 +171,6 @@ Depois, compile, rode e compare com as suas previsões. Tente entender o por qu�
 
     Lembre-se de que o `char` é um número e de que o módulo (`%`) tem a mesma prioridade da multiplicação e da divisão.
 
-
 ??? resposta
 
     ```
@@ -227,11 +226,9 @@ Antes:  a = 3 e b = 8
 Depois: a = 8 e b = 3
 ```
 
-
 ??? dica
 
     Tente o jeito mais "óbvio": `a = b;` seguido de `b = a;`. Qual é o resultado? Por quê?
-
 
 ??? resposta
 
@@ -313,7 +310,7 @@ Para `7200`:
 ??? resposta
 
     ```c
-#include <stdio.h>
+# include <stdio.h>
 
     int main(void)
     {

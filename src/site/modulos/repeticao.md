@@ -230,7 +230,7 @@ Como as variáveis que fazem parte da condição do `#!c while` **não são** at
 
     O aviso que aparece ao compilar o programa é por devido ao não uso da variável `taxa`.
 
-Como a condição **sempre é verdadeira**, o bloco de código não para de ser executado; com isso a variável `meses` é incrementada e a mensagem exibida inúmeras vezes. Damos o nome de **loop infinito** a essa falha, onde *loop*, do inglês "laço", se refere às estruturas de repetição, nesse caso o `#!c while`. Para terminar o programa, apertamos o atalho ++ctrl+c++.
+Como a condição **sempre é verdadeira**, o bloco de código não para de ser executado; com isso a variável `meses` é incrementada e a mensagem exibida inúmeras vezes. Damos o nome de **loop infinito** a essa falha, onde _loop_, do inglês "laço", se refere às estruturas de repetição, nesse caso o `#!c while`. Para terminar o programa, apertamos o atalho ++ctrl+c++.
 
 #### Não aproximar da condição
 
@@ -438,7 +438,7 @@ for (init; cond; atua)
 }
 ```
 
-Em *init* declaramos o contador, em *cond* colocamos a condição de parada e em *atua* atualizamos o contador - afim de aproximá-lo a condição de parada. Não separamos essas três partes com o ponto e vírgula (`#!c ;`) por acaso; mais para frente vamos ver o por quê.
+Em _init_ declaramos o contador, em _cond_ colocamos a condição de parada e em _atua_ atualizamos o contador - afim de aproximá-lo a condição de parada. Não separamos essas três partes com o ponto e vírgula (`#!c ;`) por acaso; mais para frente vamos ver o por quê.
 
 ### Nome do contador
 

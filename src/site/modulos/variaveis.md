@@ -1,11 +1,10 @@
 # Variáveis
 
-As variáveis são valores **armazenados** na **memória do computador**, usados para **guardar** algum dado para uso futuro. Elas nos permitem guardar informações bem diferentes, como a idade de uma pessoa, o preço de um produto e se um usuário está logado ou não em um sistema.
+As variáveis são valores **armazenados** na **memória do computador**, usados para **guardar** algum dado para uso futuro. Elas nos permitem guardar informações bem diferentes para uso futuro, como a idade de uma pessoa, o preço de um produto e se um usuário está logado ou não em um sistema.
 Os valores são, respectivamente: um número inteiro, um número real e um valor que só pode ser verdadeiro ou falso.
 Lembra que em [O que é C?](./linguagem-c.md) vimos que o computador só lida com zeros e uns? Como o computador guarda dados tão diferentes entre si, se ele só entende 0 e 1?
 
-A verdade é que o computador interpreta os zeros e uns da maneira que nós, programadores, mandamos. Tomemos o número binário `#!c 0100 0011` como exemplo. Quando o computador olha para ele, não tem a menor ideia do que ele significa.
-Para a máquina, a sequência `#!c 0100 0011` é apenas um dado bruto. No entanto, se nós mandarmos o computador interpretar isso como um número inteiro, o valor é 67. Ao final do módulo, veremos que esse mesmo binário representa um outro tipo de informação: uma letra.
+A verdade é que o computador interpreta os zeros e uns da maneira que nós, programadores, mandamos. A partir do número binário `#!c 0100 0011`, veremos nesse módulo como o computador representa ele como um número inteiro e até um carácter!
 
 ## Declaração
 
@@ -32,7 +31,7 @@ O `#!c int` mostra ao computador que o valor armazenado na variável de nome `nu
 
 Ao longo do módulo, veremos mais tipos. Alguns deles são:
 
-```c title="Letra"
+```c title="Carácter"
 char letra;
 ```
 
@@ -43,13 +42,13 @@ double real;
 ## Atribuição
 
 Para **alterar o valor** de uma variável usamos o igual (`#!c =`), que na programação significa **atribuição**.
-A seguir nós **inicializamos** a variável `numero` com o valor `#!c 10`:
+Damos o nome de **inicialização** a atribuição que ocorre na declaração da variável. Abaixo, inicializamos a variável `numero` com o valor `#!c 10`:
 
 ```c
 int numero = 10;
 ```
 
-**Depois que declaramos** uma variável, podemos alterar o seu valor novamente sem repetir o tipo. Como no código a seguir, que cria a variável `idade` - com valor inicial `#!c 18`, e a muda para `#!c 10`.
+**Depois que declaramos** uma variável, podemos alterar o seu valor novamente, mas dessa vez sem repetir o tipo. Como no código a seguir, que cria a variável `idade` - com valor inicial `#!c 18`, e a muda para `#!c 10`.
 
 ```c
 int main(void)
@@ -104,7 +103,7 @@ int main(void)
 }
 ```
 
-O caractere ao lado do `%` representa o tipo do valor que será impresso. Nesse caso, usamos o `d` (de *decimal*) para indicar que o valor a ser impresso é um `#!c int`, seja ele escrito diretamente ou guardado em uma variável.
+O caractere ao lado do `%` representa o tipo do valor que será impresso. Nesse caso, usamos o `d` (de _decimal_) para indicar que o valor a ser impresso é um `#!c int`, seja ele escrito diretamente ou guardado em uma variável.
 
 Retire o `#!c %d` e veja a saída do programa:
 
@@ -172,16 +171,16 @@ int main(void)
 
     Para exibir o símbolo de porcentegem ("%") faça `%%`. Como no exemplo a seguir:
 
-```c
-#include <stdio.h>
+    ```c
+    #include <stdio.h>
 
-int main(void)
-{
-    printf("Porcentagem %d%%\n", 20);
+    int main(void)
+    {
+        printf("Porcentagem %d%%\n", 20);
 
-    return 0;
-}
-```
+        return 0;
+    }
+    ```
 
 ### Operações
 
@@ -266,7 +265,7 @@ int main(void)
     printf("resultado = %d\n", 2 + 4);
     ```
 
-A divisão de inteiros (`#!c int`) em C funciona um pouco diferente do que você possa imaginar. Quando os números dividem **sem sobrar resto**, a divisão funciona como esperado (como no exemplo acima), mas caso a divisão tenha dígitos depois da vírgula, ela é **truncada**, isto é, todos os dígitos **depois da vírgula são descartados** e apenas a parte inteira é mantida. Veja o resultado de `#!c 7 / 2`:
+A divisão de inteiros (`#!c int`) em C é a única operação que funciona um pouco diferente do que você possa imaginar. Quando os números dividem **sem sobrar resto**, a divisão funciona como esperado (como no exemplo acima), mas caso a divisão tenha dígitos depois da vírgula, ela é **truncada**, isto é, todos os dígitos **depois da vírgula são descartados** e apenas a parte inteira é mantida. Veja o resultado de `#!c 7 / 2`:
 
 ```c
 #include <stdio.h>
@@ -280,7 +279,7 @@ int main(void)
 ```
 
 Ele é `#!c 3`, e não `#!c 3.5`. A linguagem C define o tipo do resultado das operações aritméticas a partir dos **tipos** dos números usados. Nesse caso, como `#!c 7` e `#!c 2` são do **tipo inteiro**, o resultado também é um inteiro. Como os inteiros não representam frações, a parte depois da vírgula é descartada.
-Dizemos que a divisão é **truncada**, e não "*arredondada*". Isso quer dizer que `#!c 99 / 100` vale `#!c 0`, mesmo que o valor real, `#!c 0.99`, esteja bem perto de `#!c 1`. Nos números negativos o descarte também é em direção ao zero: `#!c -7 / 2` vale `#!c -3`, e não `#!c -4`.
+Dizemos que a divisão é **truncada**, e não "_arredondada_". Isso quer dizer que `#!c 99 / 100` vale `#!c 0`, mesmo que o valor real, `#!c 0.99`, esteja bem perto de `#!c 1`. Nos números negativos o descarte também é em direção ao zero: `#!c -7 / 2` vale `#!c -3`, e não `#!c -4`.
 
 Ainda temos o operador **Módulo**, também chamado de "**resto da divisão**". Veja o código a seguir:
 
@@ -309,7 +308,7 @@ Agora, troque o dividendo por `#!c 7` e veja o resultado.
 
 O quociente da divisão de 7 por 2 é 3, enquanto o resto é 1, ou seja, $2 \times 3 + 1 = 7$.
 
-Por fim, usamos os parênteses `()` para indicar quais operações devem ser executadas primeiro. Veja como a saída muda entre os exemplos, mesmo que eles tenham os mesmos números:
+Por fim, usamos os parênteses `()` para indicar quais operações devem ser executadas primeiro - a ordem de precedência. Veja como a saída muda entre os exemplos, mesmo que eles tenham os mesmos números:
 
 ```c title="Com parênteses"
 #include <stdio.h>
@@ -343,11 +342,15 @@ A ordem das operações segue as mesmas regras da matemática:
 2. A multiplicação, a divisão e o módulo são feitos da esquerda para a direita, sem prioridade entre si.
 3. Por último, a soma e a subtração, também da esquerda para a direita.
 
+!!! atenção
+
+    Não usamos os colchetes (`[]`) e chaves (`{}`) nas operações artiméticas, a linguagem C restringe apenas o uso dos parênteses.
+
 ### float / double
 
-Tanto o `#!c float` quanto o `#!c double` representam números reais, aqueles com casas depois da vírgula. A principal diferença é no **nível de precisão** entre os tipos: o `#!c double` é mais preciso que o `#!c float`. Enquanto o tipo `#!c float` consegue representar, aproximadamente, 7 dígitos decimais, o `#!c double` representa cerca de 15.
+Tanto o `#!c float` quanto o `#!c double` representam números reais, aqueles com casas depois da vírgula. A principal diferença é no **nível de precisão** entre os tipos: enquanto o tipo `#!c float` consegue representar, aproximadamente, 7 dígitos decimais, o `#!c double` representa cerca de 15.
 
-Essa maior precisão tem um custo: o tipo `#!c double` precisa de mais espaço do que o `#!c float`, mas na *maioria das vezes* esse custo é desprezível. Em [Memória I](./memoria-1.md) veremos como esses tipos são representados, com isso você conseguirá avaliar quando usar um ou outro. Ao longo do guia vamos usar o `#!c double`.
+Essa maior precisão tem um custo: o tipo `#!c double` precisa de mais espaço do que o `#!c float`, mas na _maioria das vezes_ esse custo é desprezível. Em [Memória I](./memoria-1.md) veremos como esses tipos são representados, com isso você conseguirá avaliar quando usar um ou outro. Ao longo do guia vamos usar o `#!c double`.
 
 Declaramos o `#!c float` da seguinte forma:
 
@@ -440,19 +443,19 @@ int main(void)
 
 ### Bits e o sistema binário
 
-Antes de continuarmos, precisamos entender por que o binário `0100 0011` vale 67. Para isso, vamos entender como se **conta** só com zeros e uns.
+Antes de continuarmos, precisamos entender por que o binário `#!c 0100 0011` vale 67. Para isso, vamos entender como se **conta** só com zeros e uns.
 
 #### Por que binário?
 
 O computador é feito de circuitos que diferenciam com segurança **dois estados**: tensão alta ou baixa, ligado ou desligado. Distinguir dez estados diferentes (um por dígito decimal) é muito mais difícil e propenso a erros.
 
-A solução é usar um sistema com somente dois dígitos, chamado de **binário**. Chamamos esses dígitos de **bit**, do inglês *binary digit*.
+A solução é usar um sistema com somente dois dígitos, chamado de **binário**. Chamamos esses dígitos de **bit**, do inglês _binary digit_.
 
 #### Contando em decimal e em binário
 
 !!! dica
 
-    Entender o sistema binário é um pouco confuso no início, o importante é você **notar as similaridades com o sistema decimal**. Ao invés de 10 símbolos por dígito (`0` a `9`), usamos apenas 2 (`0` e `1`).
+    Entender o sistema binário é um pouco confuso no início, o importante é você **notar as similaridades com o sistema decimal**. Ao invés de 10 símbolos por dígito (`0` a `9`), usamos apenas 2 (`#!c 0` e `#!c 1`).
 
 Vamos contar em **decimal** com 4 dígitos:
 
@@ -480,7 +483,7 @@ Você já faz esse "vai um" desde a escola. No binário o mecanismo é **idênti
 
 No decimal, o número `345` significa `3 × 100 + 4 × 10 + 5 × 1`. Cada posição tem um **peso**, que é uma potência de 10.
 
-No **binário**, os pesos são potências de **2**, da direita para a esquerda. Veja o binário `0101`:
+No **binário**, os pesos são potências de **2**, da direita para a esquerda. Veja o binário `#!c 0101`:
 
 |            | 8 | 4 | 2 | 1 |
 | :-:        | :-: | :-: | :-: | :-: |
@@ -488,13 +491,13 @@ No **binário**, os pesos são potências de **2**, da direita para a esquerda. 
 
 Logo, `0 × 8 + 1 × 4 + 0 × 2 + 1 × 1 = 5`.
 
-Agora podemos resolver a dúvida do começo. O binário `0100 0011` tem 8 posições, com pesos `128, 64, 32, 16, 8, 4, 2, 1`:
+Agora podemos resolver a dúvida do começo. O binário `#!c 0100 0011` tem 8 posições, com pesos `128, 64, 32, 16, 8, 4, 2, 1`:
 
 |            | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
 | :-:        | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | **Dígito** | 0   | 1  | 0  | 0  | 0 | 0 | 1 | 1 |
 
-Os bits ligados são o `64`, o `2` e o `1`, então `64 + 2 + 1 = 67`. É assim que um `#!c int` **positivo é representado na memória**!
+Os bits ligados são o `64`, o `2` e o `1`, então `64 + 2 + 1 = 67`. É assim que um inteiro **positivo é representado na memória**!
 
 !!! nota
 
@@ -504,7 +507,7 @@ Os bits ligados são o `64`, o `2` e o `1`, então `64 + 2 + 1 = 67`. É assim q
 
     Para converter um binário em decimal, **some os pesos das posições onde há `1`**.
 
-Pratique: quanto vale `0000 1010`? E `0001 0000`? Como se escreve o `13` em binário?
+Pratique: quanto vale `#!c 0000 1010`? E `#!c 0001 0000`? Como se escreve o `13` em binário?
 
 ??? resposta
 
@@ -514,19 +517,27 @@ Pratique: quanto vale `0000 1010`? E `0001 0000`? Como se escreve o `13` em bin�
 
 #### Quantos valores cabem em n bits?
 
-Com 4 dígitos decimais vamos de `0000` a `9999`, ou seja, $10^4 = 10\,000$ números. Com 4 bits, temos $2^4 = 16$ números, de `0000` (0) a `1111` (15). Em geral, **n bits representam $2^n$ valores diferentes**.
+Com 4 dígitos decimais vamos de `0000` a `9999`, ou seja, $10^4 = 10\,000$ números. Com 4 bits, temos $2^4 = 16$ números, de `#!c 0000` (0) a `#!c 1111` (15). Em geral, **n bits representam $2^n$ valores diferentes**.
 
 Na esmagadora maioria dos computadores, um grupo de 8 bits é chamado de **byte**, e consegue representar $2^8 = 256$ valores, de 0 a 255. Guarde esse número, ele vai explicar vários comportamentos do `#!c char`.
 
 ### char
 
-Representa um único caractere, como uma letra do alfabeto ou um sinal de pontuação.
+Esse tipo representa um único caractere, como uma letra do alfabeto ou um sinal de pontuação. Os valores são representados por um número ou um único carácter entre aspas simples (`''`):
 
-```c
-char caractere = 'a';
-```
+=== "Número"
 
-Lembra do começo do capítulo, quando vimos que o binário `0100 0011` (67 em decimal) pode ser interpretado de formas diferentes? Agora veremos isso na prática:
+    ```c
+    char caractere = 65;
+    ```
+
+=== "Com aspas simples"
+
+    ```c
+    char caractere = 'a';
+    ```
+
+O código a seguir mostra o que acontece ao exibir o carácter "C" como um carácter mesmo - a partir do formatador `%c`, mas também como exibi-lo como um **número**:
 
 ```c
 #include <stdio.h>
@@ -542,13 +553,15 @@ int main(void)
 }
 ```
 
-Declaramos uma variável do tipo `#!c char` chamada `letra_C` e usamos o `%c` para imprimir o **caractere** no terminal. Em seguida fazemos algo esquisito: imprimimos a mesma variável com o `%d`, como se fosse um `#!c int`. Por que o código funciona, e por que ele exibe `67`?
+Por que o imprimir um carácter como número funciona, e por que ele exibe `67`?
 
-Por debaixo dos panos, o `#!c char` é só um **número inteiro**. A linguagem C define que ele ocupa **1 byte**, e é isso - na maioria dos computadores, vale 8 bits, ou seja, **256** possíveis valores.
+Por debaixo dos panos, o `#!c char` é só um **número inteiro positivo**. A linguagem C define que ele ocupa **1 byte**, e isso - na maioria dos computadores, vale 8 bits, ou seja, **256** possíveis valores.
 
-A linguagem C **não sabe** que o número `67` é a letra `C`. Quem faz essa associação é uma **tabela de codificação**. O `%c` diz ao `#!c printf` para enviar o valor ao terminal **como um caractere**, e é o terminal que consulta a sua tabela para desenhar a letra; já o `%d` diz para mostrá-lo como número. Por isso a mesma variável aparece de duas formas.
+A linguagem C **não sabe** que o número `67` é a letra `C`. Quem faz essa associação é uma **tabela de codificação**. O `%c` diz ao `#!c printf` para enviar o valor ao terminal **como um caractere**, e é o terminal que consulta a sua tabela para desenhar a letra; já o `%d` diz para mostrar a "real forma" desse carácter. Por isso a mesma variável aparece de duas formas.
 
-#### De onde vem a tabela?
+#### O que é essa tabela?
+
+<!-- FIX: Traçar um paralelo entre o código Morse e o sistema binário para explicar o que são e por quê as tabelas de conversão são usadas. Falta esse parágrafo -->
 
 A linguagem C **não define** qual tabela deve ser usada. Ela só exige que o `#!c char` seja capaz de representar um conjunto básico de caracteres (letras sem acento, dígitos e pontuação comuns). Quem escolhe a tabela de verdade é o **sistema operacional**, o **terminal** e o **compilador**.
 
@@ -573,7 +586,7 @@ Em UTF-8, apenas os 128 primeiros valores ocupam 1 byte. Caracteres como `ê` e 
 
 #### E o `\n`?
 
-Quando escrevemos `#!c \n`, não temos um caractere `\` seguido de um `n`: a **barra invertida** (`\`) inicia uma **sequência de escape**, que representa **um único caractere** difícil de digitar. O `#!c \n`, por exemplo, é o caractere de **nova linha**, que vale `#!c 10` na tabela ASCII. Ele é um **caractere de controle**: os valores de `#!c 0` a `#!c 31` da tabela não são símbolos visíveis, mas sim **comandos** para o terminal, como quebrar a linha.
+Quando escrevemos `#!c \n`, a **barra invertida** (`\`) inicia uma **sequência de escape**, que representa **um único caractere** difícil de digitar. O `#!c \n`, por exemplo, é o caractere de **nova linha**, que vale `#!c 10` na tabela ASCII. Ele é um dos **caracteres de controle**, que na tabela ASCII, vão de de `#!c 0` até `#!c 31`; eles não são símbolos visíveis, mas sim **comandos** para o terminal, como quebrar a linha.
 
 Algumas sequências de escape:
 
@@ -641,7 +654,7 @@ int main(void)
 
     Chamamos os estados **verdadeiro** e **falso** de `#!c true` e `#!c false`, respectivamente.
 
-Diferente dos outros tipos primitivos, para declararmos uma variável booleana precisamos primeiro importar sua definição da Biblioteca Padrão, com o `#!c #include <stdbool.h>`. Isso acontece porque, na versão 11 do C (chamada de "C11"), o tipo booleano nativo se chama `#!c _Bool`; o header `#!c stdbool.h` define os nomes `#!c bool`, `#!c true` e `#!c false` para facilitar a leitura. (A partir da versão 23, esses três nomes passam a ser palavras reservadas e o header deixa de ser necessário.)
+Diferente dos outros tipos primitivos, para declararmos uma variável booleana precisamos primeiro importar sua definição da Biblioteca Padrão, com o `#!c #include <stdbool.h>`. Isso acontece porque, na versão chamada C11, o tipo booleano nativo se chama `#!c _Bool`; o header `#!c stdbool.h` define os nomes `#!c bool`, `#!c true` e `#!c false` para facilitar a leitura. (A partir da versão 23, esses três nomes passam a ser _palavras reservadas_ e o header deixa de ser necessário.)
 
 Podemos imprimir um `#!c bool` com o `%d`:
 
@@ -663,7 +676,7 @@ Aparece `1` para `#!c true` e `0` para `#!c false`, pois, por debaixo dos panos,
 
 ## Regras de Nomenclatura
 
-Cada variável ou função que criamos precisa de um **nome**, para que possamos nos referir a ela depois. Esses nomes são chamados formalmente de **identificadores**, e valem para variáveis, funções e outros elementos.
+Cada variável ou função que criamos precisa de um **nome** para que possamos nos referir a ela depois. Esses nomes são chamados formalmente de **identificadores**, e valem para variáveis, funções e outros elementos.
 
 Para o compilador, o identificador é só uma sequência de caracteres que ele precisa **separar do resto do código**. Se os nomes pudessem ter qualquer símbolo, ele não saberia onde um nome termina e outra coisa começa. As regras existem para tornar essa separação **inequívoca**.
 
@@ -673,7 +686,7 @@ Um identificador pode ser formado por:
 
 - Letras **minúsculas** e **maiúsculas** (`a` a `z`, `A` a `Z`);
 - **Dígitos** (`0` a `9`); e
-- O **sublinhado** (`_`), também chamado de *underscore*.
+- O **sublinhado** (`_`), também chamado de _underscore_.
 
 Isso significa que **espaços** e símbolos como `-`, `+`, `.` e `@` **não** são permitidos. O motivo é simples: todos eles já têm outro significado para o compilador. Veja o que acontece com `-`:
 
@@ -735,7 +748,7 @@ A razão é a mesma de antes: o compilador precisa saber **logo no primeiro cara
 
 ### Maiúsculas e minúsculas
 
-A linguagem C é ***case-sensitive***, isto é, **diferencia** letras maiúsculas de minúsculas. Os nomes `vida`, `Vida` e `VIDA` são três identificadores **diferentes**:
+A linguagem C é _**case-sensitive**_, isto é, **diferencia** letras maiúsculas de minúsculas. Os nomes `vida`, `Vida` e `VIDA` são três identificadores **diferentes**:
 
 ```c
 #include <stdio.h>
@@ -764,7 +777,7 @@ int café = 3;
 
 A explicação está na história. Quando o C foi criado, os computadores usavam tabelas de caracteres **sem acentos**, como o ASCII (que vimos em [char](#char)). Com o Unicode, os padrões mais novos da linguagem (C99 e C11) passaram a permitir **outros caracteres** em identificadores, mas **deixam a decisão para cada compilador**. O GCC, a partir da versão 10, aceita nomes escritos diretamente em UTF-8.
 
-Mas só porque *pode* funcionar, não significa que *deve* ser usado:
+Mas só porque _pode_ funcionar, não significa que _deve_ ser usado:
 
 - O código fica **menos portável**: outro compilador, ou outra versão do GCC, pode recusá-lo.
 - Se o arquivo for salvo em uma **codificação diferente** da esperada pelo compilador (lembra que `ê` ocupa mais de 1 byte em UTF-8?), o nome pode ser lido de forma errada.
@@ -774,7 +787,7 @@ Por isso, escreva `cafe` e `pontuacao` mesmo que o seu compilador aceite `café`
 
 ### Palavras reservadas
 
-Algumas palavras têm um **significado fixo** dentro da linguagem, como `#!c int`, `#!c return`, `#!c if` e `#!c while`. Elas são chamadas de **palavras reservadas** (ou *keywords*) e **não podem** ser usadas como identificadores:
+Algumas palavras têm um **significado fixo** dentro da linguagem, como `#!c int`, `#!c return`, `#!c if` e `#!c while`. Elas são chamadas de **palavras reservadas** (ou _keywords_) e **não podem** ser usadas como identificadores:
 
 ```c
 int return = 5;
@@ -812,7 +825,7 @@ Você não precisa decorar nada disso. Com o tempo, o seu editor vai **colorir**
 
 Existem nomes que o compilador **aceita**, mas que causam problemas por debaixo dos panos.
 
-**Começar com sublinhado.** Nomes que começam com `_` seguido de uma letra maiúscula (como `_Vida`), ou com dois sublinhados (como `__vida`), são **reservados** para o compilador e a Biblioteca Padrão. Usá-los é um *comportamento indefinido*, isto é, o padrão da linguagem não define o que acontece, já que eles podem entrar em conflito com algo que o compilador define por conta própria. Os que começam com `_` e uma letra minúscula também são reservados quando declarados fora de qualquer função. A regra prática é: **não comece nomes com sublinhado**.
+**Começar com sublinhado.** Nomes que começam com `_` seguido de uma letra maiúscula (como `_Vida`), ou com dois sublinhados (como `__vida`), são **reservados** para o compilador e a Biblioteca Padrão. Usá-los é um _comportamento indefinido_, isto é, o padrão da linguagem não define o que acontece, já que eles podem entrar em conflito com algo que o compilador define por conta própria. Os que começam com `_` e uma letra minúscula também são reservados quando declarados fora de qualquer função. A regra prática é: **não comece nomes com sublinhado**.
 
 **Reutilizar nomes da Biblioteca Padrão.** Nada impede você de criar uma variável chamada `#!c printf` ou `scanf`:
 
@@ -826,7 +839,7 @@ Dentro de uma função, isso apenas **esconde** a função original (em [Funçõ
 
 Existe um limite para o tamanho de um identificador, mas ele é **muito grande**: o padrão do C11 exige que o compilador distinga nomes por pelo menos os **63 primeiros caracteres** (31 para nomes visíveis entre arquivos). Na prática, você nunca vai esbarrar nisso.
 
-Nem sempre foi assim. No C original, dos anos 1970, só os **8 primeiros caracteres** de um nome importavam e, mesmo no C89, nomes visíveis entre arquivos só precisavam ser distintos nos **6 primeiros** (uma limitação dos *linkers* da época). Duas variáveis chamadas `pontuacao_jogador1` e `pontuacao_jogador2` poderiam ser vistas como a **mesma coisa**, já que os primeiros 8 caracteres, `pontuaca`, são iguais! Isso ajuda a explicar por que tantos nomes antigos da Biblioteca Padrão são curtos e enigmáticos, como `strcpy`, `strlen` e `#!c printf`. Hoje esses limites são grandes o bastante para não nos preocuparmos, então não há motivo para economizar letras.
+Nem sempre foi assim. No C original, dos anos 1970, só os **8 primeiros caracteres** de um nome importavam e, mesmo no C89, nomes visíveis entre arquivos só precisavam ser distintos nos **6 primeiros** (uma limitação dos _linkers_ da época). Duas variáveis chamadas `pontuacao_jogador1` e `pontuacao_jogador2` poderiam ser vistas como a **mesma coisa**, já que os primeiros 8 caracteres, `pontuaca`, são iguais! Isso ajuda a explicar por que tantos nomes antigos da Biblioteca Padrão são curtos e enigmáticos, como `strcpy`, `strlen` e `#!c printf`. Hoje esses limites são grandes o bastante para não nos preocuparmos, então não há motivo para economizar letras.
 
 ### O nome só existe para humanos
 
@@ -838,10 +851,10 @@ Ou seja, os nomes são feitos **para humanos**, e o computador se vira sem eles.
 
 Além das regras (o que o compilador **exige**), existem as **convenções** (o que a comunidade **recomenda**). Neste guia vamos usar:
 
-- ***snake_case*** para variáveis e funções: todas as letras em minúsculas, com palavras separadas por sublinhado, como em `saldo_final` e `nota_final`;
+- _**snake_case**_ para variáveis e funções: todas as letras em minúsculas, com palavras separadas por sublinhado, como em `saldo_final` e `nota_final`;
 - Nomes **descritivos em português**, sem acentos nem abreviações misteriosas, como `pontuacao` em vez de `p` ou `pont`; e
 
-Outros projetos usam convenções diferentes, como o *camelCase* (`saldoFinal`). O importante é **escolher uma e ser consistente** em todo o código.
+Outros projetos usam convenções diferentes, como o _camelCase_ (`saldoFinal`). O importante é **escolher uma e ser consistente** em todo o código.
 
 ## Variáveis Constantes
 
@@ -890,7 +903,7 @@ $ gcc -o main main.c
 ```
 
 É a segunda linha da saída do comando que nos interessa: `error: assignment of read-only variable ‘pi’`.
-Ela fala que ocorreu um erro ao atribuir algum valor a uma variável *read-only*, do inglês "apenas de leitura", chamada `pi`. Esse erro é uma garantia do compilador de que não podemos alterar variáveis constantes.
+Ela fala que ocorreu um erro ao atribuir algum valor a uma variável _read-only_, do inglês "apenas de leitura", chamada `pi`. Esse erro é uma garantia do compilador de que não podemos alterar variáveis constantes.
 
 Se amanhã nós precisarmos aumentar a precisão da constante `pi`, isto é, aumentar o número de casas depois da vírgula, nós só precisamos alterar em **um lugar** - se não usássemos constantes, e o `pi` fosse usado em dezenas de cálculos, teríamos que procurar cada caso com o valor `3.14` e trocá-lo. Por exemplo, para atualizar a constante:
 
@@ -926,7 +939,7 @@ int main(void)
 }
 ```
 
-Você verá que a variável `numero` armazena um valor imprevisível, o chamado **lixo de memória**: o que já estava naquele espaço antes de o programa usá-lo. Em alguns computadores o valor pode se repetir (como `#!c 0`), mas isso é coincidência e não pode ser contado. Na verdade, o padrão da linguagem diz que ler uma variável não inicializada é um *comportamento indefinido*. O motivo disso ficará claro em [Memória I](./memoria-1.md), por ora, sempre inicialize suas variáveis para evitar usar valores imprevisíveis acidentalmente.
+Você verá que a variável `numero` armazena um valor imprevisível, o chamado **lixo de memória**: o que já estava naquele espaço antes de o programa usá-lo. Em alguns computadores o valor pode se repetir (como `#!c 0`), mas isso é coincidência e não pode ser contado. Na verdade, o padrão da linguagem diz que ler uma variável não inicializada é um _comportamento indefinido_. O motivo disso ficará claro em [Memória I](./memoria-1.md), por ora, sempre inicialize suas variáveis para evitar usar valores imprevisíveis acidentalmente.
 
 ### Valores Mágicos
 

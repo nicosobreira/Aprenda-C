@@ -21,7 +21,7 @@ Este guia tenta um terceiro caminho, conectando cada conceito à memória, ao co
 
 <div class="grid cards" markdown>
 
-- :lucide-rocket: __Primeiros Passos__
+- :lucide-rocket: **Primeiros Passos**
 
     ---
 
@@ -29,7 +29,7 @@ Este guia tenta um terceiro caminho, conectando cada conceito à memória, ao co
 
     [Começar →](modulos/instalacao.md)
 
-- :lucide-layers: __Fundamentos__
+- :lucide-layers: **Fundamentos**
 
     ---
 
@@ -37,7 +37,7 @@ Este guia tenta um terceiro caminho, conectando cada conceito à memória, ao co
 
     [Ver módulos →](modulos/variaveis.md)
 
-- :lucide-cpu: __Avançado__
+- :lucide-cpu: **Avançado**
 
     ---
 
@@ -70,7 +70,7 @@ Me limitei a usar IA para:
 
 ## Colaboração
 
-Caso encontre um erro em algum módulo ou tenha alguma sugestão, sinta-se livre para abrir uma *issue* no [GitHub](https://github.com/nicosobreira/Aprenda-C). Não sou um especialista em C, por isso suas contribuições são muito valiosas!
+Caso encontre um erro em algum módulo ou tenha alguma sugestão, sinta-se livre para abrir uma _issue_ no [GitHub](https://github.com/nicosobreira/Aprenda-C). Não sou um especialista em C, por isso suas contribuições são muito valiosas!
 
 ## Agradecimentos
 

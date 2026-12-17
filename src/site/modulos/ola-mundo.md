@@ -21,7 +21,7 @@ mkdir intro
 cd intro
 ```
 
-O comando `mkdir` (de *make directory*) cria uma pasta nova, e o `cd` (de *change directory*) entra dentro dela. A partir de agora, todo comando que rodarmos no terminal vai valer **dentro** dessa pasta `intro`. Esse mesmo padrão se repete nos próximos módulos: ao chegar em Variáveis, por exemplo, você criaria uma pasta `variaveis`, e assim por diante.
+O comando `mkdir` (de _make directory_) cria uma pasta nova, e o `cd` (de _change directory_) entra dentro dela. A partir de agora, todo comando que rodarmos no terminal vai valer **dentro** dessa pasta `intro`. Esse mesmo padrão se repete nos próximos módulos: ao chegar em Variáveis, por exemplo, você criaria uma pasta `variaveis`, e assim por diante.
 
 ## Criando e Editando Arquivos
 
@@ -118,7 +118,7 @@ Vamos entender esse código começando pela função `main` — o coração de t
 
 As funções em C são semelhantes às da matemática. Dentro dos parênteses são colocados os parâmetros da função: quando escrevemos `f(x)`, dizemos que `x` é um parâmetro da função `f`. Nesse caso, os parênteses contêm a palavra `#!c void`, indicando que essa função não recebe nenhum argumento. É importante salientar que nem sempre esse é o caso; a função `main` pode sim receber parâmetros, mas veremos isso mais para frente.
 
-O `#!c int` é usado para indicar que essa função **retornará** um valor do tipo *inteiro* em algum momento da execução da função `main`. Esse valor é retornado com o `#!c return`; ele vai para o **sistema operacional** e mostra se o programa executou corretamente, retornando `#!c 0`, ou falhou em algum momento, retornando um valor diferente de `#!c 0`, como `#!c 1` ou `#!c 128`. Diferentes números indicam diferentes erros.
+O `#!c int` é usado para indicar que essa função **retornará** um valor do tipo _inteiro_ em algum momento da execução da função `main`. Esse valor é retornado com o `#!c return`; ele vai para o **sistema operacional** e mostra se o programa executou corretamente, retornando `#!c 0`, ou falhou em algum momento, retornando um valor diferente de `#!c 0`, como `#!c 1` ou `#!c 128`. Diferentes números indicam diferentes erros.
 
 O comando `#!c return` encerra a função na mesma hora. Se você colocar o `#!c return 0;` antes do `#!c printf`, como no código a seguir, o programa fechará imediatamente e o texto nunca será exibido. Faça esse teste antes de continuar.
 
@@ -153,7 +153,7 @@ Você deve estar se perguntando: de onde vem a função `#!c printf`? Nós não 
 
 A resposta é a **Biblioteca Padrão do C**: um conjunto de funções prontas que já vêm junto com a linguagem, para tarefas comuns, como exibir texto na tela ou ler dados do usuário. Pense nela como uma caixa de ferramentas: em vez de cada programador precisar inventar sua própria forma de escrever no terminal, a Biblioteca Padrão já oferece essa ferramenta pronta, chamada `#!c printf`, para todo mundo usar.
 
-Essas ferramentas ficam organizadas em arquivos chamados de ***headers*** (do inglês, "cabeçalhos"), reconhecidos pela extensão `.h`. Cada header guarda um grupo de funções parecidas entre si. O header `#!c stdio.h`, por exemplo, guarda as funções de entrada e saída (**i**nput/**o**utput), como o `#!c printf` e o `#!c scanf`.
+Essas ferramentas ficam organizadas em arquivos chamados de _**headers**_ (do inglês, "cabeçalhos"), reconhecidos pela extensão `.h`. Cada header guarda um grupo de funções parecidas entre si. O header `#!c stdio.h`, por exemplo, guarda as funções de entrada e saída (**i**nput/**o**utput), como o `#!c printf` e o `#!c scanf`.
 
 O `#!c #include <stdio.h>` é o que **libera o uso** dessas funções no nosso código. Sem essa linha, o compilador não saberia o que é `#!c printf`, e o programa não compilaria.
 
@@ -163,7 +163,7 @@ O `#!c #include <stdio.h>` é o que **libera o uso** dessas funções no nosso c
 
 ## printf
 
-A função `#!c printf` **imprime** (*print*) textos **formatados** (*f*) no terminal. Nós veremos os diferentes tipos de formatação em [Variáveis](./variaveis.md), mas o que você precisa saber agora é que o `#!c printf` escreve o texto "Olá, Mundo!" no terminal.
+A função `#!c printf` **imprime** (_print_) textos **formatados** (_f_) no terminal. Nós veremos os diferentes tipos de formatação em [Variáveis](./variaveis.md), mas o que você precisa saber agora é que o `#!c printf` escreve o texto "Olá, Mundo!" no terminal.
 
 Nós precisamos colocar esse `#!c \n`, lido como "barra **n**ova linha", no final para quebrar a linha. Tire ele e veja como a saída sai meio grudada.
 
@@ -333,7 +333,7 @@ Note que elas apontam para o mesmo lugar do erro principal: linha 3, coluna 5, o
 
 Aqui temos um aviso, não um erro. Uma tradução seria: `declaração implícita incompatível da função embutida ‘printf’`.
 
-O compilador GCC já conhece algumas funções da Biblioteca Padrão, como o `printf`, por serem muito usadas. Elas são chamadas de funções embutidas (*built-in functions*), e o GCC sabe qual é a forma correta de usá-las: quais parâmetros recebem e o que retornam. Em resumo, o compilador está dizendo: "você usou uma função que eu conheço, mas do jeito errado, porque não me disse de onde ela vem".
+O compilador GCC já conhece algumas funções da Biblioteca Padrão, como o `printf`, por serem muito usadas. Elas são chamadas de funções embutidas (_built-in functions_), e o GCC sabe qual é a forma correta de usá-las: quais parâmetros recebem e o que retornam. Em resumo, o compilador está dizendo: "você usou uma função que eu conheço, mas do jeito errado, porque não me disse de onde ela vem".
 
 Lembre-se do que vimos em gravidade: um `warning` sozinho não impede a compilação, mas indica que algo provavelmente está errado. Aqui, ele só aparece junto do `error`, mas em outros programas você poderá ter um executável gerado com avisos. Não os ignore!
 
