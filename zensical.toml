@@ -23,8 +23,8 @@ nav = [
       "exercicios/repeticao.md",
       "modulos/funcoes.md",
       "exercicios/funcoes.md",
-      "modulos/listas.md",
-      "exercicios/listas.md",
+      "modulos/arrays.md",
+      "exercicios/arrays.md",
   ] },
   { "Avançado" = [
       "modulos/memoria-1.md",

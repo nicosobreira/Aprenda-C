@@ -125,7 +125,7 @@ int main(void)
     A décima idade não existe, mas seu valor é: 18
     ```
 
-Essa é uma particulariedade do **compilador** - o erro está no código, é só o `gcc` que não o "vê". Mais para frente veremos como contornar essa limitação.
+Essa é uma particularidade do **compilador** - o erro está no código, é só o `gcc` que não o "vê". Mais para frente veremos como contornar essa limitação.
 
 ## Inicialização
 
@@ -200,11 +200,11 @@ int main(void)
 
 Somamos os três elementos da lista `temperaturas` usando um `#! for` loop: declaramos uma variável chamada `i` que serve como o **índice** da lista; depois, verificamos se `i` é estritamente menor que 3, ou seja, o tamanho da lista. Ao final, incrementamos a variável `i` por 1, avançando para o próximo índice.
 
----
+### Exercício
 
-Como vimos em [Estruturas de Repetição](./repeticao.md), usamos o `#!c for` quando sabemos o número de iterações do loop e o `#!c while` quando não sabemos. No problema a seguir você deverá o `#!c while` para descobrir se um array **possui ou não** um elemento; o código inicial é esse:
+Crie um programa que verifique se um valor (armazenado na variável de mesmo nome) **existe** no array de cinco elementos chamado `idades`. Caso o valor exista, o valor retornado da função `main` deve ser `0`, do contrário deve ser `1`.
 
-```c
+```c title="achar.c"
 #include <stdio.h>
 
 int main(void)
@@ -214,45 +214,100 @@ int main(void)
 
     // ...
 
-    return 0;
+    return 1;
 }
 ```
 
-Você deve criar um programa que verifique se o `valor` **existe** no array de cinco elementos chamado `idades`. A saída do programa deve ser "Sim" caso o elemento exista e "Não", caso contrário. Com as variáveis de exemplo acima a saída esperada é a seguinte:
+Além dos valores de saída, uma mensagem deve ser exibida. Com as variáveis de teste acima, a saída é:
 
 ```console
 $ ./achar
 Sim, o valor 22 está no índice 2 do array.
 ```
 
-Percebe que só **uma** mensagem foi exibida, mesmo que 22 esteja em `idades` duas vezes.
+Perceba que só **uma** mensagem foi exibida, mesmo que 22 esteja em `idades` duas vezes (nos índices `#!c 2` e `#!c 4`).
 
-Teste com os seguintes valores:
+Quando o `valor` não está em `idades` (como no código à esquerda), a saída é a da direita:
+
+<div class="grid" markdown>
+
+```c title="achar.c"
+int valor = 22;
+int idades[5] = {8, 9, 10, 16, 21};
+```
+
+```console title="Saída"
+$ ./achar
+Não, o valor 22 não está no array.
+```
+
+</div>
+
+O **mesmo** código deve funcionar para esses três casos de teste:
 
 === "Teste 1"
 
-    ```c
-        int valor = 22;
-        int idades[5] = {60, 18, 22, 34, 22};
+    ```c title="achar.c"
+    int valor = 10;
+    int idades[5] = {60, 18, 22, 34, 10};
+    ```
+
+    ```console title="Saída"
+    $ ./achar
+    Sim, o valor 10 está no índice 4 do array.
     ```
 
 === "Teste 2"
 
-    ```c
-        int valor = 18;
-        int idades[5] = {18, 22, 30, 40, 20};
+    ```c title="achar.c"
+    int valor = 18;
+    int idades[5] = {18, 22, 30, 40, 20};
+    ```
+
+    ```console title="Saída"
+    $ ./achar
+    Sim, o valor 18 está no índice 0 do array.
     ```
 
 === "Teste 3"
 
-    ```c
-        int valor = 12;
-        int idades[5] = {13, 14, 15, 16, 17};
+    ```c title="achar.c"
+    int valor = 12;
+    int idades[5] = {13, 14, 15, 16, 17};
+    ```
+
+    ```console title="Saída"
+    $ ./achar
+    Não, o valor 12 não está no array.
     ```
 
 ??? resposta
 
-    aas
+    <!--FIX: Como explicar a resposta ?-->
+
+    ```c
+    #include <stdbool.h>
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int valor = 22;
+        int idades[5] = {60, 18, 22, 34, 22};
+
+        for (int i = 0; i < 5; i++)
+        {
+            if (idades[i] == valor)
+            {
+                printf("Sim, o valor %d está no índice %d do array.\n", valor, i);
+                return 0;
+            }
+        }
+
+        printf("Não, o valor %d não está no array.\n", valor);
+
+        return 1;
+    }
+    ```
 
 ## O que acontece por debaixo dos panos?
 
@@ -265,7 +320,7 @@ O computador tem dois tipos principais de memória:
 - As **não voláteis** (HD e SSD), que mantêm os dados mesmo sem energia, por isso guardam fotos, vídeos e os próprios programas, como o executável que o GCC gera.
 - Já as **voláteis** (RAM) perdem os dados ao desligar o computador, pois guardam os bits em circuitos que precisam de energia constante.
 
-O processador lê e escreve diretamente na RAM, mas não no disco - é essa diferença que faz a memória RAM ser mais rápida. Ao executar `./main`, o sistema operacional **copia o programa do disco para a RAM**, e é lá que as variáveis vivem. Isso compensa porque a RAM é muito mais rápida para responder: o primeiro byte chega em dezenas de nanossegundos, contra dezenas de microssegundos em um SSD. Se a RAM levasse 1 segundo para responder, o SSD levaria alguns minutos.
+O processador lê e escreve diretamente na RAM, mas não no disco - é essa diferença que faz a memória RAM ser mais rápida: se a RAM levasse 1 segundo para responder, um SSD levaria alguns minutos. Ao executar `./main`, o sistema operacional **copia o programa do disco para a RAM**, e é na RAM que as variáveis vivem.
 
 ### Blocos e endereços
 
@@ -277,7 +332,21 @@ Pense na RAM como uma sequência de "blocos" bem pequenos que, juntos, formam um
 
 Assim como os elementos de um array, cada byte possui um **endereço** único - que é um **número** usado para o identificar na memória, ou seja, um **índice**. O tamanho do endereço também depende do _hardware_.
 
-Usamos o operador `#!c &` (o "e" comercial) para ver o **endereço de memória de uma variável** da seguinte forma: `#!c &variavel`.
+???+ exemplo "Representação gráfica"
+
+    A imagem abaixo é uma ótima visualização da memória RAM: dentro de cada "caixa" há um valor de 1 byte; acima está o endereço (o índice) desse byte - que vai de `0` até `n - 1`, totalizando `n` bytes. O terceiro byte (endereço `2`) está em destaque, ele _pode_ ser a letra "C", que vimos em [Variáveis](./variaveis.md).
+
+    ![Memória RAM como uma sequência de números](../assets/imagens/arrays/memoria-dec-claro.webp#only-light)
+    ![Memória RAM como uma sequência de números](../assets/imagens/arrays/memoria-dec-escuro.webp#only-dark)
+
+    Os mesmos valores em **binário** são:
+
+    ![Memória RAM como uma sequência de bytes](../assets/imagens/arrays/memoria-bin-claro.webp#only-light)
+    ![Memória RAM como uma sequência de bytes](../assets/imagens/arrays/memoria-bin-escuro.webp#only-dark)
+
+    Na realidade, o valor de `n` é muito grande. Uma memória RAM de 4 Giga bytes - tamanho considerado pequeno para um PC atual - possui por volta de **4 bilhões** de bytes. Como o último endereço vale `n - 1`, para essa memória RAM o último endereço seria $4 \times 10^9 - 1$, que vale $3999999999$.
+
+Em C, usamos o operador `#!c &` (o "e" comercial) para ver o **endereço de memória de uma variável** da seguinte forma: `#!c &variavel`.
 Para exibir esse endereço em **hexadecimal** usamos o `%p` no `#!c printf`:
 
 ```c
@@ -293,7 +362,7 @@ int main(void)
 }
 ```
 
-!!! importante "Sistema Hexadecimal"
+??? importante "Sistema Hexadecimal"
 
     O `%p` mostra o endereço em **hexadecimal**, e não em decimal. A saída será algo como:
 
@@ -313,13 +382,13 @@ int main(void)
     | 14 | `1110` | `E` |
     | 15 | `1111` | `F` |
 
-    Os pesos das posições são potências de **16**, assim como eram potências de 2 no binário. O prefixo `0x` indica que o número é hexadecimal, e não faz parte do valor: sem ele, `10` seria dez, e `0x10` vale $1 \times 16 + 0 = 16$.
+    Os pesos das posições são potências de **16**, assim como eram potências de 2 no binário. O prefixo `0x` indica que o número é hexadecimal, e não faz parte do valor.
 
     **Por que usar hexadecimal para endereços?** Porque cada dígito hexadecimal corresponde a exatamente **4 bits**, então um byte (8 bits) são sempre **2 dígitos**. A conversão com o binário é direta, sem nenhuma conta. Lembra do `0100 0011`, que vale 67? Separando em grupos de 4 bits, temos `0100` = `4` e `0011` = `3`, ou seja, `0x43`. Conferindo: $4 \times 16 + 3 = 67$.
 
-    Escrever um endereço de 64 bits em binário exigiria 64 dígitos, e em hexadecimal bastam 16 (o `printf` omite os zeros à esquerda, por isso o nosso tem menos). É um jeito compacto de escrever bits, sem perder a ligação com eles.
+    Escrever um endereço de 64 bits em binário exigiria 64 dígitos, e em hexadecimal bastam 16 (o `printf` omite os zeros à esquerda, por isso o nosso tem menos). **É um jeito compacto de escrever bits, sem perder a ligação com eles**.
 
-Execute o programa várias vezes e perceberá que o valor do endereço muda constantemente; isso é devido a como o sistema operacional reserva a memória para o programa - caso nada seja inicializado, a variável vai receber um valor aleatório sem nenhuma conexão com o valor que estava antes no mesmo endereço; esse é o lixo de memória.
+Execute o programa várias vezes e perceberá que o valor do endereço muda constantemente; isso é devido a como o sistema operacional reserva a memória para o programa - caso nada seja inicializado, a variável vai receber um valor aleatório sem nenhuma conexão com o valor que estava antes no mesmo endereço; **esse é o lixo de memória**.
 
 ### Alocação Contígua na Memória
 
