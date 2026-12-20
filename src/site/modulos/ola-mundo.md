@@ -10,7 +10,7 @@ Vamos estabelecer uma regra que seguiremos por todo o guia: **a cada novo módul
 
 Abra o VS Code e, dentro dele, abra o terminal integrado com o atalho ++ctrl+'`'++ (ou pelo menu **Terminal > New Terminal**).
 
-!!! importante "No Windows"
+??? windows "No Windows"
 
     Configure o terminal integrado do VS Code para usar o **PowerShell** por padrão, já que os comandos que ensinamos neste guia foram pensados para ele, não para o Prompt de Comando (`cmd`). Para isso, aperte ++ctrl+shift+p++, digite `Terminal: Select Default Profile` e escolha `PowerShell` na lista. Feche o terminal aberto e abra um novo para a mudança ter efeito.
 
@@ -64,7 +64,7 @@ Vamos entender essa linha, pedaço por pedaço:
 - `main.c`: é o arquivo de código-fonte que queremos compilar.
 - `-o main`: diz ao GCC qual nome deve ser dado ao **executável gerado**. Sem essa opção, o GCC usaria um nome genérico. Aqui, escolhemos chamar o nosso de `main`, mas poderia ser qualquer outro.
 
-!!! importante "No Windows"
+??? windows "No Windows"
 
     O GCC adiciona a extensão `.exe` automaticamente ao nome escolhido, então o executável se chamará `main.exe`, mesmo você tendo digitado só `main` no comando.
 
@@ -209,7 +209,7 @@ $ gcc -o main main.c
     5 |     printf("Olá, Mundo!\n")
       |                            [01;31m^[m
       |                            [32m;[m
-    6 | 
+    6 |
     7 |         [32mreturn[m 0;
       |         [32m~~~~~~[m
 ```
@@ -242,14 +242,14 @@ Essa é a explicação do erro, uma tradução da mensagem seria: `O ‘;’ é 
     5 |     printf("Olá, Mundo!\n")
       |                            [01;31m^[m
       |                            [32m;[m
-    6 | 
+    6 |
     7 |         [32mreturn[m 0;
       |         [32m~~~~~~[m
 ```
 
 Ao final, temos o trecho do código que gerou o erro. Antes do trecho começar, são colocados alguns espaços (nesse caso quatro) para indicar a qual mensagem o erro se refere. As marcações `5 |`, `6 |` e `7 |` indicam **as linhas no código** em que o erro aconteceu, seguido por seus conteúdos.
 
-Já as linhas que possuem apenas `|`, sem numeração, são anotações sobre o erro que o compilador está passando para nós. O compilador "grifou" o `#!c return` com uma sequência de til (`~~~~~~`) e sinalizou que devemos adicionar um ponto e vírgula ao final do `#!c printf` da seguinte maneira:
+Já as linhas que possuem apenas `|`, sem numeração, são anotações sobre o erro que o compilador está passando para nós. O compilador "grifou" o `#!c return` com uma sequência de til (`#!ansi-color [32m~~~~~~[m`) e sinalizou que devemos adicionar um ponto e vírgula ao final do `#!c printf` da seguinte maneira:
 
 ```ansi-color
 [01;31m^[m
