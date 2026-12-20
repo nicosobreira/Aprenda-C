@@ -3,6 +3,7 @@ title: Início
 hide:
   - toc
 ---
+
 # Aprenda C
 
 !!! dica "A linguagem C sem esconder o que acontece debaixo dos panos"
