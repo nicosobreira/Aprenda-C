@@ -1,3 +1,7 @@
+---
+status: andamento
+---
+
 # Modulos
 
 - Separação de arquivos `.c` e `.h`. Por que é importante?

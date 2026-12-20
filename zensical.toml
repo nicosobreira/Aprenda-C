@@ -52,7 +52,11 @@ extra_css = [
   "stylesheets/codigo.css",
   "stylesheets/texto.css",
   "stylesheets/admonitions.css",
+  "stylesheets/status.css",
 ]
+
+[project.extra.status]
+andamento = "Módulo em produção"
 
 [project.theme]
 language = "pt-BR"

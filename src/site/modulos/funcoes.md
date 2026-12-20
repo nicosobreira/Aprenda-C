@@ -1,3 +1,7 @@
+---
+status: andamento
+---
+
 # Funções
 
 Já estamos usando diversas funções, como o `main`, `printf` e `scanf`. Agora, vamos entender sua sintaxe e, principalmente, **como criar nossas funções** e **por que** elas são tão importantes.

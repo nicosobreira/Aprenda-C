@@ -1,3 +1,7 @@
+---
+status: andamento
+---
+
 # Memória I
 
 - Explicar como muitas coisas sobre a memória do C é específico de como um **computador moderno** funciona.

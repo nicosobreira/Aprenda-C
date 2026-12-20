@@ -1,3 +1,7 @@
+---
+status: andamento
+---
+
 # String
 
 - Caracteres acentuados e emojis

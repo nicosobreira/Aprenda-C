@@ -1,10 +1,16 @@
+---
+status: andamento
+---
+
 # Leitura
+
+<!-- TODO: ensinar `break` e `continue`. Eles são importantes para um problema dentro do capítulo de Listas, na seção sobre o poder das estruturas de repetição. -->
 
 Como o nome já diz, as estruturas de repetição nos permitem **repetir** blocos de código. Para entender o poder dessas estruturas, vamos entender como **pedir dados ao usuário** enquanto os nosso programas estão sendo executados, mas mais importante como usar dessas estruturas para **validar** as entradas.
 
 ## scanf I
 
-Existem alguns jeitos de pedir dados aos usuários em C. O primeiro método que veremos é usando a função `#!c scanf`, declarada no *header* `#!c <stdio.h>`. Quando essa função é executada, o programa para até que o usuário digite a tecla ++enter++, antes disso o usuário deve digitar o que está sendo pedido. Veja o programa a seguir, que pede para o usuário digitar um número inteiro e mostra esse número mais dois:
+Existem alguns jeitos de pedir dados aos usuários em C. O primeiro método que veremos é usando a função `#!c scanf`, declarada no _header_ `#!c <stdio.h>`. Quando essa função é executada, o programa para até que o usuário digite a tecla ++enter++, antes disso o usuário deve digitar o que está sendo pedido. Veja o programa a seguir, que pede para o usuário digitar um número inteiro e mostra esse número mais dois:
 
 ```c
 #include <stdio.h>
@@ -122,7 +128,7 @@ Note ainda que não usamos o `#!c '\n'` no `#!c printf` que indica o que o usuá
 
 ## `#!c do while`
 
-Agora vamos pensar no seguinte problema: para um usuário logar no sistema, ele deve digitar uma senha de 4 dígitos; **enquanto** a senha for incorreta, uma nova senha deve ser pedida, *não existe limites de tentativas*.
+Agora vamos pensar no seguinte problema: para um usuário logar no sistema, ele deve digitar uma senha de 4 dígitos; **enquanto** a senha for incorreta, uma nova senha deve ser pedida, _não existe limites de tentativas_.
 
 Com o que sabemos até agora, tente implementar **uma tentativa** para esse sistema: caso o `#!c scanf` não tenha sucesso em ler a tentativa do usuário, a mensagem `#!c "Erro de digitação!"` aparece, e é retornado `#!c 1` da função `#!c main` (terminando o programa); caso o usuário digite a senha errada, a mensagem `#!c "Senha errada!"` é exibida, e é retornado `#!c 2` da função `#!c main`; do contrário a senha está certa, e a mensagem `#!c "Login feito."` é exibida.
 Utilize o código abaixo como base, aqui a variável `#!c senha` é um inteiro:
