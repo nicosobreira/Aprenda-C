@@ -51,6 +51,7 @@ extra_css = [
   "stylesheets/cores.css",
   "stylesheets/codigo.css",
   "stylesheets/texto.css",
+  "stylesheets/admonitions.css",
 ]
 
 [project.theme]
