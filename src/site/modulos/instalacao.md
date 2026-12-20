@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # Instalando o C
 
 Quando falo em "instalar o C", me refiro a instalar um **compilador** da linguagem (veremos o que é um compilador em [O que é C?](./linguagem-c.md)). Ao longo do guia, vamos usar o compilador chamado GCC.
@@ -8,11 +13,9 @@ Siga os passos dependendo do sistema operacional que está usando: Windows, Linu
 
 === "No Windows"
 
-    !!! info
-
-        Não confunda com o "Prompt de Comando". O PowerShell é o terminal mais atualizado do Windows.
-
     Vamos usar o PowerShell, o terminal padrão do Windows, para instalar o GCC. A Microsoft oferece `winget`, um gerenciador de pacotes que já vem instalado no Windows 10 e 11 por padrão.
+
+    !!! atenção "Não confunda o "Prompt de Comando" com o PowerShell!"
 
     **Cole os comandos** com o atalho ++ctrl+shift+v++.
 

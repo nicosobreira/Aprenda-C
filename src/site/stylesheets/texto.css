@@ -23,7 +23,10 @@
 .md-typeset h2 {
   box-sizing: border-box;
   padding-bottom: 0.3em;
-  border-bottom: 1px solid var(--cor-neutra);
+  border-bottom: 0.05rem solid var(--md-default-fg-color--lightest);
   margin: 0 0 1em 0;
 }
 
+.md-typeset hr{
+  border-bottom: 0.1rem solid var(--cor-neutra);
+}

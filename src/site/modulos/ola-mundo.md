@@ -78,11 +78,11 @@ Por fim, para rodar o programa que acabamos de compilar:
 ./main
 ```
 
+Nesse caso, o nosso programa **não deve fazer nada** mesmo.
+
 !!! atenção
 
     Repare no `./` antes do nome do executável. Isso indica ao terminal que o programa está na **pasta atual**, e não em algum outro lugar do sistema. Sem esse prefixo, o terminal não vai encontrar o `main`.
-
-Nesse caso, o nosso programa **não deve fazer nada** mesmo.
 
 O ciclo de **editar com `code`, compilar com `gcc` e executar com `./main`** vai se repetir em praticamente todo capítulo do guia, então vale a pena se acostumar com ele desde já.
 Você também pode usar as teclas "Seta para Cima" e "Seta para Baixo" para navegar pelo **histórico de comandos** - que são os últimos comandos executados no terminal.
@@ -145,7 +145,7 @@ int main(void) {
 }
 ```
 
-E está tudo certo. A linguagem C é bem flexível quanto ao modo como escolhemos formatar o nosso código. Quebrar uma linha para a abertura das chaves é um costume meu, e é o que vou usar ao longo desse guia.
+E está tudo certo. A linguagem C é bem flexível quanto ao modo como escolhemos formatar o nosso código. Esse estilo acima é chamado de **K&R**, já o que vamos usar ao longo do guia quebra uma linha para a abertura das chaves: é o estilo chamado de **Allman**.
 
 ## include
 
