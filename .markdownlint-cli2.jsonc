@@ -4,7 +4,7 @@
   "ignores": [
     ".testes/**",
     ".venv/**",
-    "site/**"
+    "build/**"
   ],
   "config": {
     "default": true,
@@ -34,7 +34,10 @@
         "details",
         "summary",
         "p",
-        "a"
+        "a",
+        "div",
+        "video",
+        "source"
       ]
     },
     "MD024": {
