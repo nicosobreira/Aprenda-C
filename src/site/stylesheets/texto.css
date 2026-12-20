@@ -17,6 +17,12 @@
 
 .md-typeset p code,
 .md-typeset li code {
-  white-space: nowrap;
   word-break: normal;
+}
+
+.md-typeset h2 {
+  box-sizing: border-box;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--cor-neutra);
+  margin: 0 0 1em 0;
 }
