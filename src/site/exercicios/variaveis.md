@@ -310,7 +310,7 @@ Para `7200`:
 ??? resposta
 
     ```c
-# include <stdio.h>
+    # include <stdio.h>
 
     int main(void)
     {
