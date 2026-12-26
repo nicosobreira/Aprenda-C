@@ -26,7 +26,7 @@ int main(void)
     double soma = temperatura_1 + temperatura_2 + temperatura_3 + temperatura_4 + temperatura_5;
     double media = soma / 5.0;
 
-    printf("A média de temperatura é %gºC\n", media);
+    printf("A média de temperatura é %g°C\n", media);
 
     return 0;
 }
@@ -51,17 +51,17 @@ int main(void)
 }
 ```
 
-Essa declaração reserva _espaço na memória_ para guardar exatamente cinco números do tipo `#!c double` na variável `temperaturas`; primeiro informamos o **tipo** dos elementos, depois o **nome** do array e, entre colchetes (`[]`), o **total** de elementos que ele poderá guardar - também chamado de **comprimento** do array. Após a declaração não é possível **expandir** o número de elementos.
+Essa declaração reserva _espaço na memória_ para guardar exatamente cinco números do tipo `#!c double` na variável `temperaturas` - esses são os chamados **elementos** do array. Primeiro informamos o **tipo** dos elementos, depois o **nome** do array e, entre colchetes (`[]`), o **total** de elementos que ele poderá guardar - também chamado de **comprimento** do array. Após a declaração não é possível **expandir** o número de elementos.
 
-A declaração abaixo guarda 10 valores do tipo `#!c int` na variável `idades`:
+A declaração abaixo guarda três valores do tipo `#!c int` na variável `idades`:
 
 ```c
-int idades[10];
+int idades[3];
 ```
 
 ## Acessando os Elementos pelo Índice
 
-Cada elemento dentro de um array é identificada por uma posição chamada de **índice**. Para alterar o **valor armazenado** no **segundo elemento** do array `#!c int idades[3]`, indicamos o elemento que vamos acessar (`#!c idades[1]`) e usamos da atribuição (`#!c =`) para mudar o valor:
+Cada elemento dentro de um array é identificado por uma posição chamada de **índice**. Para alterar o **valor armazenado** no **segundo elemento** do array `#!c int idades[3]`, indicamos o elemento que vamos acessar (`#!c idades[1]`) e usamos da atribuição (`#!c =`) para mudar o valor:
 
 ```c hl_lines="3"
 int idades[3];
@@ -101,7 +101,7 @@ printf("Segunda idade vale: %d.\n", idades[1]);
     ```
 
     ```console title="Compilando e executando"
-    $ gcc -Wall -Wextra -o main main.c
+    $ gcc -Wall -o main main.c
     $ ./main
     A décima idade não existe, mas seu valor é: 12
     ```
@@ -132,9 +132,8 @@ int main(void)
 }
 ```
 
-Ainda estamos com o mesmo problema: o código não é expansível. A seguir veremos como utilizar **estruturas de repetição** junto com os arrays para resolver essas questões.
+O problema continua: o código não está expansível. Para resolvê-lo, é necessário usar os arrays junto às **estruturas de repetição**, mas antes, vamos ver uma maneira mais compacta de inicializar os elementos de um array.
 
-<!--
 ## Inicialização
 
 Assim como variáveis normais, se você declarar um array e não atribuir valores aos seus elementos ele conterá **valores aleatórios** (o "lixo de memória").
@@ -173,22 +172,20 @@ int main(void)
     double soma = temperaturas[0] + temperaturas[1] + temperaturas[2] + temperaturas[3] + temperaturas[4];
     double media = soma / 5.0;
 
-    printf("A média de temperatura é %gºC\n", media);
+    printf("A média de temperatura é %g°C\n", media);
 
     return 0;
 }
 ```
 
-Uma coisa que não vimos ao declarar arrays é a possibilidade de utilizar uma **variável como o tamanho** dele, mas ao fazer isso **não podemos inicializar o array com valores entre chaves** (motivo que veremos mais para frente).
-
-No código abaixo, a variável `#!c int total` é usada como o tamanho do array `#!c temperaturas`:
+Uma coisa que não vimos ao declarar arrays é a possibilidade de utilizar uma **expressão como o tamanho** dele, como o **valor de uma variável**. Esses arrays são chamados de "arrays de comprimento variável"; no código abaixo, a variável `#!c int total` é usada como o tamanho do array `#!c temperaturas`:
 
 ```c hl_lines="5-6"
 #include <stdio.h>
 
 int main(void)
 {
-    int total = 5;
+    const int total = 5;
     double temperaturas[total];
 
     temperaturas[0] = 20.0;
@@ -205,13 +202,36 @@ int main(void)
     return 0;
 }
 ```
--->
+
+Mas ao declarar arrays dessa maneira, **não podemos inicializar o array com valores entre chaves** (motivo que veremos mais para frente).
 
 ## Percorrendo um array com `#!c for`
 
-<!-- FIX: Em algum momento o valor mágico `3` deve ser problematizado, mas pesquisar se arrays na stack com comprimento dinâmico é uma boa prática. -->
+???+ nota "Retomando a solução"
 
-A verdadeira força dos arrays surge quando os combinamos com as **estruturas de repetição**. Em vez de acessar cada posição manualmente, podemos usar a variável de controle do `#!c for` como o **índice** do array. Primeiro, vamos usar um `#!c for` para **pedir** ao usuário digitar as temperaturas de apenas três dias, a partir da função `#!c leia_double` que vimos em [Funções](./funcoes.md):
+    ```c
+    #include <stdio.h>
+
+    int main(void)
+    {
+        double temperaturas[5];
+
+        temperaturas[0] = 20.0;
+        temperaturas[1] = 21.0;
+        temperaturas[2] = 22.0;
+        temperaturas[3] = 23.0;
+        temperaturas[4] = 24.0;
+
+        double soma = temperaturas[0] + temperaturas[1] + temperaturas[2] + temperaturas[3] + temperaturas[4];
+        double media = soma / 5.0;
+
+        printf("A média de temperatura é %g°C\n", media);
+
+        return 0;
+    }
+    ```
+
+Em vez de acessar cada posição manualmente, podemos usar a variável de controle do `#!c for` como o **índice** do array. Primeiro, vamos usar um `#!c for` para **pedir** para o usuário digitar as temperaturas de apenas três dias, a partir da função `#!c leia_double` que vimos em [Funções](./funcoes.md):
 
 === "Código"
 
@@ -238,14 +258,40 @@ A verdadeira força dos arrays surge quando os combinamos com as **estruturas de
     }
     ```
 
-=== "`leia_double`"
+=== "`#!c leia_double`"
 
-    <!-- FIX: Colocar o corpo da função. -->
+    ```c
+    double leia_double(void)
+    {
+        double numero;
+
+        bool leitura_valida = false;
+        do
+        {
+            printf("> ");
+
+            int r = scanf("%lf", &numero);
+            if (r != 1)
+            {
+                while (getchar() != '\n')
+                {
+                }
+
+                printf("Digite um número real!\n");
+            }
+            else
+            {
+                leitura_valida = true;
+            }
+        } while (!leitura_valida);
+
+        return numero;
+    }
+    ```
 
 Os índices dos arrays começam em `#!c 0`, portanto a variável de controle `i` também deve ser nula; é por isso que ao informar ao usuário o dia da temperatura que ele deve digitar, somamos `#!c 1` a `i` (não faz sentido pedir pelo "dia 0"!). Como o array `temperaturas` não tem um elemento de índice `#!c 3`, o `i` tem que ser **estritamente** menor que `#!c 3` (`#!c <`), mas **nunca igual**.
 
-!!! bug "Limite do `#!c for` incorreto"
-    <!-- FIX: pensar em um nome melhor para esse bug-->
+!!! bug "Erro por um (_off-by-one_)"
 
     Tente adivinhar quantas iterações vão acontecer no código a seguir:
 
@@ -270,7 +316,7 @@ Os índices dos arrays começam em `#!c 0`, portanto a variável de controle `i`
     }
     ```
 
-    O código acima apresenta um erro muito sutil, trocamos o `#!c <` pelo `#!c <=`, o que faz o `#!c 3` ser considerado como um índice.
+    O código acima apresenta um erro muito sutil, trocamos o `#!c <` pelo `#!c <=`, o que faz o `#!c 3` ser considerado como um índice. Portanto o código irá rodar quatro vezes, acessando um elemento que **não existe** no array, sem nenhum aviso.
 
 Por fim, podemos calcular a soma das temperaturas de dois jeitos:
 
@@ -304,7 +350,7 @@ Por fim, podemos calcular a soma das temperaturas de dois jeitos:
 
         double media = soma / 3.0;
 
-        printf("A média de temperatura é %gºC\n", media);
+        printf("A média de temperatura é %g°C\n", media);
 
         return 0;
     }
@@ -334,24 +380,25 @@ Por fim, podemos calcular a soma das temperaturas de dois jeitos:
 
         double media = soma / 3.0;
 
-        printf("A média de temperatura é %gºC\n", media);
+        printf("A média de temperatura é %g°C\n", media);
 
         return 0;
     }
     ```
 
-<!-- FIX: melhorar minha argumentação a favor dos dois ifs e contra um if. -->
+<!-- FIX: Mostrar um exemplo onde a performance é diminuida por conta de mais de um for loop (contraponto). -->
 
-A verdade é que as duas versões dos códigos estão certas, mas cada uma tem sua desvantagem. Quando usamos dois `#!c for`, cada seção do código passa a ter **uma responsabilidade única**, o que é muito útil para:
+A verdade é que as duas versões dos códigos estão certas, mas cada uma tem sua vantagem. Quando usamos dois `#!c for`, cada seção do código passa a ter **uma responsabilidade única**, o que é muito útil para:
 
 - Adicionar mais funcionalidades ao código, como exibir as temperaturas em ordem crescente ou decrescente e as maiores e menores durante um período personalizado.
-- Clareza na leitura do código.
+- Testar cada parte separadamente.
+- Clareza na leitura.
 
-Ao usar apenas um `#!c for`, com o que conhecemos da linguagem C, perdemos essas duas vantagens, mas essa estratégia de concentrar cálculos em um único loop **pode** fazer o código ficar mais eficiente - dependendo das **operações** feitas. Como estamos apenas calculando uma soma, existe um custo muito pequeno, por isso a primeira versão é a melhor para esse caso.
+Ao usar apenas um `#!c for`, perdemos essas duas vantagens, mas essa estratégia de concentrar cálculos em um único loop **pode** fazer o código ficar mais eficiente - dependendo das **operações** feitas e **comprimento** do array. Como estamos apenas calculando uma soma para um número pequeno de dias, existe um custo muito pequeno, por isso a primeira versão é a melhor para esse caso.
 
 !!! info "Usando a segunda versão"
 
-    Nesse módulo estamos vendo como **agrupar** valores do **mesmo tipo**. Em [Structs](./structs.md) veremos como agrupar valores de **diferentes tipos**, o que vai nos possibilitar explorar melhor a primeira versão.
+    Nesse módulo estamos vendo como **agrupar** valores do **mesmo tipo**. Em [Structs](./structs.md) veremos como agrupar valores de **diferentes tipos**, o que vai nos possibilitar explorar melhor a segunda versão.
 
 ### Exercício
 
@@ -375,7 +422,7 @@ Crie um programa que verifique se um `valor` (armazenado na variável de mesmo n
 
     </div>
 
-!!! failure "Caso o valor **não** exista"
+!!! falha "Caso o valor **não** exista"
 
     <div class="grid" markdown>
 
@@ -398,8 +445,8 @@ Esse é o código base:
 
 int main(void)
 {
-    int valor = 22;
-    int idades[5] = {60, 18, 22, 34, 22};
+    const int valor = 22;
+    const int idades[5] = {60, 18, 22, 34, 22};
 
     // ...
 
@@ -412,8 +459,8 @@ A **mesma** resposta deve funcionar para esses três casos de teste:
 === "Teste 1"
 
     ```c title="achar.c"
-    int valor = 10;
-    int idades[5] = {60, 18, 22, 34, 10};
+    const int valor = 10;
+    const int idades[5] = {60, 18, 22, 34, 10};
     ```
 
     ```console title="Saída"
@@ -424,8 +471,8 @@ A **mesma** resposta deve funcionar para esses três casos de teste:
 === "Teste 2"
 
     ```c title="achar.c"
-    int valor = 18;
-    int idades[5] = {18, 22, 30, 40, 20};
+    const int valor = 18;
+    const int idades[5] = {18, 22, 30, 40, 20};
     ```
 
     ```console title="Saída"
@@ -436,8 +483,8 @@ A **mesma** resposta deve funcionar para esses três casos de teste:
 === "Teste 3"
 
     ```c title="achar.c"
-    int valor = 12;
-    int idades[5] = {13, 14, 15, 16, 17};
+    const int valor = 12;
+    const int idades[5] = {13, 14, 15, 16, 17};
     ```
 
     ```console title="Saída"
@@ -447,16 +494,14 @@ A **mesma** resposta deve funcionar para esses três casos de teste:
 
 ??? resposta
 
-    <!--FIX: Como explicar a resposta ?-->
-
     ```c
     #include <stdbool.h>
     #include <stdio.h>
 
     int main(void)
     {
-        int valor = 22;
-        int idades[5] = {60, 18, 22, 34, 22};
+        const int valor = 22;
+        const int idades[5] = {60, 18, 22, 34, 22};
 
         bool possui_valor = false;
         for (int i = 0; i < 5; i++)
@@ -484,24 +529,43 @@ A **mesma** resposta deve funcionar para esses três casos de teste:
 
 ## Funções e Arrays
 
-Antes de fazermos um exercício, temos uma última melhoria a fazer: refatorar o código usando funções. Como o programa está muito pequeno, pode parecer que essa etapa é irrelevante, mas logo logo você verá sua importância. Vamos começar criando uma função que calcula a soma de **qualquer** array do tipo `#!c double`.
+Temos uma última melhoria a fazer: refatorar o código usando funções. Como o programa está muito pequeno, pode parecer que essa etapa é irrelevante, mas logo logo você verá sua importância. Vamos começar criando uma função que calcula a soma de **qualquer** array do tipo `#!c double`.
 
-Essa é a assinatura de uma função chamada `print_array` que imprime os elementos de um array, na variável de mesmo nome:
+Essa é a assinatura de uma função chamada `imprima_array` que imprime os elementos de um array, na variável de mesmo nome:
 
 ```c
-void print_array(int comprimento, int array[])
+void imprima_array(int comprimento, int array[])
 ```
 
-Passar o comprimento do array e o próprio array é uma particularidade da linguagem C, sem ele não conseguimos percorrer cada elemento do array, como na definição da função a seguir:
+Passar o comprimento do array e o próprio array é uma particularidade da linguagem C, sem ele não conseguimos percorrer cada elemento, como na definição da função a seguir:
 
 ```c
-void print_array(int comprimento, int array[])
+void imprima_array(int comprimento, int array[])
 {
     for (int i = 0; i < comprimento; i++)
     {
         printf("%d: %d\n", i, array[i]);
     }
 }
+```
+
+Para usar essa função em outra, fazemos:
+
+```c hl_lines="9"
+#include <stdio.h>
+
+void imprima_array(int comprimento, int array[]);
+
+int main(void)
+{
+    int notas[5] = {5, 2, 3, 1, 4};
+
+    imprima_array(5, notas);
+
+    return 0;
+}
+
+// Definição de imprima_array ...
 ```
 
 !!! dica "Dica de nomenclatura"
@@ -512,60 +576,355 @@ void print_array(int comprimento, int array[])
 
 ### Exercício 1
 
-_Refatorar o código em funções_
+Refatore a última solução do problema da média de temperatura usando **funções** - com responsabilidades únicas. Pense em bons nomes e motivos para cada funcionalidade. Se a função receber arrays, não se esqueça de passar o comprimento também.
+
+```c title="temp.c"
+#include <stdbool.h>
+#include <stdio.h>
+
+double leia_double(void);
+
+int main(void)
+{
+    double temperaturas[3];
+
+    for (int i = 0; i < 3; i++)
+    {
+        printf("Digite a temperatura do dia %d.\n", i + 1);
+
+        temperaturas[i] = leia_double();
+    }
+
+    double soma = 0;
+    for (int i = 0; i < 3; i++)
+    {
+        soma += temperaturas[i];
+    }
+
+    double media = soma / 3.0;
+
+    printf("A média de temperatura é %g°C\n", media);
+
+    return 0;
+}
+```
+
+??? info "Dica 1"
+
+    O primeiro `#!c for` é um bom canditado para uma função chamada `leia_temperaturas`, por exemplo.
+
+??? info "Dica 2"
+
+    O segundo `#!c for` é um bom canditado para uma função chamada `calc_soma_array`, `somatorio_array` ou algo nessa linha.
+
+??? resposta
+
+    === "Código"
+
+        ```c title="temp.c"
+        #include <stdbool.h>
+        #include <stdio.h>
+
+        double leia_double(void);
+
+        void leia_temperaturas(int comprimento, double temperaturas[]);
+        double somatorio_array(int comprimento, double array[]);
+
+        int main(void)
+        {
+            double temperaturas[3];
+
+            leia_temperaturas(3, temperaturas);
+
+            double soma = somatorio_array(3, temperaturas);
+            double media = soma / 3.0;
+
+            printf("A média de temperatura é %g°C\n", media);
+
+            return 0;
+        }
+        ```
+
+    === "`#!c leia_temperaturas`"
+
+        ```c
+        void leia_temperaturas(int comprimento, double temperaturas[])
+        {
+            for (int i = 0; i < comprimento; i++)
+            {
+                printf("Digite a temperatura do dia %d.\n", i + 1);
+
+                temperaturas[i] = leia_double();
+            }
+        }
+        ```
+
+    === "`#!c somatorio_array`"
+
+        ```c
+        double somatorio_array(int comprimento, double array[])
+        {
+            double soma = 0;
+            for (int i = 0; i < comprimento; i++)
+            {
+                soma += array[i];
+            }
+
+            return soma;
+        }
+        ```
 
 ### Exercício 2
 
-_Adicionar novas funcionalidades, como: procurar pelo maior e menor elemento e imprimir todas as temperaturas acima de 30º_
+Com o código refatorado, leia um valor chamado `temperatura_maior_que` do usuário e imprima **todas** as temperaturas do array maiores que esta variável.
+
+Você precisa criar uma função para essa operação, mas pode começar escrevendo a lógica em `main` e passar para um função depois.
+
+=== "Existe temperaturas maiores que"
+
+    ```console hl_lines="11-12"
+    $ ./temp
+    Digite a temperatura do dia 1.
+    > 20.5
+    Digite a temperatura do dia 2.
+    > -10
+    Digite a temperatura do dia 3.
+    > 7
+    A média de temperatura é 5.83333°C
+    Digite um valor de temperatura.
+    > 5
+    Essas são as temperaturas maiores que 5°C:
+    20.5 7
+    ```
+
+=== "Não existe"
+
+    ```console hl_lines="11-12"
+    $ ./temp
+    Digite a temperatura do dia 1.
+    > -10.8
+    Digite a temperatura do dia 2.
+    > -5.2
+    Digite a temperatura do dia 3.
+    > 0
+    A média de temperatura é -5.33333°C
+    Digite um valor de temperatura.
+    > 30
+    Essas são as temperaturas maiores que 30°C:
+    <vazio>
+    ```
+
+??? resposta
+
+    === "Código"
+
+        ```c title="temp.c" hl_lines="9 26-27"
+        #include <stdbool.h>
+        #include <stdio.h>
+
+        double leia_double(void);
+        void leia_temperaturas(int comprimento, double temperaturas[]);
+
+        double somatorio_array(int comprimento, double array[]);
+
+        void imprime_array_maior_que(int comprimento, double array[], double maior_que);
+
+        int main(void)
+        {
+            double temperaturas[3];
+
+            leia_temperaturas(3, temperaturas);
+
+            double soma = somatorio_array(3, temperaturas);
+            double media = soma / 3.0;
+
+            printf("A média de temperatura é %g°C\n", media);
+
+            printf("Digite um valor de temperatura.\n");
+            double maior_que = leia_double();
+
+            printf("Essas são as temperaturas maiores que %g°C:\n", maior_que);
+            imprime_array_maior_que(3, temperaturas, maior_que);
+
+            return 0;
+        }
+        ```
+
+    === "`#!c imprime_array_maior_que`"
+
+        ```c
+        void imprime_array_maior_que(int comprimento, double array[], double maior_que)
+        {
+            bool existe_maior_que = false;
+
+            for (int i = 0; i < comprimento; i++)
+            {
+                if (array[i] > maior_que)
+                {
+                    printf("%g ", array[i]);
+
+                    existe_maior_que = true;
+                }
+            }
+
+            if (existe_maior_que)
+            {
+                printf("\n");
+            }
+            else
+            {
+                printf("<vazio>\n");
+            }
+        }
+        ```
+
+    Perceba como a refatoração feita no exerício passado ajudou a manter uma boa estrutura da função `main`. Sem essas funções, a complexidade teria crescido tanto que o código ficaria difícil de ler. Compare essas duas versões da função `main`:
+
+    === "Sem funções"
+
+        ```c linenums="1"
+        int main(void)
+        {
+            double temperaturas[3];
+
+            for (int i = 0; i < 3; i++)
+            {
+                printf("Digite a temperatura do dia %d.\n", i + 1);
+
+                temperaturas[i] = leia_double();
+            }
+
+            double soma = 0;
+            for (int i = 0; i < 3; i++)
+            {
+                soma += temperaturas[i];
+            }
+
+            double media = soma / 3.0;
+
+            printf("A média de temperatura é %g°C\n", media);
+
+            printf("Digite um valor de temperatura.\n");
+            double maior_que = leia_double();
+
+            printf("Essas são as temperaturas maiores que %g°C:\n", maior_que);
+            bool existe_maior_que = false;
+
+            for (int i = 0; i < 3; i++)
+            {
+                if (temperaturas[i] > maior_que)
+                {
+                    printf("%g ", temperaturas[i]);
+
+                    existe_maior_que = true;
+                }
+            }
+
+            if (existe_maior_que)
+            {
+                printf("\n");
+            }
+            else
+            {
+                printf("<vazio>\n");
+            }
+
+            return 0;
+        }
+        ```
+
+    === "Com funções"
+
+        ```c linenums="1"
+        int main(void)
+        {
+            double temperaturas[3];
+
+            leia_temperaturas(3, temperaturas);
+
+            double soma = somatorio_array(3, temperaturas);
+            double media = soma / 3.0;
+
+            printf("A média de temperatura é %g°C\n", media);
+
+            printf("Digite um valor de temperatura.\n");
+            double maior_que = leia_double();
+
+            printf("Essas são as temperaturas maiores que %g°C:\n", maior_que);
+            imprime_array_maior_que(3, temperaturas, maior_que);
+
+            return 0;
+        }
+        ```
 
 ## Expandindo para mais dias
 
-???+ nota "Última versão do código"
+<!-- TODO: Mostrar que é possível criar um array com um tamanho vindo de uma variável. Com isso, usar da função `leia_int_positivo` (corrigida para ler de 1 até +inf) para pedir ao usuário o total de dias. -->
+
+<!-- TODO: problematizar essa decisão. Mostrar o que acontece para valores muito grande. Falar que o problema será explicado em [Memória I](./memoria-1.md) e corrigido em [Memória II](./memoria-2). -->
+
+???+ nota "Retomando a última solução"
+
+    Apenas a função `main` do exerício passado:
 
     ```c
-    #include <stdio.h>
-
     int main(void)
     {
-        double temperaturas[3] = {20.0, 21.0, 22.0};
+        double temperaturas[3];
 
-        double soma = 0;
+        leia_temperaturas(3, temperaturas);
 
-        for (int i = 0; i < 3; i++)
-        {
-            soma += temperaturas[i];
-        }
-
+        double soma = somatorio_array(3, temperaturas);
         double media = soma / 3.0;
 
-        printf("A média de temperatura é %gºC\n", media);
+        printf("A média de temperatura é %g°C\n", media);
+
+        printf("Digite um valor de temperatura.\n");
+        double maior_que = leia_double();
+
+        printf("Essas são as temperaturas maiores que %g°C:\n", maior_que);
+        imprime_array_maior_que(3, temperaturas, maior_que);
 
         return 0;
     }
     ```
 
-O maior problema que impede expandir o calculo da média para mais (ou até menos) dias no código acima é **o comprimento do array ser um valor mágico**. Note como o `#!c 3` é usado em diversos lugares: primeiro para declarar o comprimento do array, depois para percorrê-lo (elemento por elemento) e por último para calcular a média. Se fosse necessário calcular a média para um único dia, uma semana ou um mês teríamos que mudar o comprimento do array nesses três lugares, e ainda por cima, inserir os valores das temperaturas.
+O maior problema que impede expandir o calculo da média para mais (ou até menos) dias no código acima é o comprimento do array ser um **valor mágico**. Note como o `#!c 3` é usado para declarar o array, passar o comprimento para as funções `somatorio_array` e `imprime_array_maior_que`, e calcular a `media`.
 
-Para resolver esse problema vamos primeiro modificar como lemos os dados das temperaturas: agora vamos pedir para o usuário digitar o **total** de dias - e usar esse valor na declaração, `#!c for` e cálculo da média - para em seguida pedir as temperaturas medidas em cada um, para então calcular a média.
-Podemos usar as funções `#!c leia_int` e `#!c leia_double` que criamos em [Funções](./funcoes.md), para pedir esses dados. Tente fazer essa alteração a partir do código abaixo:
+A primeira vista, usar arrays de tamanho variável é a melhor opção. Eles nos possibilitam **pedir** pelo **total de dias**, com a função `leia_int`, e alterar o comprimento do array de acordo:
 
-```c
+```c hl_lines="11 13"
 #include <stdio.h>
+#include <stdbool.h>
 
 int leia_int(void);
-double leia_double(void);
+
+// Outras declarações ...
 
 int main(void)
 {
-    printf("Digite o total de dias.\n");
+    printf("Digite o número de dias.\n");
+    int dias = leia_int();
 
-    int total = leia_int();
-    double temperaturas[total];
+    double temperaturas[dias];
 
-    // ...
+    leia_temperaturas(dias, temperaturas);
+
+    double soma = somatorio_array(dias, temperaturas);
+    double media = soma / dias;
+
+    printf("A média de temperatura é %g°C\n", media);
+
+    printf("Digite um valor de temperatura.\n");
+    double maior_que = leia_double();
+
+    printf("Essas são as temperaturas maiores que %g°C:\n", maior_que);
+    imprime_array_maior_que(dias, temperaturas, maior_que);
 
     return 0;
 }
+
+// Definições ...
 ```
 
 ??? pergunta "Será que devo copiar e colar as funções `#!c leia`?"
@@ -633,438 +992,61 @@ int main(void)
         }
         ```
 
-## O que acontece por debaixo dos panos?
+??? pergunta "Curiosidade: Por que o primeiro índice é o `#!c 0`?"
 
-Vimos que declarar um array e até uma variável "reserva espaço na memória", mas o que isso significa? Agora que entendemos a sintaxe básica dos arrays, vamos entender **como o computador organiza um**.
+    Em C, o motivo é o **deslocamento** que vimos acima: o índice diz quantos elementos pular a partir do endereço base. Mas existe um segundo argumento, independente da memória, vindo da matemática.
 
-### Onde ficam as variáveis?
+    Em 1982, uma década depois da criação do C, [Edsger W. Dijkstra](https://en.wikipedia.org/wiki/Edsger_W._Dijkstra) escreveu o artigo [Why numbering should start at zero](https://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD831.html). Ele não foi o motivo da escolha do C, mas explica por que ela se mostrou uma boa convenção. Abaixo está um resumo da ideia dele, com exemplos em C.
 
-O computador tem dois tipos principais de memória:
+    Existem quatro jeitos de escrever a sequência $2, 3, 4, 5$ com desigualdades, onde $i$ é um número inteiro:
 
-- As **não voláteis** (HD e SSD), que mantêm os dados mesmo sem energia, por isso guardam fotos, vídeos e os próprios programas (como o executável que o GCC gera).
-- Já as **voláteis** (RAM) perdem os dados ao desligar o computador, pois guardam os bits em circuitos que precisam de energia constante.
+    - **a)** $2 \le i \lt 6$
+    - **b)** $1 \lt i \le 5$
+    - **c)** $2 \le i \le 5$
+    - **d)** $1 \lt i \lt 6$
 
-O processador lê e escreve diretamente na RAM, mas não no disco - é essa diferença que faz a memória RAM ser mais rápida: se a RAM levasse 1 segundo para responder, um SSD levaria alguns minutos. Ao executar `./main`, o sistema operacional **copia o programa do disco para a RAM**, e é na RAM que as variáveis vivem.
+    **Limite inferior: prefira o `≤`.** Nas opções b) e d) o limite inferior é excluído. Para uma sequência que começa no menor número natural, o $0$, isso exige um limite **negativo**:
 
-### Blocos e endereços
+    - b) $-1 \lt i \le 2$
+    - d) $-1 \lt i \lt 3$
 
-!!! nota
+    O $-1$ nem é um número natural, o que é feio. Sobram a) e c).
 
-    Lembre-se de que **1 bit** é um valor que pode ser `0` ou `1`; **1 byte** nada mais é do que um conjunto de 8 bits.
+    **Limite superior: prefira o `<`.** Na opção c) o limite superior é incluído. Quando a sequência começa em $0$ e fica **vazia**, isso também exige um limite negativo:
 
-Pense na RAM como uma sequência de "blocos" bem pequenos que, juntos, formam uma grande lista. Cada bloco tem **tamanho fixo**, determinado pelo _hardware_, e nos computadores modernos ele é de **1 byte**.
+    - a) $0 \le i \lt 0$
+    - c) $0 \le i \le -1$
 
-Assim como os elementos de um array, cada byte possui um **endereço** único - que é um **número** usado para o identificá-lo na memória, ou seja, um **índice**. O tamanho do endereço depende do tamanho da memória RAM disponível.
+    Sobra a opção a), que é a forma que usamos nos `#!c for` loops.
 
-???+ exemplo "Representação gráfica"
+    **Começar em `#!c 0` ou em `#!c 1`?** Com a opção a), uma sequência de `total` elementos é $0 \le i \lt total$ começando em $0$, mas $1 \le i \lt total + 1$ começando em $1$. Esse `#!c + 1` é o que "suja" o código:
 
-    A imagem abaixo é uma ótima visualização da memória RAM: dentro de cada "caixa" há um valor de 1 byte; acima está o endereço desse byte - que vai de `0` até `n - 1`, totalizando `n` bytes. O terceiro byte (endereço `2`) está em destaque, ele _pode_ ser a letra "C", que vimos em [Variáveis](./variaveis.md).
+    === "Começando em `#!c 0`"
 
-    ![Memória RAM como uma sequência de números](../assets/imagens/arrays/memoria-dec-claro.webp#only-light)
-    ![Memória RAM como uma sequência de números](../assets/imagens/arrays/memoria-dec-escuro.webp#only-dark)
+        ```c
+        const int total = 10;
 
-    Os mesmos valores em **binário** são:
+        for (int i = 0; i < total; i++)
+        {
+            printf("%d ", i);
+        }
 
-    ![Memória RAM como uma sequência de bytes](../assets/imagens/arrays/memoria-bin-claro.webp#only-light)
-    ![Memória RAM como uma sequência de bytes](../assets/imagens/arrays/memoria-bin-escuro.webp#only-dark)
+        printf("\n");
+        ```
 
-    Na realidade, o valor de `n` é muito grande. Uma memória RAM de 4 Giga bytes - tamanho considerado pequeno para um PC atual - possui por volta de **4 bilhões** de bytes. Como o último endereço vale `n - 1`, para essa memória RAM o último endereço seria $4 \times 10^9 - 1$, que vale $3999999999$.
+    === "Começando em `#!c 1`"
 
-Em C, usamos o operador `#!c &` (o "e" comercial) para ver o **endereço de memória de uma variável** da seguinte forma: `#!c &variavel`.
-Para exibir esse endereço em **hexadecimal** usamos o `%p` no `#!c printf`:
+        ```c
+        const int total = 10;
 
-```c
-#include <stdio.h>
+        for (int i = 1; i < total + 1; i++)
+        {
+            printf("%d ", i);
+        }
 
-int main(void)
-{
-    int idade = 18;
+        printf("\n");
+        ```
 
-    printf("Endereço de idade: %p\n", &idade);
+    Começando em $0$, a diferença entre os limites é exatamente a quantidade de elementos, e duas faixas vizinhas, como $0 \le i \lt 3$ e $3 \le i \lt 6$, se encaixam sem repetir nem pular nenhum índice.
 
-    return 0;
-}
-```
-
-??? importante "Sistema Hexadecimal"
-
-    O `%p` mostra o endereço em **hexadecimal**, e não em decimal. A saída será algo como:
-
-    ```
-    Endereço de idade: 0x7ffe4b2c1a3c
-    ```
-
-    Em [Variáveis](./variaveis.md#bits-e-o-sistema-binário), vimos que o sistema decimal usa 10 símbolos por dígito (`0` a `9`) e o binário usa 2 (`0` e `1`). O hexadecimal usa **16 símbolos**: os dez dígitos de sempre e as letras `A` a `F`, que valem de 10 a 15.
-
-    | Decimal | Binário | Hexadecimal |
-    | :-: | :-: | :-: |
-    | 0 a 9 | `0000` a `1001` | `0` a `9` |
-    | 10 | `1010` | `A` |
-    | 11 | `1011` | `B` |
-    | 12 | `1100` | `C` |
-    | 13 | `1101` | `D` |
-    | 14 | `1110` | `E` |
-    | 15 | `1111` | `F` |
-
-    Os pesos das posições são potências de **16**, assim como eram potências de 2 no binário. O prefixo `0x` indica que o número é hexadecimal, e não faz parte do valor.
-
-    **Por que usar hexadecimal para endereços?** Porque cada dígito hexadecimal corresponde a exatamente **4 bits**, então um byte (8 bits) são sempre **2 dígitos**. A conversão com o binário é direta, sem nenhuma conta. Lembra do `#!c 0100 0011`, que vale 67? Separando em grupos de 4 bits, temos `#!c 0100` = `4` e `#!c 0011` = `3`, ou seja, `#!c 0x43`. Conferindo: $4 \times 16 + 3 = 67$.
-
-    Escrever um endereço de 64 bits em binário exigiria 64 dígitos, e em hexadecimal bastam 16 (o `printf` omite os zeros à esquerda, por isso o nosso tem menos). **É um jeito compacto de escrever bits, sem perder a ligação com eles**.
-
-Execute o programa várias vezes e perceberá que o valor do endereço muda constantemente; isso é devido a como o sistema operacional reserva a memória para o programa - caso nada seja inicializado, a variável vai receber um valor aleatório sem nenhuma conexão com o valor que estava antes no mesmo endereço - **esse é o lixo de memória**.
-
-### Alocação Contígua na Memória
-
-Quando você declara `#!c double temperaturas[5];`, o compilador não espalha esses 5 números em lugares aleatórios da memória. Ele reserva 40 **bytes contíguos (lado a lado)** na memória RAM - isso mesmo: 40!
-
-Cada variável do tipo `#!c double` não ocupa apenas 1 byte, mas sim **8 bytes**. Uma lista de 5 doubles ocupará $5 \times 8$ bytes, ou seja, 40 bytes. Já uma lista com 10 doubles ocupará 80 bytes ($10 \times 8$).
-
-Para ver o tamanho **em bytes** de um tipo ou variável, usamos o operador `#!c sizeof`.
-
-> O formatador `%zu` é utilizado para imprimir o tipo de retorno do `#!c sizeof`, que é chamado de `#!c size_t`.
-
-```c
-int main(void)
-{
-    printf("Tamanho do tipo double: %zu\n", sizeof(double));
-
-    return 0;
-}
-```
-
-Também podemos passar uma variável:
-
-```c
-int main(void)
-{
-    int idade = 18;
-
-    printf("Tamanho da variável idade (ou seja, do tipo int): %zu\n", sizeof(idade));
-
-    return 0;
-}
-```
-
-Mas por que os tipos têm tamanhos diferentes? Lembra que, em [Variáveis](./variaveis.md), vimos que o computador só guarda zeros e uns? Quanto mais bits uma variável tem, mais **combinações diferentes** de zeros e uns ela consegue formar, e portanto mais valores distintos consegue representar:
-
-| Bits | Combinações   | Conta            |
-| :--: | :-----------: | :--------------: |
-| 1    | 2             | $2^1$            |
-| 2    | 4             | $2^2$            |
-| 8    | 256           | $2^8$            |
-| 32   | 4 294 967 296 | $2^{32}$         |
-
-Cada tipo recebe a quantidade de bytes necessária para o tipo de informação que ele guarda:
-
-- O `char` ocupa **1 byte** (8 bits), ou seja, $256$ combinações. É o bastante para a Tabela ASCII, que vimos em [Variáveis](./variaveis.md), cada combinação sendo um caractere.
-- O `int` ocupa **4 bytes** (32 bits), ou seja, cerca de 4,3 bilhões de combinações. Como precisamos de números negativos e positivos, essas combinações são divididas entre eles, e o `int` vai de $-2147483648$ até $2147483647$.
-- O `double` ocupa **8 bytes** (64 bits). Aqui, mais bits não servem para ir mais longe, mas para ter **mais precisão**: é por isso que o `double` guarda mais casas decimais que o `float` (4 bytes).
-
-Confira no seu computador:
-
-```c
-#include <stdio.h>
-
-int main(void)
-{
-    printf("char:   %zu byte(s)\n", sizeof(char));
-    printf("int:    %zu byte(s)\n", sizeof(int));
-    printf("float:  %zu byte(s)\n", sizeof(float));
-    printf("double: %zu byte(s)\n", sizeof(double));
-
-    return 0;
-}
-```
-
-As imagens abaixo mostram duas formas de visualizar a organização de uma array em C. Em ambas, o array `#!c int idades[3] = {3, 1, 5}` é representado na memória RAM, começando no endereço `#!c 12` e indo até `#!c 20`. Cada "bloco" possui um byte, e como o tipo `#!c int` tem `#!c 4` bytes, na representação genérica os elementos ocupam todos esses quatro blocos.
-
-Já a segunda mostra como um processador real enxerga o mesmo array; no caso, os processadores da família x86 - como o [Intel Core i3](https://pt.wikipedia.org/wiki/Intel_Core_i3) e [Intel Core i7](https://pt.wikipedia.org/wiki/Intel_Core_i7). Os bytes mais acinzentados são bytes que fazem parte do elemento, mas estão zerados.
-
-=== "Memória RAM genérica"
-
-    ![Memória RAM de uma lista de `int`](../assets/imagens/arrays/memoria-array-int-claro.webp#only-light)
-    ![Memória RAM de uma lista de `int`](../assets/imagens/arrays/memoria-array-int-escuro.webp#only-dark)
-
-=== "Memória RAM em x86"
-
-    ![Memória RAM de uma lista de `int` em x86](../assets/imagens/arrays/memoria-array-int-x86-claro.webp#only-light)
-    ![Memória RAM de uma lista de `int` em x86](../assets/imagens/arrays/memoria-array-int-x86-escuro.webp#only-dark)
-
-```c title="exemplo.c"
-#include <stdio.h>
-
-int main(void)
-{
-    int idades[3] = {3, 1, 5};
-
-    printf("Os endereços dos elementos são:\n");
-
-    printf("%p\n", &idades[0]);
-    printf("%p\n", &idades[1]);
-    printf("%p\n", &idades[2]);
-
-    return 0;
-}
-```
-
-```console title="Possível Saída"
-$ ./exemplo
-Os endereços dos elementos são:
-0x7fffceb66178
-0x7fffceb6617c
-0x7fffceb66180
-```
-
-<!-- Podemos representar a organização da lista `double temperaturas[7] = {20.0, 21.0, 22.0, 23.0, 24.0, 25.0, 26.0}` na memória RAM em uma tabela. Vamos **supor** que o endereço de memória dessa lista começa em `1000`. -->
-<!---->
-<!-- | Endereço de Memória |     Elemento      | Valor | -->
-<!-- | :-----------------: | :---------------: | :---- | -->
-<!-- |        1000         | `temperaturas[0]` | 20.0  | -->
-<!-- |        1008         | `temperaturas[1]` | 21.0  | -->
-<!-- |        1016         | `temperaturas[2]` | 22.0  | -->
-<!-- |        1024         | `temperaturas[3]` | 23.0  | -->
-<!-- |        1032         | `temperaturas[4]` | 24.0  | -->
-<!-- |        1040         | `temperaturas[5]` | 25.0  | -->
-<!-- |        1048         | `temperaturas[6]` | 26.0  | -->
-
-### Por que o índice começa em 0?
-
-<!-- FIX: Explicar essa seção a partir da imagem acima. -->
-
-Essa é uma das dúvidas mais comuns de quem está aprendendo a programar! A resposta está na matemática que o processador faz para encontrar um elemento na memória.
-
-Para o computador, o nome da lista (`temperaturas`) representa o **endereço inicial (endereço base)** onde o bloco começa, em outras palavras: o endereço do **primeiro elemento**. O índice não é o "número da posição", mas sim um **deslocamento (_offset_)** a partir da origem.
-
-A fórmula para calcular o endereço de qualquer elemento é:
-
-$$
-\text{Endereço do Elemento} = \text{Endereço Base} + (\text{Índice} \times \text{Tamanho do Tipo})
-$$
-
-Veja o cálculo para cada índice considerando o endereço base `1000` e `sizeof(double) = 8 bytes`:
-
-- Para o **primeiro elemento**: $\text{Endereço} = 1000 + (0 \times 8) = 1000$ (deslocamento **zero**!).
-- Para o **segundo elemento**: $\text{Endereço} = 1000 + (1 \times 8) = 1008$.
-- Para o **terceiro elemento**: $\text{Endereço} = 1000 + (2 \times 8) = 1016$.
-
-Note que o compilador do C **já faz essa operação**. Ao acessarmos o terceiro elemento de `temperaturas` em `temperaturas[2]`, o compilador já multiplica o tamanho da variável `double` pelo índice e soma ao endereço base.
-
-### `sizeof` de uma lista?
-
-Veja o código a seguir:
-
-```c
-#include <stdio.h>
-
-int main(void)
-{
-    double temperaturas[3] = {20.0, 21.0, 22.0};
-
-    printf("O tamanho da lista em bytes é %zu.\n", sizeof(temperaturas));
-    return 0;
-}
-```
-
-Qual você acha que será o tamanho do `sizeof(temperaturas)`? Ao rodarmos o programa, temos que o tamanho é de 24 bytes, o que faz sentido - já que a lista possui 3 elementos de 8 bytes, ou seja, **24 bytes** no total.
-Sabendo disso, tente pensar em um jeito de usar o tamanho da lista em bytes e o tamanho de cada elemento para calcular o total de elementos da lista.
-
-<details>
-<summary>Clique aqui para ver a resposta.</summary>
-
-Podemos dividir o _tamanho da lista em bytes_ pelo _tamanho de cada elemento_:
-
-```c
-#include <stdio.h>
-
-int main(void)
-{
-    double temperaturas[3] = {20.0, 21.0, 22.0};
-    const int total = sizeof(temperaturas) / sizeof(double);
-
-    printf("O total de elementos é %d.\n", total);
-
-    return 0;
-}
-```
-
-</details>
-
-O resultado são 3 elementos. Aumente a lista para 5 elementos e veja a saída.
-
-O único problema é que essa estratégia nem sempre funciona, tente adivinhar qual é a saída do código a seguir:
-
-```c
-#include <stdio.h>
-
-int pegar_tamanho(double lista[])
-{
-    return sizeof(lista) / sizeof(double);
-}
-
-int main(void)
-{
-    double temperaturas[5] = {21.0, 22.0, 23.0, 24.0, 25.0};
-
-    printf("%d\n", pegar_tamanho(temperaturas));
-
-    return 0;
-}
-```
-
-O resultado esperado é 5, mas o que foi dado: 1! Lembre-se de que, em [Funções](./funcoes.md), vimos que todos os argumentos da função são **copiados**. O esperado seria que a lista `temperaturas` fosse copiada para a função `pegar_tamanho`, mas o que acontece é que **apenas o endereço de memória da lista é copiado**. Em outras palavras, o esperado seria que o tamanho em bytes da lista fosse 40 bytes ($5 \times 8$), mas o resultado é apenas 8 bytes:
-
-```c
-#include <stdio.h>
-
-int pegar_tamanho(double lista[])
-{
-    printf("Dentro da função: sizeof(lista) = %zu\n", sizeof(lista));
-
-    return sizeof(lista) / sizeof(double);
-}
-
-int main(void)
-{
-    double temperaturas[5] = {21.0, 22.0, 23.0, 24.0, 25.0};
-
-    printf("Fora da função: sizeof(lista) = %zu\n", sizeof(temperaturas));
-
-    printf("%d\n", pegar_tamanho(temperaturas));
-
-    return 0;
-}
-```
-
-Ao passarmos uma lista para uma função, a lista passa a ser representada apenas com o **endereço inicial**, e com isso todas as informações sobre o tamanho da lista se perdem dentro da função. Veremos o que isso realmente significa em [Inserir Referência](), mas a solução é passar a lista e o tamanho para a função. Vemos isso no código a seguir, que calcula a soma dos elementos da lista `temperaturas`, por meio da função `somatorio_lista`:
-
-```c
-#include <stdio.h>
-
-double somatorio_lista(double lista[], int tamanho);
-
-int main(void)
-{
-    double temperaturas[5] = {20.0, 21.0, 22.0, 23.0, 24.0};
-    const int tamanho = sizeof(temperaturas) / sizeof(double);
-
-    printf("&temperaturas = %p\n", (void *)temperaturas);
-    double soma = somatorio_lista(temperaturas, tamanho);
-
-    double media = soma / tamanho;
-
-    printf("A média de temperatura foi de %gºC\n", media);
-
-    return 0;
-}
-
-double somatorio_lista(double lista[], int tamanho)
-{
-    printf("&lista = %p\n", (void *)lista);
-
-    double soma = 0.0;
-
-    for (int i = 0; i < tamanho; i++)
-    {
-        soma += lista[i];
-    }
-
-    return soma;
-}
-```
-
-Veja que tanto a lista `temperaturas` quanto `lista` possuem o **mesmo endereço**.
-
-### Por que `temperaturas[100]` não gera erro?
-
-O que acontece se declararmos uma lista de 5 elementos e tentarmos acessar a posição `100`?
-
-```c
-double temperaturas[5] = {20.0, 21.0, 22.0, 23.0, 24.0};
-
-printf("Valor no índice 100: %f\n", temperaturas[100]);
-```
-
-O programa compila e nenhum erro foi gerado. Ao executar o programa, um valor também é exibido, mas ele não é o da lista.
-
-Em linguagens mais modernas (como Python, Java ou C#), o programa imediatamente para e exibe um erro de "Índice fora dos limites" (_Index Out of Bounds Exception_).
-
-No entanto, **a linguagem C não faz checagem de limites (_bounds checking_)**.
-
-### Por que o C funciona assim?
-
-O C foi projetado focado em **velocidade máxima**. Fazer uma verificação de limites em cada acesso a um elemento exigiria que o processador executasse instruções extras de comparação antes de ler a memória. O criador do C preferiu dar confiança total ao programador.
-
-Ao executar `notas[100]`, o C aplica a mesma fórmula matemática: pega o endereço base de `notas`, avança $100 \times 4 = 400$ bytes na memória RAM e lê o valor que estiver guardado lá.
-
-Isso pode gerar o **lixo de memória**, que ocorre quando o programa lê um valor aleatório que pertencia a outra variável do sistema.
-
-Esse comportamento imprevisível é chamado de **Comportamento Indefinido (_Undefined Behavior_)**. É responsabilidade do programador garantir que o código nunca acesse índices inválidos!
-
-### Conectando o operador `&` e o `scanf`
-
-Lembra que no módulo de [Estruturas de Repetição](./repeticao.md) usamos o operador `&` para ler valores no `scanf`?
-
-```c
-int numero;
-scanf("%d", &numero);
-```
-
-O operador `&` significa **"endereço de memória de"**. Ele informa ao `scanf` em **qual endereço de memória** o **valor lido** do teclado deve ser **guardado**.
-
-Agora veja que curioso: quando queremos ler um valor direto para uma posição da lista, passamos o endereço daquela posição específica:
-
-```c
-#include <stdio.h>
-
-int main(void)
-{
-    int numeros[3];
-    const int total = sizeof(numeros) / sizeof(int);
-
-    printf("Endereço da lista total: %p\n", (void *)&total);
-
-    for (int i = 0; i < total; i++)
-    {
-        printf("&numeros[%d] = %p\n", (void *)&numeros[i]);
-        scanf("%d", &numeros[i]);
-    }
-
-    return 0;
-}
-```
-
-O `&numeros[i]` entrega ao `scanf` o endereço exato do byte onde o elemento da posição `i` está alocado na RAM!
-
-## Boas Práticas
-
-### 1. Sempre Inicialize suas Listas
-
-Para evitar trabalhar acidentalmente com lixo de memória, inicialize a lista na declaração:
-
-```c
-int pontuacoes[10] = {0}; // Todos os 10 elementos começam zerados
-```
-
-### 2. Cuidado com os limites (`<` vs `<=`)
-
-Em um array com 4 elementos, o último índice válido é 3. Para um array de $n$ elementos, o último índice é $n - 1$. Dentro do `for` loop, tome cuidado para não colocar o `<=` sem querer, como no caso a seguir:
-
-```c
-#include <stdio.h>
-
-int main(void)
-{
-    int numeros[4] = {10, 11, 12, 13};
-    const int total = sizeof(numeros) / sizeof(int);
-
-    for (int i = 0; i <= total; i++)
-    {
-        printf("O número no índice %d é: %d.\n", i, numeros[i]);
-    }
-
-    return 0;
-}
-```
-
-O valor do índice 4 é exibido, mas ele não existe. A correção é usar o `<`.
+    > Esse argumento é sobre **notação**, e não prova que começar em 1 está errado - linguagens como Lua, MATLAB e Fortran começam em 1. Em C, o que decide é o deslocamento.
