@@ -134,7 +134,7 @@ $ ./main
 Idade:
 ```
 
-O programa compila, mas o GCC nos dá um `warning` na linha 7, coluna 12 de `main.c`, nos avisando que estamos passando muitos argumentos para a função `#!c printf`. A solução é colocar o `%d` no texto. Ele pode ficar em qualquer posição, como no exemplo a seguir:
+O programa compila, mas o GCC nos dá um `warning` na linha 7, coluna 12 de `main.c`, avisando que estamos passando muitos argumentos para a função `#!c printf`. A solução é colocar o `%d` no texto. Ele pode ficar em qualquer posição, como no exemplo a seguir:
 
 ```c
 #include <stdio.h>
@@ -515,9 +515,9 @@ Pratique: quanto vale `#!c 0000 1010`? E `#!c 0001 0000`? Como se escreve o `13`
 
 ??? resposta
 
-    - `0000 1010` = `8 + 2` = **10**.
-    - `0001 0000` = **16**, só o peso `16` está ligado.
-    - `13` = `8 + 4 + 1` = `0000 1101`.
+    - `#!c 0000 1010` = `8 + 2` = **10**.
+    - `#!c 0001 0000` = **16**, só o peso `16` está ligado.
+    - `13` = `8 + 4 + 1` = `#!c 0000 1101`.
 
 #### Quantos valores cabem em n bits?
 
@@ -526,6 +526,8 @@ Com 4 dígitos decimais vamos de `0000` a `9999`, ou seja, $10^4 = 10\,000$ núm
 Um grupo de 8 bits é chamado de **byte**, e consegue representar $2^8 = 256$ valores, de 0 a 255. Guarde esse número, ele vai explicar vários comportamentos do `#!c char`.
 
 ### char
+
+<!-- FIX: O char pode ser um inteiro positivo ou negativo, depende da implementação. Como tratar esse detalhe na explicação? Preciso abordar o overflow depois. -->
 
 Esse tipo representa um único caractere, como uma letra do alfabeto ou um sinal de pontuação. Os valores são representados por um número ou um único carácter entre aspas simples (`''`):
 
@@ -681,15 +683,11 @@ int main(void)
 
 Aparece `#!c 1` para `#!c true` e `#!c 0` para `#!c false`, pois, por debaixo dos panos, o `#!c bool` é só um número, assim como o `#!c char` ou `#!c int`. Veremos isso melhor em [Condicionais](./condicionais.md).
 
-## Onde as variáveis ficam?
-
-<!-- TODO: Fazer uma explicação da memória inspirada no CS50. -->
-
 ## Regras de Nomenclatura
 
 Cada variável ou função precisa de um nome, chamado formalmente de **identificador**. Ele é usado para o compilador conseguir separar esse nome do resto do código (como na operação `#!c idade - 3`) a linguagem C impõe três regras:
 
-- Use **letras** (`a` a `z`, `A` a `Z`), **dígitos** (`0` a `9`) e o **sublinhado** (`_`). Espaços e símbolos como `-`, `+` e `.` não são permitidos, pois já têm outro papel no código.
+- Use **letras** (`a` a `z`, `A` a `Z`), **dígitos** (`#!c 0` a `#!c 9`) e o **sublinhado** (`_`). Espaços e símbolos como `#!c -`, `#!c +` e `.` não são permitidos, pois já têm outro papel no código.
 - **Não comece com um dígito**, pois o compilador entenderia que está lendo um número.
 - Não use **palavras reservadas** (_keywords_), como `#!c int`, `#!c if` e `#!c return`, que já têm um significado fixo.
 
@@ -777,7 +775,7 @@ $ gcc -o main main.c
 É a segunda linha da saída do comando que nos interessa: `error: assignment of read-only variable ‘pi’`.
 Ela fala que ocorreu um erro ao atribuir algum valor a uma variável _read-only_, do inglês "apenas de leitura", chamada `pi`. Esse erro é uma garantia do compilador de que não podemos alterar variáveis constantes.
 
-Se amanhã nós precisarmos aumentar a precisão da constante `pi`, isto é, aumentar o número de casas depois da vírgula, nós só precisamos alterar em **um lugar** - se não usássemos constantes, e o `pi` fosse usado em dezenas de cálculos, teríamos que procurar cada caso com o valor `3.14` e trocá-lo. Por exemplo, para atualizar a constante:
+Se amanhã nós precisarmos aumentar a precisão da constante `pi`, isto é, aumentar o número de casas depois da vírgula, nós só precisamos alterar em **um lugar** - se não usássemos constantes, e o `pi` fosse usado em dezenas de cálculos, teríamos que procurar cada caso com o valor `#!c 3.14` e trocá-lo. Por exemplo, para atualizar a constante:
 
 ```c
 #include <stdio.h>
