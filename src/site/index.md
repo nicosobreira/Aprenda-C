@@ -8,9 +8,25 @@ hide:
 
 !!! dica "A linguagem C sem esconder o que acontece debaixo dos panos"
 
-A maioria dos materiais modernos **simplifica demais** os comportamentos da linguagem e, por consequência, de como um computador funciona. Os materiais antigos fazem o oposto: **complicam o que é simples** e trazem um rigor que afasta quem está começando. Os dois caminhos levam ao mesmo lugar: você decora regras, mas nunca entende **por quê** elas existem nem **como** a máquina funciona por trás delas.
+Você já deve ter ouvido que programadores e programadoras de verdade "sabem C".
+Isso é um exagero, mas a fama tem um motivo. Aprender C é um ótimo jeito de
+entender como o computador realmente executa um programa e de responder
+perguntas como estas:
 
-Este guia tenta um terceiro caminho, conectando cada conceito à memória, ao compilador e ao binário, além de introduzir noções de **Arquitetura de Software** e **boas práticas** ao longo do caminho.
+- Onde as variáveis ficam?
+- O que é a memória, afinal?
+- O que o compilador faz com o meu código?
+- Por que o programa nem sempre reclama quando acesso o que não deveria?
+
+O problema é que os dois jeitos mais comuns de ensinar C têm falhas. Alguns
+materiais são **resumidos demais** e não mostram como o computador funciona.
+Outros são **completos, mas sem progressão**, porque apresentam conceitos
+difíceis antes de o iniciante estar pronto. Nos dois casos, é fácil acabar
+decorando regras sem entender **por que** elas existem.
+
+Este guia tenta um terceiro caminho, conectando cada conceito à memória, ao
+compilador e ao binário, além de introduzir noções de **Arquitetura de
+Software** e **boas práticas**.
 
 [Começar agora](modulos/instalacao.md){ .md-button .md-button--primary }
 [Ver no GitHub](https://github.com/nicosobreira/Aprenda-C){ .md-button }
@@ -45,6 +61,14 @@ Este guia tenta um terceiro caminho, conectando cada conceito à memória, ao co
 
 </div>
 
+## Para quem é este guia?
+
+Este guia é para você que quer aprender C e entender o que acontece por trás de cada linha de código.
+
+Você não precisa conhecer C. Se já estudou um pouco de **lógica de programação**, como variáveis, condições e repetições, vai aproveitar melhor, porque poderá se concentrar no que o C tem de diferente.
+
+Se nunca programou antes, o caminho vai ser um pouco mais puxado, já que vai aprender lógica e C ao mesmo tempo, então vá com calma e faça os exercícios.
+
 ## Como usar este guia
 
 Essas regras existem porque, sem elas, eu não garanto o seu aprendizado:
@@ -68,7 +92,7 @@ Me limitei a usar IA para:
 
 ## Colaboração
 
-Caso encontre um erro em algum módulo ou tenha alguma sugestão, sinta-se livre para abrir uma _issue_ no [GitHub](https://github.com/nicosobreira/Aprenda-C). Não sou um especialista em C, por isso suas contribuições são muito valiosas!
+Caso encontre um erro em algum módulo ou tenha alguma sugestão, sinta-se livre para abrir uma _issue_ no [GitHub](https://github.com/nicosobreira/Aprenda-C). Esse é meu primeiro guia, por isso suas contribuições são muito valiosas!
 
 ## Agradecimentos
 
