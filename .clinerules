@@ -9,6 +9,9 @@ Guia **Aprenda C**: ensina C sem esconder o que acontece por debaixo dos panos, 
 - PT-BR, tom direto e engajante; incentive testar/alterar código.
 - Progressão: analogia do dia a dia → código básico → expansão gradual → comportamento de memória/sistema → saídas reais de erro do GCC → seção de Boas Práticas.
 - Assuma domínio apenas dos módulos anteriores, não do atual.
+- **Conecte as ideias explicitamente.** Não use dois pontos para unir duas frases, pois isso obriga o leitor a adivinhar a relação entre elas. Escreva essa relação com um conectivo ("porque", "ou seja", "por isso", "mas") ou separe em duas frases. Dois pontos continuam permitidos antes de listas, blocos de código e citações.
+  - Evite: "O programa travou: o ponteiro era nulo."
+  - Prefira: "O programa travou porque o ponteiro era nulo."
 
 ## 2. Estrutura Markdown
 
