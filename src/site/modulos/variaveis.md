@@ -1,14 +1,16 @@
 # Variáveis
 
-As variáveis são valores **armazenados** na **memória do computador**, usados para **guardar** algum dado para uso futuro. Elas nos permitem guardar informações bem diferentes para uso futuro, como a idade de uma pessoa, o preço de um produto e se um usuário está logado ou não em um sistema.
-Os valores são, respectivamente: um número inteiro, um número real e um valor que só pode ser verdadeiro ou falso.
+As variáveis são valores **armazenados** na **memória do computador**, usados para **guardar** algum dado para uso futuro.
+
+Elas nos permitem guardar informações bem diferentes, como a idade de uma pessoa, o preço de um produto e se um usuário está logado ou não em um sistema.
+Note que esses valores são, respectivamente: um número inteiro, um número real e um valor que só pode ser verdadeiro ou falso.
 Lembra que em [O que é C?](./linguagem-c.md) vimos que o computador só lida com zeros e uns? Como o computador guarda dados tão diferentes entre si, se ele só entende 0 e 1?
 
 A verdade é que o computador interpreta os zeros e uns da maneira que nós, programadores, mandamos. A partir do número binário `#!c 0100 0011`, veremos nesse módulo como o computador representa ele como um número inteiro e até um carácter!
 
 ## Declaração
 
-Declarar a variável nada mais é do que mostrar para o computador qual é o nome e tipo da informação que queremos armazenar.
+Declarar a variável nada mais é do que mostrar para o computador qual é o nome e tipo da informação que será armazenada.
 
 Para declarar uma variável do tipo inteiro (`#!c int`) em C, escrevemos:
 
@@ -41,8 +43,7 @@ double real;
 
 ## Atribuição
 
-Para **alterar o valor** de uma variável usamos o igual (`#!c =`), que na programação significa **atribuição**.
-Damos o nome de **inicialização** a atribuição que ocorre na declaração da variável. Abaixo, inicializamos a variável `numero` com o valor `#!c 10`:
+Para **alterar o valor** de uma variável usamos o igual (`#!c =`), que na programação significa **atribuição**. Damos o nome de **inicialização** a atribuição que ocorre na declaração da variável. Abaixo, inicializamos a variável `numero` com o valor `#!c 10`:
 
 ```c
 int numero = 10;
@@ -107,7 +108,7 @@ O caractere ao lado do `%` representa o tipo do valor que será impresso. Nesse 
 
 Retire o `#!c %d` e veja a saída do programa:
 
-```c title="Código"
+```c title="main.c"
 #include <stdio.h>
 
 int main(void)
@@ -121,6 +122,7 @@ int main(void)
 ```
 
 ```ansi-color title="Mensagem do compilador"
+$ gcc -o main main.c
 [01mmain.c:[m In function ‘[01mmain[m’:
 [01mmain.c:7:12:[m [01;35mwarning: [mtoo many arguments for format [[01;35m-Wformat-extra-args[m]
     7 |     printf([01;35m"Idade: \n"[m, idade);
@@ -422,7 +424,7 @@ int main(void)
 }
 ```
 
-Como estamos usando o `#!c double`, o resultado esperado é `#!c 3.5`, mas recebemos `#!c 3.000000` novamente; o motivo é a mesma regra que já vimos: o tipo do resultado depende dos tipos dos números usados, **e não** do tipo da variável que o recebe. Primeiro o computador divide `#!c 7 / 2` como inteiros, obtendo `#!c 3`, e só depois converte esse `#!c 3` para `#!c double` ao guardá-lo na variável. Por padrão, um número sem ponto (`.`) é interpretado como `#!c int`, e um número com ponto, como `#!c double`. Veja como a saída sai corretamente quando usamos `.0`:
+Como estamos usando o `#!c double`, o resultado esperado é `#!c 3.5`, mas recebemos `#!c 3.000000` novamente; o motivo é a mesma regra que já vimos: o tipo do resultado depende dos tipos dos números usados, **e não** do tipo da variável que o recebe. Primeiro o computador divide `#!c 7 / 2` como inteiros, obtendo `#!c 3`, e só depois converte esse `#!c 3` para `#!c double` ao guardá-lo na variável. Por padrão, um número sem ponto (`.`) é interpretado como `#!c int`, e um número com ponto, como `#!c double`. Veja como a saída sai corretamente quando usamos `#!c .0`:
 
 ```c
 #include <stdio.h>
@@ -439,7 +441,9 @@ int main(void)
 
 !!! atenção
 
-    O operador módulo (`%`) só funciona com inteiros. Tente `7 % 2.0` e o GCC dará o erro `invalid operands to binary %`.
+    O operador módulo (`%`) só funciona com inteiros. Tente `#!c 7 % 2.0` e o GCC dará o erro `invalid operands to binary %`.
+
+Como fazer operações entre inteiros e reais é muito comum, ao usar **apenas um** valor do tipo `#!c double` em uma **operação** a linguagem C já converte o resultado para. O código acima é equivalente a: `#!c 7 / 2.0` e `#!c 7.0 / 2`.
 
 ### Bits e o sistema binário
 
@@ -519,11 +523,17 @@ Pratique: quanto vale `#!c 0000 1010`? E `#!c 0001 0000`? Como se escreve o `13`
 
 Com 4 dígitos decimais vamos de `0000` a `9999`, ou seja, $10^4 = 10\,000$ números. Com 4 bits, temos $2^4 = 16$ números, de `#!c 0000` (0) a `#!c 1111` (15). Em geral, **n bits representam $2^n$ valores diferentes**.
 
-Na esmagadora maioria dos computadores, um grupo de 8 bits é chamado de **byte**, e consegue representar $2^8 = 256$ valores, de 0 a 255. Guarde esse número, ele vai explicar vários comportamentos do `#!c char`.
+Um grupo de 8 bits é chamado de **byte**, e consegue representar $2^8 = 256$ valores, de 0 a 255. Guarde esse número, ele vai explicar vários comportamentos do `#!c char`.
 
 ### char
 
 Esse tipo representa um único caractere, como uma letra do alfabeto ou um sinal de pontuação. Os valores são representados por um número ou um único carácter entre aspas simples (`''`):
+
+=== "Com aspas simples"
+
+    ```c
+    char caractere = 'a';
+    ```
 
 === "Número"
 
@@ -531,11 +541,6 @@ Esse tipo representa um único caractere, como uma letra do alfabeto ou um sinal
     char caractere = 65;
     ```
 
-=== "Com aspas simples"
-
-    ```c
-    char caractere = 'a';
-    ```
 
 O código a seguir mostra o que acontece ao exibir o carácter "C" como um carácter mesmo - a partir do formatador `%c`, mas também como exibi-lo como um **número**:
 
@@ -561,30 +566,32 @@ A linguagem C **não sabe** que o número `67` é a letra `C`. Quem faz essa ass
 
 #### O que é essa tabela?
 
-<!-- FIX: Traçar um paralelo entre o código Morse e o sistema binário para explicar o que são e por quê as tabelas de conversão são usadas. Falta esse parágrafo -->
+Pense no **código Morse**, criado para o telégrafo por volta de 1840. O telégrafo não sabia enviar letras, apenas **sinais curtos e longos**, então foi preciso combinar esses sinais para formar uma tabela. Por exemplo, a mesma letra `'C'` que é representada pelo binário `#!c 0100 0011`, em morse fica: `-.-.`. Não há nada de "C" nesses sinais, é só uma **convenção** entre quem envia e quem recebe.
+
+Com o computador é a mesma ideia: é uma tabela que diz que o número `67` (`#!c 0100 0011`) representa a letra `C`.
 
 A linguagem C **não define** qual tabela deve ser usada. Ela só exige que o `#!c char` seja capaz de representar um conjunto básico de caracteres (letras sem acento, dígitos e pontuação comuns). Quem escolhe a tabela de verdade é o **sistema operacional**, o **terminal** e o **compilador**.
 
 Isso faz sentido pela história. Nos anos 1960, cada fabricante tinha o seu próprio código de caracteres. O **ASCII** (1963) acabou se tornando o mais popular, mas ele só tem 128 caracteres, pensados para o inglês, e por isso não tem acentos. A IBM, por exemplo, usava outra tabela, o EBCDIC, em que a letra `C` **não vale** 67, mas sim **195**. Quando o C foi criado (1972), esses sistemas coexistiam, então a linguagem evitou se prender a uma única tabela. Esse é um dos motivos de ela ter sido tão portável.
 
 Para dar conta de outros idiomas, surgiram tabelas de 8 bits que aproveitavam os valores de 128 a 255 para acentos (como a Latin-1), mas cada país usava uma diferente. O **Unicode** (1991) resolveu isso ao criar **uma única tabela** com os caracteres de praticamente todas as línguas. Hoje, quase todos os sistemas usam o Unicode. A codificação mais comum é o **UTF-8** (Linux, macOS e a web), que mantém os 128 primeiros valores **idênticos ao ASCII**.
-Por isso, na prática, `'C'` vale `67` em praticamente qualquer computador moderno.
+Por isso, na prática, `#!c 'C'` vale `#!c 67` em praticamente qualquer computador moderno.
+
+Você pode consultar a [Tabela ASCII](https://www.ascii-code.com/pt) neste site para ver os valores dos caracteres básicos.
 
 ??? windows "No Windows"
 
     O Windows usa internamente outra codificação do Unicode, o UTF-16, e o terminal ainda pode usar tabelas antigas, por isso configuramos o PowerShell para UTF-8 em [Instalando o C](./instalacao.md).
 
-Você pode consultar a [Tabela ASCII](https://www.ime.usp.br/~kellyrb/mac2166_2015/tabela_ascii.html) para ver os valores dos caracteres básicos.
-
 #### Aspas simples
 
-Repare que usamos aspas **simples** (`'C'`) e não aspas duplas. Em C, `'C'` representa **um único caractere** (na prática, seu código numérico), enquanto `"C"` representa um **texto**, isto é, um conjunto de caracteres. Veremos a diferença com mais detalhes em [Strings](./strings.md).
+Repare que usamos aspas **simples** (`#!c 'C'`) e não aspas duplas. Em C, `#!c 'C'` representa **um único caractere** (na prática, seu código numérico), enquanto `"C"` representa um **texto**, isto é, uma sequência de caracteres. Veremos a diferença com mais detalhes em [Strings](./strings.md).
 
 #### E os acentos?
 
 Em UTF-8, apenas os 128 primeiros valores ocupam 1 byte. Caracteres como `ê` e `ç` ocupam **2 bytes ou mais**, então **não cabem em um único `#!c char`**. É por isso que os acentos funcionam dentro de textos (que são conjuntos de `#!c char`), mas dão problemas quando tentamos guardá-los em um `#!c char` sozinho. Veremos isso em [Strings](./strings.md).
 
-#### E o `\n`?
+#### E o `#!c \n`?
 
 Quando escrevemos `#!c \n`, a **barra invertida** (`\`) inicia uma **sequência de escape**, que representa **um único caractere** difícil de digitar. O `#!c \n`, por exemplo, é o caractere de **nova linha**, que vale `#!c 10` na tabela ASCII. Ele é um dos **caracteres de controle**, que na tabela ASCII, vão de de `#!c 0` até `#!c 31`; eles não são símbolos visíveis, mas sim **comandos** para o terminal, como quebrar a linha.
 
@@ -672,137 +679,33 @@ int main(void)
 }
 ```
 
-Aparece `1` para `#!c true` e `0` para `#!c false`, pois, por debaixo dos panos, o `#!c bool` é só um número, assim como o `#!c char` ou `#!c int`. Veremos isso melhor em [Condicionais](./condicionais.md).
+Aparece `#!c 1` para `#!c true` e `#!c 0` para `#!c false`, pois, por debaixo dos panos, o `#!c bool` é só um número, assim como o `#!c char` ou `#!c int`. Veremos isso melhor em [Condicionais](./condicionais.md).
+
+## Onde as variáveis ficam?
+
+<!-- TODO: Fazer uma explicação da memória inspirada no CS50. -->
 
 ## Regras de Nomenclatura
 
-Cada variável ou função que criamos precisa de um **nome** para que possamos nos referir a ela depois. Esses nomes são chamados formalmente de **identificadores**, e valem para variáveis, funções e outros elementos.
+Cada variável ou função precisa de um nome, chamado formalmente de **identificador**. Ele é usado para o compilador conseguir separar esse nome do resto do código (como na operação `#!c idade - 3`) a linguagem C impõe três regras:
 
-Para o compilador, o identificador é só uma sequência de caracteres que ele precisa **separar do resto do código**. Se os nomes pudessem ter qualquer símbolo, ele não saberia onde um nome termina e outra coisa começa. As regras existem para tornar essa separação **inequívoca**.
-
-### Caracteres permitidos
-
-Um identificador pode ser formado por:
-
-- Letras **minúsculas** e **maiúsculas** (`a` a `z`, `A` a `Z`);
-- **Dígitos** (`0` a `9`); e
-- O **sublinhado** (`_`), também chamado de _underscore_.
-
-Isso significa que **espaços** e símbolos como `-`, `+`, `.` e `@` **não** são permitidos. O motivo é simples: todos eles já têm outro significado para o compilador. Veja o que acontece com `-`:
+- Use **letras** (`a` a `z`, `A` a `Z`), **dígitos** (`0` a `9`) e o **sublinhado** (`_`). Espaços e símbolos como `-`, `+` e `.` não são permitidos, pois já têm outro papel no código.
+- **Não comece com um dígito**, pois o compilador entenderia que está lendo um número.
+- Não use **palavras reservadas** (_keywords_), como `#!c int`, `#!c if` e `#!c return`, que já têm um significado fixo.
 
 ```c
-int nota-final = 10;
+int nota_final = 10; // Válido
+int pessoa1 = 5;     // Válido: o dígito não está no começo
+
+int nota-final = 10; // Inválido: o - é o operador de subtração
+int nota final = 10; // Inválido: o espaço separa duas palavras
+int 1pessoa = 5;     // Inválido: começa com dígito
+int return = 5;      // Inválido: palavra reservada
 ```
 
-O compilador lê o nome até onde ele é válido, ou seja, `nota`, e então encontra o `-`, que para ele é o operador de **subtração** e não faz parte do nome. Como uma declaração não pode continuar com uma subtração, ele reclama:
+> Coloque uma linha inválida por vez dentro da `main`, compile e veja como o GCC reage.
 
-```ansi-color
-$ gcc -o main main.c
-[01mmain.c:[m In function ‘[01mmain[m’:
-[01mmain.c:5:14:[m [01;31merror: [mexpected ‘[01m=[m’, ‘[01m,[m’, ‘[01m;[m’, ‘[01masm[m’ or ‘[01m__attribute__[m’ before ‘[01m-[m’ token
-    5 |     int nota[01;31m-[mfinal = 10;
-      |              [01;31m^[m
-[01mmain.c:5:16:[m [01;31merror: [m‘[01mfinal[m’ undeclared (first use in this function)
-    5 |     int nota-[01;31mfinal[m = 10;
-      |                [01;31m^~~~~[m
-[01mmain.c:5:16:[m [01;36mnote: [meach undeclared identifier is reported only once for each function it appears in
-```
-
-!!! tip
-
-    O GCC ainda mostra outros erros em seguida (como `'final' undeclared`), mas o primeiro costuma ser o mais importante.
-
-O mesmo vale para o espaço, que separa uma palavra da outra. Quando precisamos de um nome com mais de uma palavra, usamos o sublinhado: `nota_final`.
-
-Tente compilar esta versão:
-
-```c
-int nota final = 10;
-```
-
-O GCC vai reclamar de algo parecido com:
-
-```ansi-color
-$ gcc -o main main.c
-[01mmain.c:[m In function ‘[01mmain[m’:
-[01mmain.c:5:14:[m [01;31merror: [mexpected ‘[01m=[m’, ‘[01m,[m’, ‘[01m;[m’, ‘[01masm[m’ or ‘[01m__attribute__[m’ before ‘[01mfinal[m’
-    5 |     int nota [01;31mfinal[m = 10;
-      |              [01;31m^~~~~[m
-[01mmain.c:5:14:[m [01;31merror: [m‘[01mfinal[m’ undeclared (first use in this function)
-[01mmain.c:5:14:[m [01;36mnote: [meach undeclared identifier is reported only once for each function it appears in
-```
-
-### Não começar com dígito
-
-Um identificador **não pode começar com um dígito**, mas pode ter dígitos nas demais posições. Então `pessoa1` e `vida_2` são válidos, enquanto `1pessoa` e `02_vida` não são.
-
-A razão é a mesma de antes: o compilador precisa saber **logo no primeiro caractere** se está lendo um número ou um nome. Se começa com dígito, ele trata o que vem a seguir como um **número**. Com `1pessoa`, ele lê o `1`, tenta entender o `pessoa` como parte do número (um sufixo, como o `f` de `6.72f`) e falha:
-
-```ansi-color
-[01mmain.c:[m In function ‘[01mmain[m’:
-[01mmain.c:5:9:[m [01;31merror: [minvalid suffix ‘[01mpessoa[m’ on integer constant
-    5 |     int [01;31m1pessoa[m = 5;
-      |         [01;31m^~~~~~~[m
-[01mmain.c:5:9:[m [01;31merror: [mexpected identifier or ‘[01m([m’ before numeric constant
-```
-
-### Maiúsculas e minúsculas
-
-A linguagem C é _**case-sensitive**_, isto é, **diferencia** letras maiúsculas de minúsculas. Os nomes `vida`, `Vida` e `VIDA` são três identificadores **diferentes**:
-
-```c
-#include <stdio.h>
-
-int main(void)
-{
-    int vida = 3;
-    int Vida = 10;
-    int VIDA = 100;
-
-    printf("%d %d %d\n", vida, Vida, VIDA);
-
-    return 0;
-}
-```
-
-Isso é uma faca de dois gumes: por um lado, permite diferenciar nomes por convenção; por outro, um simples erro de digitação, como escrever `Vida` quando queríamos `vida`, vira um erro de compilação (ou, pior, o uso de uma variável diferente). Por isso, **evite** nomes que só se diferenciam pelas maiúsculas.
-
-### Acentos e outros caracteres
-
-Os acentos **não fazem parte** da lista de caracteres permitidos. Mesmo assim, o código a seguir pode compilar sem erros, dependendo do compilador:
-
-```c
-int café = 3;
-```
-
-A explicação está na história. Quando o C foi criado, os computadores usavam tabelas de caracteres **sem acentos**, como o ASCII (que vimos em [char](#char)). Com o Unicode, os padrões mais novos da linguagem (C99 e C11) passaram a permitir **outros caracteres** em identificadores, mas **deixam a decisão para cada compilador**. O GCC, a partir da versão 10, aceita nomes escritos diretamente em UTF-8.
-
-Mas só porque _pode_ funcionar, não significa que _deve_ ser usado:
-
-- O código fica **menos portável**: outro compilador, ou outra versão do GCC, pode recusá-lo.
-- Se o arquivo for salvo em uma **codificação diferente** da esperada pelo compilador (lembra que `ê` ocupa mais de 1 byte em UTF-8?), o nome pode ser lido de forma errada.
-- Nem todo teclado facilita digitar acentos, e isso atrapalha quem for ler ou mexer no seu código depois.
-
-Por isso, escreva `cafe` e `pontuacao` mesmo que o seu compilador aceite `café` e `pontuação`.
-
-### Palavras reservadas
-
-Algumas palavras têm um **significado fixo** dentro da linguagem, como `#!c int`, `#!c return`, `#!c if` e `#!c while`. Elas são chamadas de **palavras reservadas** (ou _keywords_) e **não podem** ser usadas como identificadores:
-
-```c
-int return = 5;
-```
-
-```ansi-color
-[01mmain.c:[m In function ‘[01mmain[m’:
-[01mmain.c:5:9:[m [01;31merror: [mexpected identifier or ‘[01m([m’ before ‘[01mreturn[m’
-    5 |     int [01;31mreturn[m = 5;
-      |         [01;31m^~~~~~[m
-```
-
-O compilador esperava um **nome**, mas encontrou o comando `#!c return`. Veja a lista completa de palavras reservadas do C11:
-
-??? nota "Lista de Palavras Reservadas"
+??? nota "Lista de palavras reservadas do C11"
 
     ```
     auto      break     case      char      const     continue
@@ -815,46 +718,15 @@ O compilador esperava um **nome**, mas encontrou o comando `#!c return`. Veja a 
     _Imaginary          _Noreturn _Static_assert      _Thread_local
     ```
 
-Você não precisa decorar nada disso. Com o tempo, o seu editor vai **colorir** essas palavras de forma diferente das variáveis, e o compilador avisa quando houver conflito.
+A linguagem C também é _case-sensitive_, isto é, **diferencia maiúsculas de minúsculas**: `vida`, `Vida` e `VIDA` são três identificadores diferentes.
 
-!!! nota
+Há ainda nomes que o compilador pode aceitar, mas que você deve evitar:
 
-    Repare que `#!c bool`, `#!c true` e `#!c false` **não estão** na lista: no C11, eles são definidos por `#!c <stdbool.h>`, como vimos em [bool](#bool). Mesmo assim, não use esses nomes para suas variáveis, já que o resultado seria confuso (e um erro caso você inclua o *header*).
+- **Com acentos**, como `café`: o GCC atual aceita, mas outros compiladores ou versões antigas podem recusar.
+- **Começados com `_`**: muitos são reservados para o compilador e a Biblioteca Padrão.
+- **Iguais aos da Biblioteca Padrão**, como `printf`: dentro de uma função, a variável esconde a função original.
 
-### Nomes que parecem permitidos, mas não são uma boa ideia
-
-Existem nomes que o compilador **aceita**, mas que causam problemas por debaixo dos panos.
-
-**Começar com sublinhado.** Nomes que começam com `_` seguido de uma letra maiúscula (como `_Vida`), ou com dois sublinhados (como `__vida`), são **reservados** para o compilador e a Biblioteca Padrão. Usá-los é um _comportamento indefinido_, isto é, o padrão da linguagem não define o que acontece, já que eles podem entrar em conflito com algo que o compilador define por conta própria. Os que começam com `_` e uma letra minúscula também são reservados quando declarados fora de qualquer função. A regra prática é: **não comece nomes com sublinhado**.
-
-**Reutilizar nomes da Biblioteca Padrão.** Nada impede você de criar uma variável chamada `#!c printf` ou `scanf`:
-
-```c
-int printf = 5;
-```
-
-Dentro de uma função, isso apenas **esconde** a função original (em [Funções](./funcoes.md#escopos) veremos que a variável do escopo mais interno tem preferência), e você não conseguirá mais chamar o `#!c printf` ali: o GCC reclama que `called object ‘printf’ is not a function or function pointer`. Se isso for feito fora de qualquer função, o compilador acusa conflito com a declaração em `<stdio.h>` (`‘printf’ redeclared as different kind of symbol`).
-
-### Tamanho do nome
-
-Existe um limite para o tamanho de um identificador, mas ele é **muito grande**: o padrão do C11 exige que o compilador distinga nomes por pelo menos os **63 primeiros caracteres** (31 para nomes visíveis entre arquivos). Na prática, você nunca vai esbarrar nisso.
-
-Nem sempre foi assim. No C original, dos anos 1970, só os **8 primeiros caracteres** de um nome importavam e, mesmo no C89, nomes visíveis entre arquivos só precisavam ser distintos nos **6 primeiros** (uma limitação dos _linkers_ da época). Duas variáveis chamadas `pontuacao_jogador1` e `pontuacao_jogador2` poderiam ser vistas como a **mesma coisa**, já que os primeiros 8 caracteres, `pontuaca`, são iguais! Isso ajuda a explicar por que tantos nomes antigos da Biblioteca Padrão são curtos e enigmáticos, como `strcpy`, `strlen` e `#!c printf`. Hoje esses limites são grandes o bastante para não nos preocuparmos, então não há motivo para economizar letras.
-
-### O nome só existe para humanos
-
-Uma curiosidade: depois que o código é compilado, os nomes das **variáveis locais somem** (a menos que você peça ao compilador para guardá-los para um depurador). O processador não sabe o que é `idade` ou `saldo`; ele trabalha com **endereços de memória** e registradores. O compilador usa os seus identificadores para descobrir quais pedaços do código se referem à mesma variável, e depois os troca por posições na memória.
-
-Ou seja, os nomes são feitos **para humanos**, e o computador se vira sem eles. Isso é uma boa razão para escolhê-los pensando em quem vai ler o código, que pode ser você daqui a um mês.
-
-### Convenções do guia
-
-Além das regras (o que o compilador **exige**), existem as **convenções** (o que a comunidade **recomenda**). Neste guia vamos usar:
-
-- _**snake_case**_ para variáveis e funções: todas as letras em minúsculas, com palavras separadas por sublinhado, como em `saldo_final` e `nota_final`;
-- Nomes **descritivos em português**, sem acentos nem abreviações misteriosas, como `pontuacao` em vez de `p` ou `pont`; e
-
-Outros projetos usam convenções diferentes, como o _camelCase_ (`saldoFinal`). O importante é **escolher uma e ser consistente** em todo o código.
+Por fim, lembre-se de que os nomes existem **para quem lê** o código. Neste guia usamos _snake_case_ (minúsculas separadas por sublinhado) e nomes descritivos em português, sem acentos nem abreviações: `pontuacao` em vez de `p`.
 
 ## Variáveis Constantes
 
