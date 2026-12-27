@@ -1,6 +1,6 @@
 // Velocidades em palavras por minuto.
-const TEXTO_POR_MINUTO = 120;
-const CODIGO_POR_MINUTO = 60; // código é lido (e entendido) bem mais devagar
+const TEXTO_POR_MINUTO = 200;
+const CODIGO_POR_MINUTO = 150; // código é lido (e entendido) bem mais devagar
 
 // Módulos menores que isso (rascunhos, listas de TODO) não mostram o tempo.
 const MINIMO_PALAVRAS = 150;
