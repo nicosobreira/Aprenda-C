@@ -1,18 +1,18 @@
 # Olá, Mundo
 
-O programa "Olá, Mundo!" é a iniciação de todo programador. Ele vai nos mostrar algumas regras básicas da linguagem C.
+Vamos começar escrevendo um programa que mostra a mensagem "Olá, Mundo!" na tela. Ele vai mostrar regras básicas da linguagem C.
 
-Antes de escrever o programa em si, vamos ver como usar o Visual Studio Code e o GCC para escrever e compilar os programas que vamos desenvolver.
+Antes de escrever o programa em si, é necessário entender como usar o Visual Studio Code e o GCC para escrever, compilar e executar programas.
 
 ## Como Organizar seus Códigos
 
-Vamos estabelecer uma regra que seguiremos por todo o guia: **a cada novo módulo, crie uma nova pasta com o nome do módulo**. Isso evita que os arquivos de módulos diferentes se misturem, e já aproveitamos para praticar o uso do terminal.
+Essa é a regra que usaremos por todo o guia: **a cada novo módulo, crie uma nova pasta com o nome do módulo**. Isso evita que os arquivos de módulos diferentes se misturem, e já aproveitamos para praticar o uso do terminal.
 
 Abra o VS Code e, dentro dele, abra o terminal integrado com o atalho ++ctrl+'`'++ (ou pelo menu **Terminal > New Terminal**).
 
 ??? windows "No Windows"
 
-    Configure o terminal integrado do VS Code para usar o **PowerShell** por padrão, já que os comandos que ensinamos neste guia foram pensados para ele, não para o Prompt de Comando (`cmd`). Para isso, aperte ++ctrl+shift+p++, digite `Terminal: Select Default Profile` e escolha `PowerShell` na lista. Feche o terminal aberto e abra um novo para a mudança ter efeito.
+    Configure o terminal integrado do VS Code para usar o **PowerShell** por padrão, já que os comandos ensinados neste guia foram pensados para ele, não para o Prompt de Comando (`cmd`). Para isso, aperte ++ctrl+shift+p++, digite `Terminal: Select Default Profile` e escolha `PowerShell` na lista. Feche o terminal aberto e abra um novo para a mudança ter efeito.
 
 Com o terminal aberto, crie uma pasta chamada `intro` (o nome desse primeiro módulo) e entre nela:
 
@@ -25,7 +25,7 @@ O comando `mkdir` (de _make directory_) cria uma pasta nova, e o `cd` (de _chang
 
 ## Criando e Editando Arquivos
 
-Para criar e abrir o arquivo do nosso primeiro programa, use o comando `code`, seguido do nome do arquivo:
+Para criar e abrir arquivos, use o comando `code`, seguido do nome do arquivo:
 
 ```bash
 code main.c
@@ -35,7 +35,7 @@ Se o arquivo `main.c` ainda não existir, o VS Code o cria automaticamente e já
 
 Por ora, copie e cole isso dentro de `main.c`:
 
-```c
+```c title="main.c"
 int main(void)
 {
     return 0;
@@ -50,7 +50,7 @@ Esse é um programa que **não faz nada**, só é necessário para o próximo pa
 
     Antes de compilar os programas, não se esqueça de **salvá-los**! Para isso use o atalho ++ctrl+s++ ou, ainda melhor, ative a opção de *Salvar Automaticamente* dentro do VS Code da seguinte maneira: abra o menu de **Configurações** apertando ++ctrl+','++, pesquise por "*Auto Save*" e selecione a opção "*After Delay*".
 
-O computador não entende C diretamente, então precisamos **traduzir** o arquivo `main.c` para um executável, usando o compilador instalado anteriormente, o GCC.
+O computador não entende C diretamente, é necessário **traduzi-lo** para um *executável* - usando o compilador instalado anteriormente, o GCC.
 
 Ainda no terminal, **dentro da pasta `intro`**, e com o `main.c` **já salvo**, rode:
 
@@ -93,9 +93,9 @@ Agora sim, vamos escrever o programa "Olá, Mundo!". Ao final, vamos ver erros d
 
 ## Código
 
-Dentro do mesmo `main.c`, agora escreva:
+Esse é o programa "Olá, Mundo!" em C:
 
-```c
+```c title="ola-mundo.c"
 #include <stdio.h>
 
 int main(void)
@@ -106,11 +106,19 @@ int main(void)
 }
 ```
 
+> O nome **ola-mundo.c** em cima desse bloco de código é o nome do arquivo.
+
+Ao longo do guia, usarei da seguinte sintaxe para **mostrar o uso do terminal**:
+
+```console
+$ gcc -o ola ola-mundo.c
+$ ./ola
+Olá, Mundo!
+```
+
+Nesse caso, estou mostrando os passos para compilar e executar o programa. O sinal de cifrão (`$`) representa o **comando** executado, abaixo está sua **saída**.
+
 Vamos entender esse código começando pela função `main` — o coração de todo programa em C.
-
-!!! atenção
-
-    Não se esqueça de compilar o programa e executá-lo antes de continuar!
 
 ## main
 
@@ -122,7 +130,7 @@ O `#!c int` é usado para indicar que essa função **retornará** um valor do t
 
 O comando `#!c return` encerra a função na mesma hora. Se você colocar o `#!c return 0;` antes do `#!c printf`, como no código a seguir, o programa fechará imediatamente e o texto nunca será exibido. Faça esse teste antes de continuar.
 
-```c
+```c title="ola-mundo.c"
 #include <stdio.h>
 
 int main(void)
@@ -145,7 +153,7 @@ int main(void) {
 }
 ```
 
-E está tudo certo. A linguagem C é bem flexível quanto ao modo como escolhemos formatar o nosso código. Esse estilo acima é chamado de **K&R**, já o que vamos usar ao longo do guia quebra uma linha para a abertura das chaves: é o estilo chamado de **Allman**.
+E está tudo certo. A linguagem C é bem flexível quanto ao modo como escolhemos formatar o nosso código. O estilo acima é chamado de **K&R**, já o que vamos usar ao longo do guia quebra uma linha para a abertura das chaves: é o estilo chamado de **Allman**.
 
 ## include
 
@@ -161,17 +169,17 @@ O `#!c #include <stdio.h>` é o que **libera o uso** dessas funções no nosso c
 
     Falaremos sobre o porquê de usarmos os símbolos `<>` mais para frente.
 
-## printf
+## `printf`
 
-A função `#!c printf` **imprime** (_print_) textos **formatados** (_f_) no terminal. Nós veremos os diferentes tipos de formatação em [Variáveis](./variaveis.md), mas o que você precisa saber agora é que o `#!c printf` escreve o texto "Olá, Mundo!" no terminal.
+A função `printf` **imprime** (_print_) textos **formatados** (_f_) no terminal. Nós veremos os diferentes tipos de formatação em [Variáveis](./variaveis.md), mas o que você precisa saber agora é que o `printf` escreve o texto "Olá, Mundo!" no terminal.
 
 Nós precisamos colocar esse `#!c \n`, lido como "barra **n**ova linha", no final para quebrar a linha. Tire ele e veja como a saída sai meio grudada.
 
-O ponto e vírgula vai ao final dos comandos. Sem ele o compilador irá tentar ler como um único comando tudo o que vem desde o `#!c printf` até o próximo ponto e vírgula, ou seja, até `#!c return 0;`, o que vai gerar um erro (que veremos logo em seguida).
+O ponto e vírgula indica o **fim de um comando**, que nesse caso é a chamada da função `printf` e no `#!c return`. O ponto e vírgula seria como o **ponto final** da língua portuguesa, no sentido que ambos indicam o **final de uma ideia** - uma conclusão. Sem ele o compilador irá tentar ler como um único comando tudo o que vem desde o `#!c printf` até o próximo ponto e vírgula, ou seja, até `#!c return 0;`, o que vai gerar um erro (que veremos logo em seguida).
 
 ## Mensagens de Compilação
 
-À primeira vista, as mensagens de compilação são assustadoras e difíceis de decifrar, quando não sabemos como lê-las. Vamos analisar diversas mensagens comuns, e ao final, espero que você veja como as mensagens de compilação nos ajudam a identificar e corrigir erros.
+À primeira vista, as mensagens de compilação são assustadoras e difíceis de decifrar, quando não sabemos como lê-las! Vamos analisar diversos erros comuns, e ao final, espero que você veja como as mensagens de compilação ajudam a identificar e corrigir erros.
 
 Antes de continuarmos verifique a sua versão do seu GCC, com o comando `gcc --version`, sua saída deve indicar a versão 16, como a seguir:
 
@@ -189,7 +197,7 @@ Caso sua versão seja diferente algumas mensagens do compilador podem aparecer d
 
 Execute o comando `gcc -o main main.c` e veja o que acontece quando esquecemos de colocar o `;` ao final do `#!c printf`.
 
-```c title="Código" hl_lines="5"
+```c title="main.c" hl_lines="5"
 #include <stdio.h>
 
 int main(void)
@@ -199,8 +207,6 @@ int main(void)
     return 0;
 }
 ```
-
-Ao longo do guia, ao mostrar as saídas de comandos, como o de compilação, usarei o `$` na primeira linha para indicar qual foi o comando executado e abaixo sua saída, como a seguir:
 
 ```ansi-color title="Saída"
 $ gcc -o main main.c
@@ -305,11 +311,11 @@ Seguido do `error:` vem a mensagem `implicit declaration of function ‘printf�
       |     [01;31m^~~~~~[m
 ```
 
-O compilador mostra a linha com problema e usa `^~~~~~` para **apontar exatamente** onde está o erro: a palavra `printf`, que não é conhecida pelo compilador.
+O compilador mostra a linha com problema e usa `#!ansi-color [01;31m^~~~~~[m` para **apontar exatamente** onde está o erro: a palavra `printf`, que não é conhecida pelo compilador.
 
 #### 4. A solução: `main.c:1:1: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’`
 
-Nessa linha temos duas informações, qual é a solução do problema e onde devemos colocá-la. A solução é incluir o `stdio.h` ou dar uma declaração para a função `printf`. Se nós "declararmos a função `printf`" teremos outro problema, que veremos em [Funções](./funcoes.md), então vamos incluir o `stdio.h`. Logo abaixo temos o seguinte trecho do código:
+Nessa linha temos duas informações: qual é a solução do problema e onde devemos colocá-la. A solução é incluir o `stdio.h` ou dar uma declaração para a função `printf`. Se nós "declararmos a função `printf`" teremos outro problema, que veremos em [Funções](./funcoes.md), então vamos incluir o `stdio.h`. Logo abaixo temos o seguinte trecho do código:
 
 ```ansi-color
   +++ |+[32m#include <stdio.h>[m
