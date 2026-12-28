@@ -21,6 +21,8 @@ nav = [
       "exercicios/condicionais.md",
       "modulos/repeticao.md",
       "exercicios/repeticao.md",
+      "modulos/leitura.md",
+      "exercicios/leitura.md",
       "modulos/funcoes.md",
       "exercicios/funcoes.md",
       "modulos/arrays.md",

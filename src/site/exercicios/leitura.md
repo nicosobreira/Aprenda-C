@@ -1,3 +1,7 @@
+---
+status: andamento
+---
+
 # Exercícios: Leitura
 
 ## Formato da entrada
