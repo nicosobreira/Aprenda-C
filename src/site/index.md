@@ -8,25 +8,16 @@ hide:
 
 !!! dica "A linguagem C sem esconder o que acontece debaixo dos panos"
 
-Você já deve ter ouvido que programadores e programadoras de verdade "sabem C".
-Isso é um exagero, mas a fama tem um motivo. Aprender C é um ótimo jeito de
-entender como o computador realmente executa um programa e de responder
-perguntas como estas:
+Você já deve ter ouvido que programadores e programadoras de verdade "sabem C". Isso é um exagero, mas a fama tem um motivo. Aprender C é um ótimo jeito de entender como o computador realmente executa um programa e de responder perguntas como estas:
 
 - Onde as variáveis ficam?
 - O que é a memória, afinal?
 - O que o compilador faz com o meu código?
 - Por que o programa nem sempre reclama quando acesso o que não deveria?
 
-O problema é que os dois jeitos mais comuns de ensinar C têm falhas. Alguns
-materiais são **resumidos demais** e não mostram como o computador funciona.
-Outros são **completos, mas sem progressão**, porque apresentam conceitos
-difíceis antes do iniciante estar pronto. Nos dois casos, é fácil acabar
-decorando regras sem entender **por que** elas existem.
+O problema é que os dois jeitos mais comuns de ensinar C têm falhas. Alguns materiais são **resumidos demais** e não mostram como o computador funciona. Outros são **completos, mas sem progressão**, porque apresentam conceitos difíceis antes do iniciante estar pronto. Nos dois casos, é fácil acabar decorando regras sem entender **por que** elas existem.
 
-Este curso tenta um terceiro caminho, conectando cada conceito à memória, ao
-compilador e ao binário, além de introduzir noções de **Arquitetura de
-Software** e **boas práticas**.
+Este curso tenta um terceiro caminho, conectando cada conceito à memória, ao compilador e ao binário, além de introduzir noções de **Arquitetura de Software** e **boas práticas**.
 
 [Começar agora](modulos/instalacao.md){ .md-button .md-button--primary }
 [Ver no GitHub](https://github.com/nicosobreira/Aprenda-C){ .md-button }
