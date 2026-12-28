@@ -13,12 +13,16 @@ Crie um programa que receba a idade de uma pessoa como entrada e classifique a c
 - **Adulto**: De 18 a 59 anos.
 - **Idoso**: De 60 anos ou mais.
 
-```c
+Caso a idade seja negativa, mostre uma mensagem de erro.
+
+```c title="idade.c"
+#include <stdio.h>
+
 int main(void)
 {
     // Entrada:
 
-    int idade = 0;
+    int idade = 8;
 
     // Saída:
 
@@ -26,20 +30,75 @@ int main(void)
 }
 ```
 
+=== "Teste 1"
+
+    ```c title="Entrada"
+    int idade = 8;
+    ```
+
+    ```console title="Saída"
+    $ ./idade
+    Infantil.
+    ```
+
+=== "Teste 2"
+
+    ```c title="Entrada"
+    int idade = 12;
+    ```
+
+    ```console title="Saída"
+    $ ./idade
+    Juvenil.
+    ```
+
+=== "Teste 3"
+
+    ```c title="Entrada"
+    int idade = 18;
+    ```
+
+    ```console title="Saída"
+    $ ./idade
+    Adulto.
+    ```
+
+=== "Teste 4"
+
+    ```c title="Entrada"
+    int idade = 60;
+    ```
+
+    ```console title="Saída"
+    $ ./idade
+    Idoso.
+    ```
+
+=== "Teste 5"
+
+    ```c title="Entrada"
+    int idade = -1;
+    ```
+
+    ```console title="Saída"
+    $ ./idade
+    Idade inválida!
+    ```
+
 ??? dica
 
     Lembre-se de que as verificações vão **alterando as faixas de possíveis valores**. Releia o capítulo [else if](../modulos/condicionais.md#else-if) se preciso.
 
 ??? resposta
 
-    ```c
+    ```c title="idade.c"
     #include <stdio.h>
 
     int main(void)
     {
         // Entrada:
 
-        int idade = 27;
+        int idade = 8;
 
         // Saída:
 
@@ -82,41 +141,121 @@ Caso as retas **formem** um triângulo, classifique-o seguindo essas regras:
 - Se pelo menos dois dos lados são iguais, então ele é isósceles.
 - Senão, ele é escaleno.
 
-```c
-// Entrada
+```c title="triangulo.c"
+#include <stdio.h>
 
-int a = 0;
-int b = 0;
-int c = 0;
+int main(void)
+{
+    // Entrada:
+
+    int a = 3;
+    int b = 3;
+    int c = 3;
+
+    // Saída:
+
+    return 0;
+}
 ```
+
+=== "Teste 1"
+
+    ```c title="Entrada"
+    int a = 3;
+    int b = 3;
+    int c = 3;
+    ```
+
+    ```console title="Saída"
+    $ ./triangulo
+    Forma um triângulo.
+    É um triângulo Equilátero!
+    ```
+
+=== "Teste 2"
+
+    ```c title="Entrada"
+    int a = 5;
+    int b = 8;
+    int c = 5;
+    ```
+
+    ```console title="Saída"
+    $ ./triangulo
+    Forma um triângulo.
+    É um triângulo Isósceles!
+    ```
+
+=== "Teste 3"
+
+    ```c title="Entrada"
+    int a = 3;
+    int b = 4;
+    int c = 5;
+    ```
+
+    ```console title="Saída"
+    $ ./triangulo
+    Forma um triângulo.
+    É um triângulo Escaleno!
+    ```
+
+=== "Teste 4"
+
+    ```c title="Entrada"
+    int a = 1;
+    int b = 2;
+    int c = 3;
+    ```
+
+    ```console title="Saída"
+    $ ./triangulo
+    Não forma um triângulo.
+    ```
 
 ??? resposta
 
     Como vimos no exercício de ["OU"](../modulos/condicionais.md#ou), podemos armazenar o resultado de uma expressão booleana em uma variável. Nesse caso, a variável se chama `#!c eh_triangulo`.
 
-    ```c
-    bool eh_triangulo = (a + b > c) && (a + c > b) && (b + c > a);
+    ```c title="triangulo.c"
+    #include <stdbool.h>
+    #include <stdio.h>
 
-    if (eh_triangulo)
+    int main(void)
     {
-        printf("Forma um triângulo.\n");
-    }
-    else
-    {
-        printf("Não forma um triângulo.\n");
-        return -1;
-    }
+        // Entrada:
 
-    if (a == b && b == c)
-    {
-        printf("É um triângulo Equilátero!\n");
-    }
-    else if (a == b || a == c || b == c)
-    {
-        printf("É um triângulo Isósceles!\n");
-    }
-    else
-    {
-        printf("É um triângulo Escaleno!\n");
+        int a = 3;
+        int b = 3;
+        int c = 3;
+
+        // Saída:
+
+        bool eh_triangulo = (a + b > c) && (a + c > b) && (b + c > a);
+
+        if (eh_triangulo)
+        {
+            printf("Forma um triângulo.\n");
+        }
+        else
+        {
+            printf("Não forma um triângulo.\n");
+            return -1;
+        }
+
+        if (a == b && b == c)
+        {
+            printf("É um triângulo Equilátero!\n");
+        }
+        else if (a == b || a == c || b == c)
+        {
+            printf("É um triângulo Isósceles!\n");
+        }
+        else
+        {
+            printf("É um triângulo Escaleno!\n");
+        }
+
+        return 0;
     }
     ```
