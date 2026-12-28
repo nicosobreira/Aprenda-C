@@ -839,3 +839,6 @@ $ ./tabuada
 
 <!-- TODO: (2) como a ordem importa, mostrar como trocar as linhas dos for e alterar um pouco o texto faz a tabuada ser exibida na horizontal. -->
 
+## Próximo Módulo
+
+Ainda nos falta ver mais uma estrutura de repetição, que também é muito parecida com o `#!c while`: o `#!c do while`. Em [Leitura](./leitura.md), vamos ver como usar esse tipo de loop para, finalmente, **ler dados dos usuários** - o que tornará nossos programas mais dinâmicos.
