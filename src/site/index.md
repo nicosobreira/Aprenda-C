@@ -21,7 +21,7 @@ perguntas como estas:
 O problema é que os dois jeitos mais comuns de ensinar C têm falhas. Alguns
 materiais são **resumidos demais** e não mostram como o computador funciona.
 Outros são **completos, mas sem progressão**, porque apresentam conceitos
-difíceis antes de o iniciante estar pronto. Nos dois casos, é fácil acabar
+difíceis antes do iniciante estar pronto. Nos dois casos, é fácil acabar
 decorando regras sem entender **por que** elas existem.
 
 Este curso tenta um terceiro caminho, conectando cada conceito à memória, ao
