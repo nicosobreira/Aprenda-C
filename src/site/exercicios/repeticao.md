@@ -2,7 +2,7 @@
 
 ## Prevendo a saída
 
-Sem compilar, diga o que os trechos a seguir imprimem. Rastrear o código **na mão**, como fizemos na tabela de iterações, pode te ajudar a prevêr a saída.
+Sem compilar, diga o que os trechos a seguir imprimem. Rastrear o código **na mão**, como fizemos na tabela de iterações, pode te ajudar a prever a saída.
 
 ```c title="Trecho A"
 int n = 10;
@@ -51,12 +51,14 @@ printf("x vale %d\n", x);
 
 ## Múltiplos de 3 ou 5
 
-Esse exercício **não tem modelo**: some todos os números **menores que 1000** que sejam múltiplos de `#!c 3` **ou** de `#!c 5`. Use o que vimos em [Condicionais](./condicionais.md): o operador módulo (`#!c %`) e o "OU" (`#!c ||`).
+Some todos os números **menores que 1000** que sejam múltiplos de `#!c 3` **ou** de `#!c 5`. Use o que vimos em [Condicionais](./condicionais.md): o operador módulo (`#!c %`) e o "OU" (`#!c ||`).
+
+Esse exercício não tem modelo.
 
 A saída esperada é:
 
 ```console
-$ ./main
+$ ./multiplos
 Soma dos múltiplos de 3 ou 5 menores que 1000:
 233168
 ```
@@ -67,41 +69,73 @@ Soma dos múltiplos de 3 ou 5 menores que 1000:
 
 ??? resposta
 
-    Esse problema une as duas ideias que vimos: o `#!c while` percorre os números, e o `#!c if` decide **quais** entram na soma. Como em [Condicionais](./condicionais.md), damos um nome à condição:
+    === "Usando o `#!c while`"
 
-    ```c hl_lines="16-19 21-24"
-    #include <stdbool.h>
-    #include <stdio.h>
+        Esse problema une as duas ideias que vimos: o `#!c while` percorre os números, e o `#!c if` decide **quais** entram na soma. Como em [Condicionais](./condicionais.md), damos um nome à condição:
 
-    int main(void)
-    {
-        const int limite = 1000;
+        ```c title="multiplos.c"
+        #include <stdbool.h>
+        #include <stdio.h>
 
-        int soma = 0;
-        int contador = 1;
-
-        while (contador < limite)
+        int main(void)
         {
-            bool eh_multiplo = (contador % 3 == 0) || (contador % 5 == 0);
+            const int limite = 1000;
 
-            if (eh_multiplo)
+            int soma = 0;
+            int contador = 1;
+
+            while (contador < limite)
             {
-                soma = soma + contador;
+                bool eh_multiplo = (contador % 3 == 0) || (contador % 5 == 0);
+
+                if (eh_multiplo)
+                {
+                    soma = soma + contador;
+                }
+
+                contador = contador + 1;
             }
 
-            contador = contador + 1;
+            printf("Soma dos múltiplos de 3 ou 5 menores que %d:\n", limite);
+            printf("%d\n", soma);
+
+            return 0;
         }
+        ```
 
-        printf("Soma dos múltiplos de %d ou %d menores que %d:\n", primeiro_divisor, segundo_divisor, limite);
-        printf("%d\n", soma);
+    === "Usando o `#!c for`"
 
-        return 0;
-    }
-    ```
+        Essa é a resposta esperada. Como estamos fazendo um contador, o `#!c for` é a melhor opção. No código eu troquei a variável `contador` por `i`:
+
+        ```c title="multiplos.c"
+        #include <stdbool.h>
+        #include <stdio.h>
+
+        int main(void)
+        {
+            const int limite = 1000;
+
+            int soma = 0;
+            for (int i = 0; i < limite; i += 1)
+            {
+                bool eh_multiplo = (i % 3 == 0) || (i % 5 == 0);
+
+                if (eh_multiplo)
+                {
+                    soma = soma + i;
+                }
+            }
+
+            printf("Soma dos múltiplos de 3 ou 5 menores que %d:\n", limite);
+            printf("%d\n", soma);
+
+            return 0;
+        }
+        ```
 
     A atualização do contador fica **fora** do `#!c if`, já que ele precisa avançar **sempre**. Se estivesse dentro, ele só avançaria nos múltiplos, e no primeiro número que **não** fosse múltiplo (como o `#!c 1`) o programa entraria em um loop infinito.
 
-## Sequência de Collatz
+## Sequência de Collatz I
 
 Os exercícios anteriores têm algo em comum: já sabíamos **quantas iterações** teríamos, ou ao menos tínhamos como calcular. Agora, um problema de **contagem desconhecida**, como os juros.
 
@@ -112,7 +146,7 @@ Dado um número inteiro **positivo**, aplique repetidamente a regra a seguir **a
 
 Conte quantos **passos** foram necessários. Por exemplo, partindo do `#!c 6` a sequência é `#!c 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1`, ou seja, 8 passos.
 
-```c
+```c title="collatz.c"
 #include <stdio.h>
 
 int main(void)
@@ -127,12 +161,27 @@ int main(void)
 }
 ```
 
-Para `#!c 27`, a saída esperada é:
+=== "Teste 1"
 
-```console
-$ ./main
-Começando em 27, chegou em 1 após 111 passos.
-```
+    ```c title="Entrada"
+    const int numero_inicial = 27;
+    ```
+
+    ```console title="Saída"
+    $ ./collatz
+    Começando em 27, chegou em 1 após 111 passos.
+    ```
+
+=== "Teste 2"
+
+    ```c title="Entrada"
+    const int numero_inicial = 6;
+    ```
+
+    ```console title="Saída"
+    $ ./main
+    Começando em 6, chegou em 1 após 8 passos.
+    ```
 
 !!! atenção
 
@@ -144,9 +193,9 @@ Começando em 27, chegou em 1 após 111 passos.
 
 ??? resposta
 
-    Como `numero_inicial` é constante, criamos uma variável `atual` para acompanhar a sequência. O loop continua **enquanto** `atual` for **diferente** de `#!c 1`. Dentro dele, um `#!c if` escolhe a regra e o contador registra o passo:
+    Como `numero_inicial` é constante, criamos uma variável `atual` para acompanhar a sequência. O loop continua **enquanto** `atual` for **diferente** de `#!c 1`. Dentro dele, um `#!c if` escolhe a regra - como um número inteiro só pode ser par ou ímpar, fazemos apenas uma verificação ao invés de usar algo como `#!c else if (atual % 3 == 0)`:
 
-    ```c
+    ```c title="collatz.c"
     #include <stdio.h>
 
     int main(void)
@@ -171,10 +220,10 @@ Começando em 27, chegou em 1 após 111 passos.
                 atual = atual * 3 + 1;
             }
 
-            passos = passos + 1;
+            passos += 1;
         }
 
-        printf("Começando em %d, chegou em %d após %d passos.\n", numero_inicial, destino, passos);
+        printf("Começando em %d, chegou em 1 após %d passos.\n", numero_inicial, passos);
 
         return 0;
     }
@@ -183,3 +232,91 @@ Começando em 27, chegou em 1 após 111 passos.
     Nesse problema **não há como saber** quantas iterações teremos sem executar o programa. A sequência de `#!c 27`, por exemplo, sobe até `#!c 9232` antes de descer. Ainda mais curioso: ninguém conseguiu provar que **todo** número positivo chega em `#!c 1`. Essa é a famosa *Conjectura de Collatz*, um problema em aberto da matemática.
 
     Para quem quiser um desafio extra, modifique o programa para também mostrar o **maior valor** atingido na sequência (para `#!c 27`, são `#!c 9232`).
+
+## Sequência de Collatz II
+
+Faça a seguinte alteração no exercício passado: imprima o **maior valor** da sequência, assim como o número de passos.
+
+=== "Teste 1"
+
+    ```c title="Entrada"
+    const int numero_inicial = 27;
+    ```
+
+    ```console title="Saída" hl_lines="3"
+    $ ./collatz
+    Começando em 27, chegou em 1 após 111 passos.
+    O maior número da sequência foi: 9232
+    ```
+
+=== "Teste 2"
+
+    ```c title="Entrada"
+    const int numero_inicial = 6;
+    ```
+
+    ```console title="Saída" hl_lines="3"
+    $ ./main
+    Começando em 6, chegou em 1 após 8 passos.
+    O maior número da sequência foi: 16
+    ```
+
+=== "Teste 3"
+
+    ```c title="Entrada"
+    const int numero_inicial = 1;
+    ```
+
+    ```console title="Saída" hl_lines="3"
+    $ ./main
+    Começando em 1, chegou em 1 após 0 passos.
+    O maior número da sequência foi: 1
+    ```
+
+??? resposta
+
+    A lógica é a seguinte: como não calculamos nenhum número da sequência no começo, o maior número **só pode** ser o `numero_inicial`; para atualizar o `maior_numero`, primeiro temos que atualizar o numero `atual` - então podemos verificar se esse elemento da sequência é de fato o maior:
+
+    ```c title="collatz.c" hl_lines="12 27-30"
+    #include <stdio.h>
+
+    int main(void)
+    {
+        // Entrada:
+
+        const int numero_inicial = 27;
+
+        // Saída:
+
+        int atual = numero_inicial;
+        int maior_numero = numero_inicial;
+
+        int passos = 0;
+
+        while (atual != 1)
+        {
+            if (atual % 2 == 0)
+            {
+                atual = atual / 2;
+            }
+            else
+            {
+                atual = atual * 3 + 1;
+            }
+
+            if (atual > maior_numero)
+            {
+                maior_numero = atual;
+            }
+
+            passos += 1;
+        }
+
+        printf("Começando em %d, chegou em 1 após %d passos.\n", numero_inicial, passos);
+        printf("O maior número da sequência foi: %d\n", maior_numero);
+
+        return 0;
+    }
+    ```
+
+    Se `maior_numero` valesse `#!c 0`, para a sequência de Collatz do número `#!c 1` a solução estaria errada, mesmo que para a maioria dos outros números não.
