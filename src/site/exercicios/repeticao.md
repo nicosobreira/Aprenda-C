@@ -195,6 +195,8 @@ int main(void)
 
     <!-- TODO: Adicionar explicação do porque não pode fazer atual % 3 == 0 (isso é verificar se um número é múltiplo de três e não ímpar!) -->
 
+    <!-- TODO: Explicar o conceito de paridade da matemática (como todo número inteiro só pode ser ímpar ou par). -->
+
     Como `numero_inicial` é constante, criamos uma variável `atual` para acompanhar a sequência. O loop continua **enquanto** `atual` for **diferente** de `#!c 1`. Dentro dele, um `#!c if` escolhe a regra - como um número inteiro só pode ser par ou ímpar, fazemos apenas uma verificação ao invés de usar algo como `#!c else if (atual % 2 == 1)`:
 
     ```c title="collatz.c"
