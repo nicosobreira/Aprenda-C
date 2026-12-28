@@ -78,7 +78,7 @@ int idade = 18;
 
 Para exibirmos o valor da variável `idade`, usaremos a função `#!c printf`, declarada em `#!c stdio.h`.
 
-A função `#!c printf` pode receber mais de um argumento, separados por ",". O primeiro já sabemos que é o texto que queremos imprimir, os outros são **valores que serão substituídos no texto**. Esses valores são indicados dentro do texto com o símbolo de porcentagem (`%`) seguido por uma ou mais letras que indicam o **tipo desse valor**. Esses valores podem estar **armazenados em variáveis** ou **colocados diretamente** no `#!c printf`. Veja os dois exemplos a seguir, um imprime o valor `#!c 10` e o outro, o valor armazenado na variável `idade`:
+A função `#!c printf` pode receber mais de um argumento, separados por vírgulas (`,`). O primeiro já sabemos que é o texto que queremos imprimir, os outros são **valores que serão substituídos no texto**. Esses valores são indicados dentro do texto com o símbolo de porcentagem (`%`) seguido por uma ou mais letras que indicam o **tipo desse valor**. Esses valores podem estar **armazenados em variáveis** ou **colocados diretamente** no `#!c printf`. Veja os dois exemplos a seguir, um imprime o valor `#!c 10` e o outro, o valor armazenado na variável `idade`:
 
 ```c title="Direto"
 #include <stdio.h>
