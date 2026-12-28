@@ -354,7 +354,7 @@ A ordem das operações segue as mesmas regras da matemática:
 
 Tanto o `#!c float` quanto o `#!c double` representam números reais, aqueles com casas depois da vírgula. A principal diferença é no **nível de precisão** entre os tipos: enquanto o tipo `#!c float` consegue representar, aproximadamente, 7 dígitos decimais, o `#!c double` representa cerca de 15.
 
-Essa maior precisão tem um custo: o tipo `#!c double` precisa de mais espaço do que o `#!c float`, mas na _maioria das vezes_ esse custo é desprezível. Em [Memória I](./memoria-1.md) veremos como esses tipos são representados, com isso você conseguirá avaliar quando usar um ou outro. Ao longo do guia vamos usar o `#!c double`.
+Essa maior precisão tem um custo: o tipo `#!c double` precisa de mais espaço do que o `#!c float`, mas na _maioria das vezes_ esse custo é desprezível. Em [Memória I](./memoria-1.md) veremos como esses tipos são representados, com isso você conseguirá avaliar quando usar um ou outro. Ao longo do curso vamos usar o `#!c double`.
 
 Declaramos o `#!c float` da seguinte forma:
 
@@ -726,7 +726,7 @@ Há ainda nomes que o compilador pode aceitar, mas que você deve evitar:
 - **Começados com `_`**: muitos são reservados para o compilador e a Biblioteca Padrão.
 - **Iguais aos da Biblioteca Padrão**, como `printf`: dentro de uma função, a variável esconde a função original.
 
-Por fim, lembre-se de que os nomes existem **para quem lê** o código. Neste guia usamos _snake_case_ (minúsculas separadas por sublinhado) e nomes descritivos em português, sem acentos nem abreviações: `pontuacao` em vez de `p`.
+Por fim, lembre-se de que os nomes existem **para quem lê** o código. Neste curso usamos _snake_case_ (minúsculas separadas por sublinhado) e nomes descritivos em português, sem acentos nem abreviações: `pontuacao` em vez de `p`.
 
 ## Escopos
 

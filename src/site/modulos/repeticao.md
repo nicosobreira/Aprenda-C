@@ -511,7 +511,7 @@ Nesse problema, essas mudanças são estéticas, mas são as formas mais usadas.
 
 !!! dica "Simplificando ainda mais"
 
-    Ainda é possível usar `#!c i++` como substituto de `#!c i += 1` e `#!c i = i + 1`. Ao longo do guia usarei o `#!c i += 1` com mais frequência.
+    Ainda é possível usar `#!c i++` como substituto de `#!c i += 1` e `#!c i = i + 1`. Ao longo do curso usarei o `#!c i += 1` com mais frequência.
 
 ## Loops aninhados
 
@@ -519,7 +519,7 @@ Nesse problema, essas mudanças são estéticas, mas são as formas mais usadas.
 
 !!! nota "Loops ou Laços?"
 
-    Os _loops_ também são chamados de **laços de repetição**. Eu prefiro o termo _loop_ - já que passa a ideia de algo "cíclico", que "dá voltas", por isso foi usar esse termo ao longo do guia.
+    Os _loops_ também são chamados de **laços de repetição**. Eu prefiro o termo _loop_ - já que passa a ideia de algo "cíclico", que "dá voltas", por isso foi usar esse termo ao longo do curso.
 
 Os loops também podem ser colocados dentro de outros. Com isso em mente, implemente um programa que exiba a tabuada do `#!c 1` até `#!c total_tabuadas`, que no exemplo vai de `#!c 1` até `#!c 3`:
 
@@ -626,3 +626,5 @@ $ ./tabuada
 
 
 <!-- TODO: Explicar os loops aninhados a partir desse exercícios e mostrar em subseções: (1) erro ao usar a mesma variável nos dois laços (como colocar `i <= total_linhas` sem querer ou incrementar `i` ao invés de `j`); (2) como a ordem importa, mostrar como trocar as linhas dos for e alterar um pouco o texto faz a tabuada ser exibida na horizontal. -->
+
+<!-- FIX: Falar que o for não vaza a variável de controle no escopo. Mostrar um exemplo com dois while um embaixo do outro e como fica com o for. -->

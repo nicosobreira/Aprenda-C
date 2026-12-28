@@ -5,8 +5,14 @@
 - [x] Colocar os códigos antes de erros de saída em um details.
 - [ ] Usar o `int main(void) {}` quando valer apena executar, caso contrário não.
 
+
 No módulo de `repeticao` não está bom: A entrada de um usuário é algo mais complicado para um iniciante.
 Uma possível reformulação é dividir esse módulo em dois, uma parte fala sobre as estruturas de repetição e a outra sobre a entrada (e também o `continue` e `break`).
+
+## Pontos a levar em uma refatoração do material
+
+1. Uso excessivo da terceira pessoa do plural ("nós").
+2. Dar nome para um possível arquivo ao qual os blocos de código se referem. Isso ajuda a seguir o curso.
 
 ## Linguagem C
 
@@ -41,7 +47,7 @@ Uma possível reformulação é dividir esse módulo em dois, uma parte fala sob
 ### int
 
 - [x] Mais exemplos (em código) sobre as operações matemáticas (3 a 5 exemplos que mostrem todas as possíveis operações) (var x var, etc).
-- [x] Deixar claro que para inserir a variável no printf é necessário o `%` (não deixar implícito) 
+- [x] Deixar claro que para inserir a variável no printf é necessário o `%` (não deixar implícito)
 - [x] Explicar que dá para fazer `printf("%d\n", 1 + 2);`
 - [ ] Deixar claro que os `%` são em **ordem**.
 

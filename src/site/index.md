@@ -24,7 +24,7 @@ Outros são **completos, mas sem progressão**, porque apresentam conceitos
 difíceis antes de o iniciante estar pronto. Nos dois casos, é fácil acabar
 decorando regras sem entender **por que** elas existem.
 
-Este guia tenta um terceiro caminho, conectando cada conceito à memória, ao
+Este curso tenta um terceiro caminho, conectando cada conceito à memória, ao
 compilador e ao binário, além de introduzir noções de **Arquitetura de
 Software** e **boas práticas**.
 
@@ -61,15 +61,15 @@ Software** e **boas práticas**.
 
 </div>
 
-## Para quem é este guia?
+## Para quem é este curso?
 
-Este guia é para você que quer aprender C e entender o que acontece por trás de cada linha de código.
+Este curso é para você que quer aprender C e entender o que acontece por trás de cada linha de código.
 
 Você não precisa conhecer C. Se já estudou um pouco de **lógica de programação**, como variáveis, condições e repetições, vai aproveitar melhor, porque poderá se concentrar no que o C tem de diferente.
 
 Se nunca programou antes, o caminho vai ser um pouco mais puxado, já que vai aprender lógica e C ao mesmo tempo, então vá com calma e faça os exercícios.
 
-## Como usar este guia
+## Como usar este curso
 
 Essas regras existem porque, sem elas, eu não garanto o seu aprendizado:
 
@@ -77,7 +77,7 @@ Essas regras existem porque, sem elas, eu não garanto o seu aprendizado:
 - **Copie e cole de forma consciente.** Digitar tem importância, e evita a leitura passiva.
 - **Teste suas próprias ideias.** Mude valores, quebre o código de propósito, e tire dúvidas com a Internet ou com Inteligências Artificiais.
 
-## Uso de IA na produção do guia
+## Uso de IA na produção do curso
 
 Me limitei a usar IA para:
 
@@ -92,7 +92,7 @@ Me limitei a usar IA para:
 
 ## Colaboração
 
-Caso encontre um erro em algum módulo ou tenha alguma sugestão, sinta-se livre para abrir uma _issue_ no [GitHub](https://github.com/nicosobreira/Aprenda-C). Esse é meu primeiro guia, por isso suas contribuições são muito valiosas!
+Caso encontre um erro em algum módulo ou tenha alguma sugestão, sinta-se livre para abrir uma _issue_ no [GitHub](https://github.com/nicosobreira/Aprenda-C). Esse é meu primeiro curso, por isso suas contribuições são muito valiosas!
 
 ## Agradecimentos
 

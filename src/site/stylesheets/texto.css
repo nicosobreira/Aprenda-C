@@ -1,7 +1,7 @@
 /* Justifica apenas parágrafos e itens de lista, não código, tabelas ou títulos. */
 .md-typeset p,
 .md-typeset li {
-  text-align: justify;
+  text-align: left;
   hyphens: none; /* nunca separa palavras com hífen */
   overflow-wrap: normal; /* nunca quebra no meio de uma palavra */
   word-break: normal;

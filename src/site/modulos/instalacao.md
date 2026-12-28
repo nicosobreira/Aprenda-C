@@ -5,7 +5,7 @@ hide:
 
 # Instalando o C
 
-Quando falo em "instalar o C", me refiro a instalar um **compilador** da linguagem (veremos o que é um compilador em [O que é C?](./linguagem-c.md)). Ao longo do guia, vamos usar o compilador chamado GCC.
+Quando falo em "instalar o C", me refiro a instalar um **compilador** da linguagem (veremos o que é um compilador em [O que é C?](./linguagem-c.md)). Ao longo do curso, vamos usar o compilador chamado GCC.
 
 Também vamos instalar o Visual Studio Code, também chamado de VS Code, para escrever os códigos.
 
@@ -136,7 +136,7 @@ Siga os passos dependendo do sistema operacional que está usando: Windows, Linu
 
     #### Passo 4: Abrindo uma pasta de projeto
 
-    Para testar se tudo está funcionando, vamos criar uma pasta chamada `aprenda-c`, em `Documents`. Vamos usar essa pasta ao longo do guia.
+    Para testar se tudo está funcionando, vamos criar uma pasta chamada `aprenda-c`, em `Documents`. Vamos usar essa pasta ao longo do curso.
 
     ```powershell
     mkdir ~/Documents/aprenda-c
@@ -146,7 +146,7 @@ Siga os passos dependendo do sistema operacional que está usando: Windows, Linu
 
     > O `code .` abre a pasta atual (representada pelo `.`) no VS Code. Essa pasta se torna o seu **workspace**, e é dentro dela que o VS Code vai guardar as configurações de compilação que criamos mais para frente, na pasta `.vscode`.
 
-    Se o VS Code abrir mostrando a pasta `aprenda-c` no Explorador de Arquivos, à esquerda, está tudo certo: o compilador e o editor já estão prontos para o restante do guia. A partir de agora, use o PowerShell **dentro do VS Code**.
+    Se o VS Code abrir mostrando a pasta `aprenda-c` no Explorador de Arquivos, à esquerda, está tudo certo: o compilador e o editor já estão prontos para o restante do curso. A partir de agora, use o PowerShell **dentro do VS Code**.
 
 === "No Linux"
 
@@ -172,7 +172,7 @@ Siga os passos dependendo do sistema operacional que está usando: Windows, Linu
     sudo apt install build-essential
     ```
 
-    > `build-essential` não é só o GCC, é um **pacote de pacotes**: ele já vem com o GCC, o `make` (usado para compilar projetos maiores) e o `gdb` (um depurador), tudo que você vai precisar ao longo do guia.
+    > `build-essential` não é só o GCC, é um **pacote de pacotes**: ele já vem com o GCC, o `make` (usado para compilar projetos maiores) e o `gdb` (um depurador), tudo que você vai precisar ao longo do curso.
 
     #### Passo 3: Verificando a instalação
 
@@ -222,7 +222,7 @@ Siga os passos dependendo do sistema operacional que está usando: Windows, Linu
     code .
     ```
 
-    Se o VS Code abrir mostrando a pasta `aprenda-c` no Explorador de Arquivos, o compilador e o editor já estão prontos para o restante do guia.
+    Se o VS Code abrir mostrando a pasta `aprenda-c` no Explorador de Arquivos, o compilador e o editor já estão prontos para o restante do curso.
 
 === "No macOS"
 
@@ -288,4 +288,4 @@ Siga os passos dependendo do sistema operacional que está usando: Windows, Linu
     code .
     ```
 
-    Se o VS Code abrir mostrando a pasta `aprenda-c` no Explorador de Arquivos, o compilador e o editor já estão prontos para o restante do guia.
+    Se o VS Code abrir mostrando a pasta `aprenda-c` no Explorador de Arquivos, o compilador e o editor já estão prontos para o restante do curso.

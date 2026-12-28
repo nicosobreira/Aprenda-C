@@ -35,7 +35,7 @@
   --adm-cor: #8e8e93;
 }
 
-/* Layout: corpo igual ao texto do guia */
+/* Layout: corpo igual ao texto do curso */
 .md-typeset :is(.admonition, details)[class] {
   background-color: transparent;
   box-shadow: none;
@@ -85,7 +85,7 @@
   transform: translateY(-50%) rotate(90deg);
 }
 
-/* Links para fora do guia: azul */
+/* Links para fora do curso: azul */
 .md-typeset
   a[href^="http"]:not(
     [href*="nicosobreira.github.io"],

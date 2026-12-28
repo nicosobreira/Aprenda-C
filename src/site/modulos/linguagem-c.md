@@ -1,5 +1,7 @@
 # O que é C?
 
+<!-- FIX: Explicar melhor o que é compilação e assembly. Melhorar a argumentação à favor de aprender C. -->
+
 Após você ter aprendido a escrever o seu primeiro programa em C (o "Olá, Mundo!"), agora é o momento certo de entender de fato **o que é a linguagem C**, e por que ela é importante.
 
 Mas primeiro precisamos saber **o que é uma linguagem de programação**.

@@ -31,40 +31,6 @@ status: andamento
 
 ## O que acontece por debaixo dos panos?
 
-Vimos que declarar um array e até uma variável "reserva espaço na memória", mas o que isso significa? Agora que entendemos a sintaxe básica dos arrays, vamos entender **como o computador organiza um**.
-
-### Onde ficam as variáveis?
-
-O computador tem dois tipos principais de memória:
-
-- As **não voláteis** (HD e SSD), que mantêm os dados mesmo sem energia, por isso guardam fotos, vídeos e os próprios programas (como o executável que o GCC gera).
-- Já as **voláteis** (RAM) perdem os dados ao desligar o computador, pois guardam os bits em circuitos que precisam de energia constante.
-
-O processador lê e escreve diretamente na RAM, mas não no disco - é essa diferença que faz a memória RAM ser mais rápida: se a RAM levasse 1 segundo para responder, um SSD levaria alguns minutos. Ao executar `./main`, o sistema operacional **copia o programa do disco para a RAM**, e é na RAM que as variáveis vivem.
-
-### Blocos e endereços
-
-!!! nota
-
-    Lembre-se de que **1 bit** é um valor que pode ser `0` ou `1`; **1 byte** nada mais é do que um conjunto de 8 bits.
-
-Pense na RAM como uma sequência de "blocos" bem pequenos que, juntos, formam uma grande lista. Cada bloco tem **tamanho fixo**, determinado pelo _hardware_, e nos computadores modernos ele é de **1 byte**.
-
-Assim como os elementos de um array, cada byte possui um **endereço** único - que é um **número** usado para o identificá-lo na memória, ou seja, um **índice**. O tamanho do endereço depende do tamanho da memória RAM disponível.
-
-???+ exemplo "Representação gráfica"
-
-    A imagem abaixo é uma ótima visualização da memória RAM: dentro de cada "caixa" há um valor de 1 byte; acima está o endereço desse byte - que vai de `0` até `n - 1`, totalizando `n` bytes. O terceiro byte (endereço `2`) está em destaque, ele _pode_ ser a letra "C", que vimos em [Variáveis](./variaveis.md).
-
-    ![Memória RAM como uma sequência de números](../assets/imagens/arrays/memoria-dec-claro.webp#only-light)
-    ![Memória RAM como uma sequência de números](../assets/imagens/arrays/memoria-dec-escuro.webp#only-dark)
-
-    Os mesmos valores em **binário** são:
-
-    ![Memória RAM como uma sequência de bytes](../assets/imagens/arrays/memoria-bin-claro.webp#only-light)
-    ![Memória RAM como uma sequência de bytes](../assets/imagens/arrays/memoria-bin-escuro.webp#only-dark)
-
-    Na realidade, o valor de `n` é muito grande. Uma memória RAM de 4 Giga bytes - tamanho considerado pequeno para um PC atual - possui por volta de **4 bilhões** de bytes. Como o último endereço vale `n - 1`, para essa memória RAM o último endereço seria $4 \times 10^9 - 1$, que vale $3999999999$.
 
 Em C, usamos o operador `#!c &` (o "e" comercial) para ver o **endereço de memória de uma variável** da seguinte forma: `#!c &variavel`.
 Para exibir esse endereço em **hexadecimal** usamos o `%p` no `#!c printf`:

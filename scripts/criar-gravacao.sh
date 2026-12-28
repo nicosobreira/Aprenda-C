@@ -105,7 +105,7 @@ gerar_variante()
             printf '%s\n' "$OPCOES_EXTRAS"
         fi
 
-        # Deixa o prompt igual ao padrão usado nas saídas do guia.
+        # Deixa o prompt igual ao padrão usado nas saídas do curso.
         echo
         echo "Hide"
         echo "Type \"export PS1='\\$ '\""

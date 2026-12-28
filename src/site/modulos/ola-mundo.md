@@ -6,13 +6,13 @@ Antes de escrever o programa em si, é necessário entender como usar o Visual S
 
 ## Como Organizar seus Códigos
 
-Essa é a regra que usaremos por todo o guia: **a cada novo módulo, crie uma nova pasta com o nome do módulo**. Isso evita que os arquivos de módulos diferentes se misturem, e já aproveitamos para praticar o uso do terminal.
+Essa é a regra que usaremos por todo o curso: **a cada novo módulo, crie uma nova pasta com o nome do módulo**. Isso evita que os arquivos de módulos diferentes se misturem, e já aproveitamos para praticar o uso do terminal.
 
 Abra o VS Code e, dentro dele, abra o terminal integrado com o atalho ++ctrl+'`'++ (ou pelo menu **Terminal > New Terminal**).
 
 ??? windows "No Windows"
 
-    Configure o terminal integrado do VS Code para usar o **PowerShell** por padrão, já que os comandos ensinados neste guia foram pensados para ele, não para o Prompt de Comando (`cmd`). Para isso, aperte ++ctrl+shift+p++, digite `Terminal: Select Default Profile` e escolha `PowerShell` na lista. Feche o terminal aberto e abra um novo para a mudança ter efeito.
+    Configure o terminal integrado do VS Code para usar o **PowerShell** por padrão, já que os comandos ensinados neste curso foram pensados para ele, não para o Prompt de Comando (`cmd`). Para isso, aperte ++ctrl+shift+p++, digite `Terminal: Select Default Profile` e escolha `PowerShell` na lista. Feche o terminal aberto e abra um novo para a mudança ter efeito.
 
 Com o terminal aberto, crie uma pasta chamada `intro` (o nome desse primeiro módulo) e entre nela:
 
@@ -31,7 +31,7 @@ Para criar e abrir arquivos, use o comando `code`, seguido do nome do arquivo:
 code main.c
 ```
 
-Se o arquivo `main.c` ainda não existir, o VS Code o cria automaticamente e já abre ele para edição. Esse comando, `code <arquivo>`, vai valer para o resto do guia: sempre que um capítulo pedir para criar um arquivo, use-o dentro da pasta certa.
+Se o arquivo `main.c` ainda não existir, o VS Code o cria automaticamente e já abre ele para edição. Esse comando, `code <arquivo>`, vai valer para o resto do curso: sempre que um capítulo pedir para criar um arquivo, use-o dentro da pasta certa.
 
 Por ora, copie e cole isso dentro de `main.c`:
 
@@ -84,7 +84,7 @@ Nesse caso, o nosso programa **não deve fazer nada** mesmo.
 
     Repare no `./` antes do nome do executável. Isso indica ao terminal que o programa está na **pasta atual**, e não em algum outro lugar do sistema. Sem esse prefixo, o terminal não vai encontrar o `main`.
 
-O ciclo de **editar com `code`, compilar com `gcc` e executar com `./main`** vai se repetir em praticamente todo capítulo do guia, então vale a pena se acostumar com ele desde já.
+O ciclo de **editar com `code`, compilar com `gcc` e executar com `./main`** vai se repetir em praticamente todo capítulo do curso, então vale a pena se acostumar com ele desde já.
 Você também pode usar as teclas "Seta para Cima" e "Seta para Baixo" para navegar pelo **histórico de comandos** - que são os últimos comandos executados no terminal.
 
 ---
@@ -108,7 +108,7 @@ int main(void)
 
 > O nome **ola-mundo.c** em cima desse bloco de código é o nome do arquivo.
 
-Ao longo do guia, usarei da seguinte sintaxe para **mostrar o uso do terminal**:
+Ao longo do curso, usarei da seguinte sintaxe para **mostrar o uso do terminal**:
 
 ```console
 $ gcc -o ola ola-mundo.c
@@ -153,7 +153,7 @@ int main(void) {
 }
 ```
 
-E está tudo certo. A linguagem C é bem flexível quanto ao modo como escolhemos formatar o nosso código. O estilo acima é chamado de **K&R**, já o que vamos usar ao longo do guia quebra uma linha para a abertura das chaves: é o estilo chamado de **Allman**.
+E está tudo certo. A linguagem C é bem flexível quanto ao modo como escolhemos formatar o nosso código. O estilo acima é chamado de **K&R**, já o que vamos usar ao longo do curso quebra uma linha para a abertura das chaves: é o estilo chamado de **Allman**.
 
 ## include
 
@@ -374,4 +374,4 @@ Ao escrever nossos códigos, vamos nos deparar com as seguintes categorias de er
 - **Erro de Lógica**: o programa compila e roda sem problemas, mas o resultado final não sai da forma que foi desejada.
 - **Erro de Semântica**: ocorre quando o comando é executado, mas o significado do comando está errado para o contexto desejado.
 
-O compilador consegue identificar erros de sintaxe e **alguns** de semântica e tempo de execução, mas não consegue prever erros de lógica, esses ficam por conta do programador. Ao longo do guia veremos ainda mais erros; ao conhecê-los vamos conhecer um pouco mais da linguagem C, assim como nos familiarizar com as saídas do compilador.
+O compilador consegue identificar erros de sintaxe e **alguns** de semântica e tempo de execução, mas não consegue prever erros de lógica, esses ficam por conta do programador. Ao longo do curso veremos ainda mais erros; ao conhecê-los vamos conhecer um pouco mais da linguagem C, assim como nos familiarizar com as saídas do compilador.
