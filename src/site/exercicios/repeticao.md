@@ -2,6 +2,8 @@
 
 ## Prevendo a saída
 
+> `#!c while`; rastreamento das iterações na mão; valor da variável de controle ao final do _loop_.
+
 Sem compilar, diga o que os trechos a seguir imprimem. Rastrear o código **na mão**, como fizemos na tabela de iterações, pode te ajudar a prever a saída.
 
 ```c title="Trecho A"
@@ -50,6 +52,8 @@ printf("x vale %d\n", x);
     `x` percorre `#!c 1`, `#!c 2`, `#!c 4`, `#!c 8`, `#!c 16`, `#!c 32`, `#!c 64` e `#!c 128`. Com `x` valendo `#!c 64`, a condição `#!c 64 < 100` ainda é verdadeira, então ele dobra mais uma vez e **ultrapassa** `#!c 100`. O `#!c while` só percebe isso **na próxima verificação**.
 
 ## Múltiplos de 3 ou 5
+
+> `#!c while` e `#!c for`; acumulador e contador; condicional dentro de um _loop_; operador módulo (`#!c %`) e "OU" (`#!c ||`).
 
 Some todos os números **menores que 1000** que sejam múltiplos de `#!c 3` **ou** de `#!c 5`. Use o que vimos em [Condicionais](./condicionais.md): o operador módulo (`#!c %`) e o "OU" (`#!c ||`).
 
@@ -136,6 +140,8 @@ Soma dos múltiplos de 3 ou 5 menores que 1000:
     A atualização do contador fica **fora** do `#!c if`, já que ele precisa avançar **sempre**. Se estivesse dentro, ele só avançaria nos múltiplos, e no primeiro número que **não** fosse múltiplo (como o `#!c 1`) o programa entraria em um loop infinito.
 
 ## Sequência de Collatz I
+
+> Repetição com contagem desconhecida; `#!c if` e `#!c else` dentro de um `#!c while`; contador de passos; paridade com o operador módulo (`#!c %`).
 
 Os exercícios anteriores têm algo em comum: já sabíamos **quantas iterações** teríamos, ou ao menos tínhamos como calcular. Agora, um problema de **contagem desconhecida**, como os juros.
 
@@ -238,6 +244,8 @@ int main(void)
     Para quem quiser um desafio extra, modifique o programa para também mostrar o **maior valor** atingido na sequência (para `#!c 27`, são `#!c 9232`).
 
 ## Sequência de Collatz II
+
+> Busca do maior valor de uma sequência; inicialização de variáveis; ordem das atualizações dentro do _loop_.
 
 Faça a seguinte alteração no exercício passado: imprima o **maior valor** da sequência, assim como o número de passos.
 
