@@ -34,7 +34,7 @@ Exiba a soma de dois números inteiros `a` e `b`.
 
     O que o exercício vai dar
 
-```c
+```c title="exemplo.c"
 int main(void)
 {
     // Entrada:
@@ -50,11 +50,39 @@ int main(void)
 
 !!! pergunta ""
 
+    Alguns exercícios vão ter casos de testes
+
+=== "Teste 1"
+
+    ```c title="Entrada"
+    int a = 10;
+    int b = -2;
+    ```
+
+    ```console title="Saída"
+    $ ./exemplo
+    10 + -2 = 8
+    ```
+
+=== "Teste 2"
+
+    ```c title="Entrada"
+    int a = 0;
+    int b = 3;
+    ```
+
+    ```console title="Saída"
+    $ ./exemplo
+    0 + 3 = 3
+    ```
+
+!!! pergunta ""
+
     A resposta do exercício
 
 ??? resposta
 
-    ```c
+    ```c title="exemplo.c"
     int main(void)
     {
         // Entrada:
@@ -126,7 +154,7 @@ Voltando aos exercícios: é exatamente esse **comentário de uma linha** (`//`)
 
 Leia o código a seguir e, **antes de compilar**, anote o que você acha que cada `printf` vai imprimir:
 
-```c
+```c title="testes.c"
 #include <stdio.h>
 
 int main(void)
@@ -203,7 +231,7 @@ Depois, compile, rode e compare com as suas previsões. Tente entender o por qu�
 
 Crie um programa que **troque** os valores das variáveis `a` e `b`. Exiba os valores **antes** e **depois** da troca.
 
-```c
+```c title="troca.c"
 #include <stdio.h>
 
 int main(void)
@@ -219,12 +247,31 @@ int main(void)
 }
 ```
 
-### Exemplo
+=== "Teste 1"
 
-```
-Antes:  a = 3 e b = 8
-Depois: a = 8 e b = 3
-```
+    ```c title="Entrada"
+    int a = 3;
+    int b = 8;
+    ```
+
+    ```console title="Saída"
+    $ ./troca
+    Antes:  a = 3 e b = 8
+    Depois: a = 8 e b = 3
+    ```
+
+=== "Teste 2"
+
+    ```c title="Entrada"
+    int a = 2;
+    int b = 2;
+    ```
+
+    ```console title="Saída"
+    $ ./troca
+    Antes:  a = 2 e b = 2
+    Depois: a = 2 e b = 2
+    ```
 
 ??? dica
 
@@ -232,11 +279,11 @@ Depois: a = 8 e b = 3
 
 ??? resposta
 
-    O jeito "óbvio" não funciona: depois de `a = b;`, o valor `3` some e as duas variáveis passam a valer `8`. Ao executar `b = a;`, copiamos o `8` para `b`, que já valia `8`.
+    O jeito "óbvio" não funciona: depois de `a = b;`, o valor `#!c 3` some e as duas variáveis passam a valer `#!c 8`. Ao executar `b = a;`, copiamos o `#!c 8` para `b`, que já valia `#!c 8`.
 
     A solução é guardar o valor antigo de `a` em uma **variável auxiliar** antes de sobrescrevê-lo:
 
-    ```c
+    ```c title="troca.c"
     #include <stdio.h>
 
     int main(void)
@@ -266,9 +313,9 @@ Depois: a = 8 e b = 3
 
 Crie um programa que receba uma quantidade de segundos e a converta para horas, minutos e segundos.
 
-Não use valores mágicos: `60` e `3600` devem ser constantes com nomes claros.
+Não use valores mágicos, nomeie constantes de forma clara.
 
-```c
+```c title="tempo.c"
 #include <stdio.h>
 
 int main(void)
@@ -283,25 +330,35 @@ int main(void)
 }
 ```
 
-### Exemplos
+=== "Teste 1"
 
-Para `3725`:
+    ```c title="Entrada"
+    int total_segundos = 3725;
+    ```
 
-```
-1h 2min 5s
-```
+    ```console title="Saída"
+    1h 2min 5s
+    ```
 
-Para `59`:
+=== "Teste 2"
 
-```
-0h 0min 59s
-```
+    ```c title="Entrada"
+    int total_segundos = 59;
+    ```
 
-Para `7200`:
+    ```console title="Saída"
+    0h 0min 59s
+    ```
 
-```
-2h 0min 0s
-```
+=== "Teste 3"
+
+    ```c title="Entrada"
+    int total_segundos = 7200;
+    ```
+
+    ```console title="Saída"
+    2h 0min 0s
+    ```
 
 ??? dica
 
@@ -309,7 +366,7 @@ Para `7200`:
 
 ??? resposta
 
-    ```c
+    ```c title="tempo.c"
     # include <stdio.h>
 
     int main(void)
@@ -344,7 +401,7 @@ Para `7200`:
 
 ## Maiúscula e Minúscula
 
-Crie um programa que converta a letra minúscula `minuscula` para maiúscula, **sem usar** nenhuma função da Biblioteca Padrão.
+Crie um programa que converta a letra `minuscula` para maiúscula, **sem usar** nenhuma função da Biblioteca Padrão. Assuma que a letra sempre é minúscula (não precisa tratar erros).
 
 ```c
 #include <stdio.h>
@@ -361,15 +418,29 @@ int main(void)
 }
 ```
 
-Para resolver esse exercícios, analise cuidadosamente a [Tabela ASCII](https://www.ime.usp.br/~kellyrb/mac2166_2015/tabela_ascii.html). Lembre-se de que os caracteres são representados como **números**.
+Para resolver esse exercícios, analise cuidadosamente a [Tabela ASCII](https://www.ascii-code.com/pt). Lembre-se de que os caracteres são representados como **números**.
 
 **Não use valores mágicos**.
 
-### Exemplo
+=== "Teste 1"
 
-```
-A maiúscula de g é G.
-```
+    ```c title="Entrada"
+    char minuscula = 'g';
+    ```
+
+    ```console title="Saída"
+    A maiúscula de g é G.
+    ```
+
+=== "Teste 2"
+
+    ```c title="Entrada"
+    char minuscula = 'z';
+    ```
+
+    ```console title="Saída"
+    A maiúscula de z é Z.
+    ```
 
 ??? dica
 
@@ -389,9 +460,9 @@ A maiúscula de g é G.
     G vale 71
     ```
 
-    A diferença é `103 - 71`, ou seja, `32`; note que ela é a mesma para qualquer par de letras, porque na [Tabela ASCII](https://www.ime.usp.br/~kellyrb/mac2166_2015/tabela_ascii.html) o alfabeto minúsculo está na mesma ordem do maiúsculo, só **deslocado**.
+    A diferença é `#!c 103 - 71`, ou seja, `#!c 32`; note que ela é a mesma para qualquer par de letras, porque na [Tabela ASCII](https://www.ascii-code.com/pt) o alfabeto minúsculo está na mesma ordem do maiúsculo, só **deslocado**.
 
-    Escrever `32` direto no código seria um valor mágico. Em vez disso, calculamos a diferença com os próprios caracteres:
+    Escrever `#!c 32` direto no código seria um valor mágico. Em vez disso, calculamos a diferença com os próprios caracteres:
 
     ```c
     #include <stdio.h>
@@ -416,7 +487,7 @@ A maiúscula de g é G.
 
     O código agora se explica sozinho: a diferença entre uma minúscula e uma maiúscula é a distância entre `'a'` e `'A'`.
 
-    Na prática, caso não usamos esse método para mudar uma letra minuscula para maiúscula. A Biblioteca Padrão oferece a função `toupper` no header `ctype.h`, que é usada da seguinte forma:
+    Na prática, não usamos esse método para mudar uma letra minuscula para maiúscula. A Biblioteca Padrão oferece a função `toupper` no header `ctype.h`, que é usada da seguinte forma:
 
     ```c
     #include <stdio.h> // Para o printf
@@ -438,3 +509,5 @@ A maiúscula de g é G.
         return 0;
     }
     ```
+
+    Mesmo quando `minuscula` é `'G'`, por exemplo, a função `toupper` já trata esse caso e não muda o valor.
