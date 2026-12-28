@@ -1,5 +1,7 @@
 # Variáveis
 
+<!-- FIX: Introduzir o conceito de blocos de código sem funções. Mostrar o que acontece se declarar duas variáveis com o mesmo nome em escopos diferentes e no mesmo. -->
+
 As variáveis são valores **armazenados** na **memória do computador**, usados para **guardar** algum dado para uso futuro.
 
 Elas nos permitem guardar informações bem diferentes, como a idade de uma pessoa, o preço de um produto e se um usuário está logado ou não em um sistema.
@@ -725,6 +727,93 @@ Há ainda nomes que o compilador pode aceitar, mas que você deve evitar:
 - **Iguais aos da Biblioteca Padrão**, como `printf`: dentro de uma função, a variável esconde a função original.
 
 Por fim, lembre-se de que os nomes existem **para quem lê** o código. Neste guia usamos _snake_case_ (minúsculas separadas por sublinhado) e nomes descritivos em português, sem acentos nem abreviações: `pontuacao` em vez de `p`.
+
+## Escopos
+
+Em C, a abertura e fechamento das chaves (`{}`) indicam o começo em fim de um **escopo** - também chamado de **bloco de código**. Em [Funções](./funcoes.md) vamos ver os escopos com mais detalhes, mas o que você precisa saber é que **não** podemos **declarar** duas variáveis **com o mesmo identificador** no **mesmo escopo**. Por exemplo, em toda função `main` definimos um escopo, no código abaixo, declaramos **duas variáveis** com o mesmo nome: `idade`. Veja a saída do compilador:
+
+```c title="escopo.c"
+#include <stdio.h>
+
+int main(void)
+{
+    int idade = 20;
+    int idade = 18;
+
+    printf("Idade: %d anos.\n", idade);
+    return 0;
+}
+```
+
+```ansi-color title="Compilação"
+$ gcc -o escopo escopo.c
+[01mescopo.c:[m In function ‘[01mmain[m’:
+[01mescopo.c:6:9:[m [01;31merror: [mredefinition of ‘[01midade[m’
+    6 |     int [01;31midade[m = 18;
+      |         [01;31m^~~~~[m
+[01mescopo.c:5:9:[m [01;36mnote: [mprevious definition of ‘[01midade[m’ with type ‘[01mint[m’
+    5 |     int [01;36midade[m = 20;
+      |         [01;36m^~~~~[m
+```
+
+O problema não é nem as variáveis terem valores diferentes, mas sim uma **redefinição** da variável `idade` que acontece na linha 6, coluna 9.
+
+Criar um escopo "sozinho", como no caso abaixo, não é uma prática comum, mas nos ajuda a demonstrar o que acontece quando criamos uma **nova variável** ou **alteramos a mesma** em **escopos diferentes**:
+
+=== "Nova variável"
+
+    ```c title="escopo.c"
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int idade = 20;
+
+        {
+            int idade = 18;
+
+            printf("Idade dentro: %d\n", idade);
+        }
+
+        printf("Idade fora: %d\n", idade);
+
+        return 0;
+    }
+    ```
+
+    ```console title="Saída"
+    $ ./escopo
+    Idade dentro: 18
+    Idade fora: 20
+    ```
+
+=== "**Mesma** variável"
+
+    ```c title="escopo.c" hl_lines="8"
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int idade = 20;
+
+        {
+            idade = 18;
+
+            printf("Idade dentro: %d\n", idade);
+        }
+
+        printf("Idade fora: %d\n", idade);
+
+        return 0;
+    }
+    ```
+
+    ```console title="Saída"
+    $ ./escopo
+    Idade dentro: 18
+    Idade fora: 18
+    ```
+
 
 ## Variáveis Constantes
 
