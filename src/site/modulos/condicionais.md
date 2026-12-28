@@ -1,6 +1,6 @@
 # Condicionais
 
-Até agora, nossos códigos foram executados de forma **linear**: um comando seguido de outro comando. Mas vamos pensar em um exemplo do dia a dia onde o resultado varia dependendo de uma **condição**: será que eu devo levar o meu guarda-chuva ao sair de casa? Ao avaliarmos essa pergunta, primeiro devemos saber se irá chover ou não no dia: **se** chover, então pegamos o guarda-chuva, **senão** deixamos ele em casa. A linguagem C nos oferece as chamadas **estruturas condicionais** que fazem essa decisão.
+Até agora, nossos códigos foram executados de forma **linear** - um comando seguido de outro comando. Mas vamos pensar em um exemplo do dia a dia onde o resultado varia dependendo de uma **condição**: será que eu devo levar o meu guarda-chuva ao sair de casa? Ao avaliarmos essa pergunta, primeiro devemos saber se irá chover ou não no dia: **se** chover, então pegamos o guarda-chuva, **senão** deixamos ele em casa. A linguagem C nos oferece as chamadas **estruturas condicionais** que alteram o fluxo do código a partir de uma condição.
 
 ## if e else
 
@@ -10,7 +10,7 @@ Vamos escrever um programa que irá fazer a decisão de levar ou não o guarda-c
 
     Não se esqueça de importar a definição do tipo `#!c bool` com o header `<stdbool.h>`.
 
-```c
+```c title="chuva.c"
 #include <stdbool.h>
 #include <stdio.h>
 
@@ -32,9 +32,9 @@ int main(void)
 }
 ```
 
-O `#!c if` e `#!c else` são chamados de **comandos**, eles avaliam um **resultado**, formalmente chamado de **expressão**, que fica entre os parênteses (`()`). Nesse caso é a variável `vai_chover` que está sendo avaliada: se seu valor for `true`, então o _bloco_ de código referente ao `#!c if` irá rodar, senão é o _bloco_ abaixo do `#!c else`.
+Se seu valor for `true`, então o _bloco_ de código referente ao `#!c if` irá rodar, senão é o _bloco_ abaixo do `#!c else`.
 
-Mude o valor da variável `vai_chover` para `#!c false` e veja como a saída muda.
+O `#!c if` e `#!c else` são chamados de **comandos**, eles avaliam um **resultado**, formalmente chamado de **expressão**, que fica entre os parênteses (`()`). Nesse caso é a variável `vai_chover` que está sendo avaliada. Mude o valor da variável `vai_chover` para `#!c false` e veja como a saída muda.
 
 ## Operações Relacionais
 
@@ -43,7 +43,7 @@ Esse exemplo vai nos ajudar a trabalhar as chamadas **operações relacionais**,
 
 Na maioria das escolas, o aluno precisa tirar **6 ou mais** para passar, caso contrário ele reprova ou fica de recuperação. Usamos a operação **"maior ou igual"** (`#!c >=`) da matemática para transmitir essa ideia. No código a seguir declaramos uma variável do tipo `#!c double` que representa a nota do aluno e verificamos se ele passou ou não:
 
-```c
+```c title="relacao.c"
 #include <stdio.h>
 
 int main(void)
@@ -65,7 +65,7 @@ int main(void)
 
 Da mesma forma que podemos pensar que o aluno _passa_ na matéria ao tirar **6 ou mais**, pensar que o aluno _reprova_ ao tirar **menos que 6** também é válido. Usamos o **"menor que"** (`#!c <`) para alterar a lógica do código, mas mantendo o mesmo resultado:
 
-```c
+```c title="relacao.c"
 #include <stdio.h>
 
 int main(void)
@@ -89,7 +89,7 @@ Fiz essa mudança para mostrar o operador "menor que", mas ela também serve par
 
 Ainda temos a operação de **igualdade**, representada com **dois sinais de igual**, ou seja, `#!c ==`. Vamos exibir uma mensagem especial para o aluno que tire 10 - adicionando um **novo `#!c if`**:
 
-```c hl_lines="15-18"
+```c title="relacao.c" hl_lines="15-18"
 #include <stdio.h>
 
 int main(void)
@@ -116,7 +116,7 @@ int main(void)
 
 O professor da turma quer incentivar os alunos que ficaram de recuperação, deixando claro que eles podiam ter tirado `#!c 0`! Em C, usamos a operação de **desigualdade** ($\ne$), escrita como `#!c !=`, para transmitir essa ideia:
 
-```c hl_lines="11-18"
+```c title="relacao.c" hl_lines="11-18"
 #include <stdio.h>
 
 int main(void)
@@ -152,19 +152,14 @@ int main(void)
 
 ## Operações Booleanas
 
-<!-- TODO: Introduzir o que são operações booleanas, como eu fiz em relacionais.
-
-Um pouco da história da lógica booleana para introduzir.
-
 A linguagem C nos oferece os chamados **operadores booleanos**, que são operações que resultam em apenas `#!c true` ou `#!c false` a partir de uma **relação lógica**.
--->
 
 ### "E"
 
 O professor percebeu que os alunos estão indo muito mal na prova. Ele decidiu usar a frequência às aulas como outro fator que faz o aluno passar na matéria.
 A taxa de frequência vai de 0 a 10, e segue esta lógica: se o aluno tirou menos que 6, mas possui frequência maior ou igual a 9, ele passa, do contrário ele reprova. Criamos uma nova variável também do tipo `#!c double` chamada `frequencia` e a usamos da seguinte forma:
 
-```c hl_lines="10"
+```c title="aluno.c" hl_lines="10"
 #include <stdio.h>
 
 int main(void)
@@ -194,7 +189,7 @@ int main(void)
 
 Note que temos que repetir duas vezes a mensagem `"Você passou!"`. A linguagem C nos oferece os chamados **operadores booleanos**, que são operações que resultam em apenas `#!c true` ou `#!c false` a partir de uma **relação lógica**. Nesse caso, a relação lógica é o "E", ou seja, para o aluno **reprovar** é necessário que _ele tire menos que 6_ **e** _tenha frequência menor que 9_. Escrevemos essa operação como `#!c &&`:
 
-```c hl_lines="8"
+```c title="aluno.c" hl_lines="8"
 #include <stdio.h>
 
 int main(void)
@@ -228,7 +223,7 @@ Basta que uma dessas condições seja falsa para que o aluno passe na matéria, 
 
 No parágrafo anterior, vimos que se o aluno tiver _nota maior ou igual a 6_ **ou** _frequência maior ou igual a 9_ ele **passa**. O C possui o operador "OU", escrito como `#!c ||`, que traz essa ideia:
 
-```c hl_lines="8"
+```c title="aluno.c" hl_lines="8"
 #include <stdio.h>
 
 int main(void)
@@ -258,7 +253,7 @@ Basta que uma condição seja verdadeira para que o resultado seja verdadeiro:
 | **`#!c false`** | **`#!c true`** | **`#!c true`** |
 | `#!c false` | `#!c false` | `#!c false` |
 
----
+#### Exercício
 
 O professor percebeu uma melhora nas notas dos alunos e decidiu fazer uma excursão para o cinema. O problema é que o cinema é muito novo e eles ainda não têm um sistema de **verificação de meia-entrada**. Têm direito a pagar meia-entrada:
 
@@ -266,21 +261,61 @@ O professor percebeu uma melhora nas notas dos alunos e decidiu fazer uma excurs
 - Crianças com até 12 anos.
 - E estudantes (na escola ou faculdade).
 
-Com o que vimos até agora, crie um programa que resolva esse problema antes de continuar. Se baseie no seguinte código:
+Com o que vimos até agora, crie um programa que resolva esse problema. Se baseie no seguinte código:
 
-```c
+```c title="cinema.c"
 int main(void)
 {
     int idade = 10;
     bool esta_estudando = true;
+
+    // ...
+
+    return 0;
 }
 ```
+
+=== "Teste 1"
+
+    ```c title="Entrada"
+    int idade = 12;
+    bool esta_estudando = true;
+    ```
+
+    ```console title="Saída"
+    $ ./cinema
+    Você paga meia!
+    ```
+
+=== "Teste 2"
+
+    ```c title="Entrada"
+    int idade = 35;
+    bool esta_estudando = false;
+    ```
+
+    ```console title="Saída"
+    $ ./cinema
+    Você paga inteira!
+    ```
+
+=== "Teste 3"
+
+    ```c title="Entrada"
+    int idade = 59;
+    bool esta_estudando = true;
+    ```
+
+    ```console title="Saída"
+    $ ./cinema
+    Você paga meia!
+    ```
 
 ??? resposta
 
     Basta usarmos o "OU" duas vezes, combinando as três condições:
 
-    ```c hl_lines="9"
+    ```c title="cinema.c" hl_lines="9"
     #include <stdio.h>
     #include <stdbool.h>
 
@@ -302,36 +337,38 @@ int main(void)
     }
     ```
 
-À medida que fazemos mais verificações, é interessante darmos um **nome** para elas. Podemos criar três variáveis do tipo `#!c bool` chamadas `eh_idoso`, `eh_crianca` e `tem_meia` e usar no código:
+??? dica "Melhorando a resposta"
 
-```c
-#include <stdio.h>
-#include <stdbool.h>
+    À medida que fazemos mais verificações, é interessante darmos um **nome** para elas. Podemos criar três variáveis do tipo `#!c bool` chamadas `eh_idoso`, `eh_crianca` e `tem_meia` e usar no código:
 
-int main(void)
-{
-    int idade = 10;
-    bool esta_estudando = true;
+    ```c title="cinema.c"
+    #include <stdio.h>
+    #include <stdbool.h>
 
-    bool eh_idoso = idade >= 60;
-    bool eh_crianca = idade <= 12;
-
-    bool tem_meia = eh_idoso || eh_crianca || esta_estudando;
-
-    if (tem_meia)
+    int main(void)
     {
-        printf("Você paga meia!\n");
-    }
-    else
-    {
-        printf("Você paga inteira!\n");
-    }
+        int idade = 10;
+        bool esta_estudando = true;
 
-    return 0;
-}
-```
+        bool eh_idoso = idade >= 60;
+        bool eh_crianca = idade <= 12;
 
-Isso não é obrigatório, mas deixa claro o que cada condição faz.
+        bool tem_meia = eh_idoso || eh_crianca || esta_estudando;
+
+        if (tem_meia)
+        {
+            printf("Você paga meia!\n");
+        }
+        else
+        {
+            printf("Você paga inteira!\n");
+        }
+
+        return 0;
+    }
+    ```
+
+    Isso não é obrigatório, mas deixa claro o que cada condição faz.
 
 ### "NÃO"
 
@@ -339,7 +376,7 @@ Repare que nas duas últimas seções escrevemos a mesma regra de duas formas: "
 
 Usando o `#!c !`, podemos guardar a condição de aprovação em uma variável e tratar a reprovação como "**não** passou":
 
-```c hl_lines="9-11"
+```c title="aluno.c" hl_lines="9-11"
 #include <stdio.h>
 #include <stdbool.h>
 
@@ -385,23 +422,7 @@ O contrário também vale: negar um "E" vira "OU" com cada condição negada. Is
 
 ### Ordem das operações
 
-Antes de resolver o próximo problema, precisamos responder a uma pergunta: quando misturamos vários operadores na mesma condição, **qual deles o C resolve primeiro**?
-
-Você já fez essa pergunta na matemática. Quanto vale `#!c 2 + 3 * 4`? Sabemos que a multiplicação vem antes da soma, então o resultado é `#!c 14`, e não `#!c 20`. Para mudar a ordem, usamos parênteses: `#!c (2 + 3) * 4` vale `#!c 20`. Teste os dois no C:
-
-```c
-#include <stdio.h>
-
-int main(void)
-{
-    printf("%d\n", 2 + 3 * 4);
-    printf("%d\n", (2 + 3) * 4);
-
-    return 0;
-}
-```
-
-Dizemos que a multiplicação tem **precedência** sobre a soma. Os operadores lógicos e de comparação também têm uma ordem de precedência, e os parênteses fazem o mesmo papel:
+Assim como as [Operações Aritméticas](./variaveis.md#operacoes) tem uma ordem, as booleanas também têm:
 
 | Ordem | Operador | Exemplo |
 | :-: | :-: | :- |
@@ -411,13 +432,13 @@ Dizemos que a multiplicação tem **precedência** sobre a soma. Os operadores l
 | 4º | `#!c &&` | `#!c a && b` |
 | 5º | `#!c | | ` | `#!c a | | b` |
 
-O `#!c !` é resolvido primeiro, depois as comparações, **depois o `#!c &&` e por último o `#!c ||`**.
+O `#!c !` é resolvido primeiro, depois as comparações, **depois o `#!c &&` e por último o `#!c ||`**. Os parênteses são usados para indicar precedência.
 
 #### Quando a precedência muda o resultado
 
-O professor decidiu **dispensar da prova final** os alunos que tiraram **9 ou mais** ou que participaram da **monitoria**, mas apenas se a **frequência também for 9 ou mais**. Veja duas formas de escrever essa regra:
+O professor decidiu **dispensar da prova final** os alunos que (1) tiraram **9 ou mais** ou que (2) participaram da **monitoria** - em **ambos os casos** o aluno precisa ter **frequência maior ou igual a 9**. Veja duas formas de escrever essa regra, uma sem e outra com parênteses:
 
-```c
+```c title="monitoria.c" hl_lines="10 21"
 #include <stdio.h>
 #include <stdbool.h>
 
@@ -428,10 +449,26 @@ int main(void)
     bool participou_monitoria = false;
 
     bool sem_parenteses = nota >= 9.0 || participou_monitoria && frequencia >= 9.0;
+
+    if (sem_parenteses)
+    {
+        printf("(sem parenteses) Passou!\n");
+    }
+    else
+    {
+        printf("(sem parenteses) Reprovou!\n");
+    }
+
     bool com_parenteses = (nota >= 9.0 || participou_monitoria) && frequencia >= 9.0;
 
-    printf("Sem parênteses: %d\n", sem_parenteses);
-    printf("Com parênteses: %d\n", com_parenteses);
+    if (com_parenteses)
+    {
+        printf("(com parenteses) Passou!\n");
+    }
+    else
+    {
+        printf("(com parenteses) Reprovou!\n");
+    }
 
     return 0;
 }
@@ -440,11 +477,11 @@ int main(void)
 O resultado é:
 
 ```
-Sem parênteses: 1
-Com parênteses: 0
+(sem parenteses) Passou!
+(com parenteses) Reprovou!
 ```
 
-O aluno tem nota alta, mas **frequência baixa**, então não deveria ser dispensado. A versão sem parênteses diz que sim. O motivo é que o C resolve o `#!c &&` primeiro, então a expressão é lida assim:
+O aluno tem nota alta, mas **frequência baixa**, por isso não deveria ser dispensado. Mas a versão sem parênteses diz que sim. O motivo é que o C resolve o `#!c &&` primeiro, então a expressão é lida assim:
 
 ```c
 nota >= 9.0 || (participou_monitoria && frequencia >= 9.0)
@@ -458,17 +495,19 @@ Note que, nos exemplos anteriores deste capítulo, a precedência nunca atrapalh
 
     Mude os valores de `nota`, `frequencia` e `participou_monitoria` e veja em quais combinações as duas versões dão resultados diferentes.
 
-#### Cuidado com o `#!c !`
+<!-- TODO: Mover a seção Cuidado com o ! para boas práticas, depois de explicar que os bools são números -->
 
-Por ser o primeiro a ser resolvido, o `#!c !` age apenas sobre o que vem **logo depois dele**:
+<!-- #### Cuidado com o `#!c !` -->
+<!---->
+<!-- Por ser o primeiro a ser resolvido, o `#!c !` age apenas sobre o que vem **logo depois dele**: -->
+<!---->
+<!-- ```c -->
+<!-- if (!nota >= 6.0)  // ERRADO -->
+<!-- ``` -->
+<!---->
+<!-- Aqui o `#!c !` é aplicado só em `nota`. Como qualquer valor diferente de `0` é verdadeiro, `#!c !5.0` vale `0`, e o `#!c if` compara `#!c 0 >= 6.0`. O código compila e **não faz o que você queria**. Para negar a condição inteira, use parênteses, `#!c !(nota >= 6.0)`, ou, melhor ainda, escreva `#!c nota < 6.0`. -->
 
-```c
-if (!nota >= 6.0)  // ERRADO
-```
-
-Aqui o `#!c !` é aplicado só em `nota`. Como qualquer valor diferente de `0` é verdadeiro, `#!c !5.0` vale `0`, e o `#!c if` compara `#!c 0 >= 6.0`. O código compila e **não faz o que você queria**. Para negar a condição inteira, use parênteses, `#!c !(nota >= 6.0)`, ou, melhor ainda, escreva `#!c nota < 6.0`.
-
----
+#### Exercício
 
 <!-- TODO: o exercício está errado. Retirar a valização da entrada na biblioteca. -->
 
@@ -478,13 +517,59 @@ Por fim, o professor precisa organizar o **acesso à biblioteca da escola**. As 
 - Podem **retirar livros** as pessoas que estejam cadastradas ou que sejam professoras.
 - Mas ninguém pode retirar livros se tiver **algum livro atrasado**.
 
-Com o que vimos até agora, crie um programa que resolva a retirada de livros antes de continuar. Use as variáveis:
+```c title="biblioteca.c"
+#include <stdio.h>
 
-```c
-bool esta_matriculado = true;
-bool eh_professor = false;
-bool tem_livro_atrasado = false;
+int main(void)
+{
+    bool esta_matriculado = true;
+    bool eh_professor = false;
+    bool tem_livro_atrasado = false;
+
+    // ...
+
+    return 0;
+}
 ```
+
+=== "Teste 1"
+
+    ```c title="Entrada"
+    bool esta_matriculado = true;
+    bool eh_professor = false;
+    bool tem_livro_atrasado = false;
+    ```
+
+    ```console title="Saída"
+    $ ./biblioteca
+    Você pode retirar livros.
+    ```
+
+=== "Teste 2"
+
+    ```c title="Entrada"
+    bool esta_matriculado = true;
+    bool eh_professor = false;
+    bool tem_livro_atrasado = true;
+    ```
+
+    ```console title="Saída"
+    $ ./biblioteca
+    Você não pode retirar livros!
+    ```
+
+=== "Teste 3"
+
+    ```c title="Entrada"
+    bool esta_matriculado = false;
+    bool eh_professor = false;
+    bool tem_livro_atrasado = false;
+    ```
+
+    ```console title="Saída"
+    $ ./biblioteca
+    Você não pode entrar!
+    ```
 
 ??? resposta
 
@@ -504,11 +589,11 @@ bool tem_livro_atrasado = false;
         {
             if ((esta_matriculado || eh_professor) && !tem_livro_atrasado)
             {
-                printf("Você pode retirar livros!\n");
+                printf("Você pode retirar livros.\n");
             }
             else
             {
-                printf("Você não pode retirar livros.\n");
+                printf("Você não pode retirar livros!\n");
             }
         }
         else
@@ -522,16 +607,16 @@ bool tem_livro_atrasado = false;
 
     Teste o programa mudando os valores das três variáveis e confira se o resultado bate com o que você esperava.
 
-À medida que as regras crescem, vale **dar nome** a cada parte, como fizemos com `tem_meia`:
+??? dica "Melhorando a Resposta"
 
-```c
-bool tem_vinculo = esta_matriculado || eh_professor;
-bool pode_retirar = tem_vinculo && !tem_livro_atrasado;
-```
+    À medida que as regras crescem, vale **dar nome** a cada parte, como fizemos com `tem_meia`:
 
-??? resposta
+    ```c
+    bool tem_vinculo = esta_matriculado || eh_professor;
+    bool pode_retirar = tem_vinculo && !tem_livro_atrasado;
+    ```
 
-    ```c hl_lines="10"
+    ```c title="biblioteca.c" hl_lines="10"
     #include <stdio.h>
     #include <stdbool.h>
 
@@ -586,7 +671,7 @@ Com o que vimos até agora, tente resolver o seguinte problema: qual tipo de rou
 
 Crie um programa que declare duas variáveis constantes do tipo `double` chamadas `temp_baixa` e `temp_alta`, que vão determinar as faixas de temperatura que você considera como frias e quentes, no meu caso são 13 °C e 32 °C. Depois, crie outra variável do tipo `double` chamada `temperatura`, que armazenará a temperatura média no dia.
 
-```c
+```c title="temp.c"
 #include <stdio.h>
 
 int main(void)
@@ -601,6 +686,55 @@ int main(void)
     return 0;
 }
 ```
+
+=== "Teste 1"
+
+    ```c title="Entrada" hl_lines="4"
+    const double temp_baixa = 13.0;
+    const double temp_alta = 32.0;
+
+    double temperatura = 25.2;
+    ```
+
+    ```console title="Saída"
+    $ ./temp
+    Hoje o clima está perfeito!
+    Uma camisa já basta.
+    ```
+
+=== "Teste 2"
+
+    ```c title="Entrada" hl_lines="4"
+    const double temp_baixa = 13.0;
+    const double temp_alta = 32.0;
+
+    double temperatura = 10.0;
+    ```
+
+    ```console title="Saída"
+    $ ./temp
+    Hoje vai fazer frio!
+    É melhor levar o casaco e passar hidratante.
+    ```
+
+=== "Teste 3"
+
+    ```c title="Entrada" hl_lines="4"
+    const double temp_baixa = 13.0;
+    const double temp_alta = 32.0;
+
+    double temperatura = 32.0;
+    ```
+
+    ```console title="Saída"
+    $ ./temp
+    Hoje vai fazer muito calor!
+    Use uma regata e se hidrate.
+    ```
+
+??? dica
+
+    Use um `#!c if` dentro de outro para verificar.
 
 ??? resposta
 
@@ -706,7 +840,7 @@ Isso elimina os níveis de indentação adicionais, ficando mais claro em qual *
 
 Note que **depois** de cada verificação que fazemos na variável `temperatura` estamos **limitando** seu valor.
 
-Pense comigo: antes de fazer a **primeira verificação** na linha `#!c if (temperatura >= temp_alta)` o valor de `temperatura` pode ser **qualquer um**: pode ser `#!c -2.0`, `#!c 25.0` ou até algo absurdo como `#!c 1240.0` e `#!c -900.0`; não temos como saber.
+Pense comigo, antes de fazer a **primeira verificação** na linha `#!c if (temperatura >= temp_alta)` o valor de `temperatura` pode ser **qualquer um**: pode ser `#!c -2.0`, `#!c 25.0` ou até algo absurdo como `#!c 1240.0` e `#!c -900.0`; não temos como saber.
 É só depois de verificar se `#!c temperatura >= temp_alta` é que podemos indicar uma nova **faixa de temperatura** da variável `temperatura`. Se a `temperatura` for maior ou igual a `#!c 32.0` sabemos que seu valor vai de `#!c 32.0` (incluindo) para cima (como `#!c 35.0` e `#!c 50.0`), **caso contrário** a `temperatura` com toda certeza é menor que `#!c 32.0`.
 Com isso, ao chegarmos à **segunda verificação** em `#!c else if (temperatura <= temp_baixa)` temos **certeza** de que a `temperatura` é menor que `#!c 32.0`; e de novo, após verificarmos esta condição, podemos definir uma nova faixa de temperatura para a variável `temperatura`.
 
