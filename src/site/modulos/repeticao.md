@@ -3,8 +3,8 @@
 As estruturas de repetição são usadas para **repetir** um bloco de código enquanto uma condição for verdadeira.
 Existem dois tipos de problema que pedem uma repetição:
 
-- **Contagem conhecida**: sabemos quantas vezes repetir. Exemplo: somar os números de 1 a 100, ou mostrar a mensagem `#!c "Olá, Mundo"` 50 vezes.
-- **Contagem desconhecida**: só sabemos **quando parar**. Exemplo: perguntar uma senha até o usuário acertar, ou descobrir em quantos meses uma poupança dobra de valor.
+- **Contagem conhecida**: sabemos quantas vezes repetir. Exemplo: somar os inteiros de 1 a 100.
+- **Contagem desconhecida**: só sabemos **quando parar**. Exemplo: descobrir em quantos meses uma poupança dobra de valor.
 
 Copiar e colar o mesmo código várias vezes não é prático para o primeiro caso, e é impossível no segundo.
 
@@ -29,6 +29,29 @@ flowchart LR
 
 Cada vez que o bloco é executado, falamos que se passou uma **iteração**. Repare que a condição é verificada **antes de cada iteração, inclusive da primeira**. Se ela já começar falsa, o bloco **nunca roda**.
 
+O exemplo a seguir mostra a mensagem `#!c "Olá, Mundo"` dez vezes:
+
+```c title="ola-mundo.c" hl_lines="12"
+#include <stdio.h>
+
+int main(void)
+{
+    const int total = 10;
+    int contador = 1;
+
+    while (contador <= total)
+    {
+        printf("Olá, Mundo!\n");
+
+        contador = contador + 1;
+    }
+
+    return 0;
+}
+```
+
+Pode parecer estranho fazer `#!c contador = contador + 1`, mas lembre-se que o símbolo de atribuição **copia** os valores da direita para esquerda. Dessa forma, a variável `contador` é **incrementada**, isso é, a cada iteração aumenta por `#!c 1`; o `#!c while` faz isso até que a condição `#!c contador <= total` de torne **falsa**, ou seja, quando contador for maior ou igual que `#!c 10` (que no caso é quando `contador` vale `#!c 11`). Como a variável `contador` é aquela que tem a capacidade de **parar** o loop, chamamos ela de **variável de controle**.
+
 ### Um problema de juros
 
 Vamos começar com um problema onde não sabemos quantas repetições são necessárias: uma pessoa quer saber em **quantos meses** sua poupança **duplica de valor**. Essa poupança funciona no regime de **Juros Compostos**.
@@ -50,11 +73,9 @@ Vamos começar com um problema onde não sabemos quantas repetições são neces
 
     No nosso programa, a variável `arrecadado` vai ser o $M$, e atualizá-la a cada mês é exatamente a conta $M_n = M_{n-1} \times (1 + i)$ acima. Ou seja, o código **repete** essa conta, mês a mês, em vez de usar uma fórmula pronta.
 
-O valor inicial da aplicação é de R\$ 1000 e ele rende a uma taxa de 10% ao mês; a meta é o **dobro** do valor inicial. Chamamos essas variáveis de: `valor_inicial`, `taxa` e `meta`, respectivamente. Como elas não vão mudar ao longo do programa, declaramos elas como `#!c const`. Ainda declaramos mais duas variáveis: uma para o valor `arrecadado` e outra para a quantidade de `meses` - que vamos usar mais para frente.
+O valor inicial da aplicação é de R\$ 1000 e ele rende a uma taxa de 10% ao mês; a meta é o **dobro** do valor inicial. Chamamos essas variáveis de: `valor_inicial`, `taxa` e `meta`, respectivamente. Como elas não vão mudar ao longo do programa, declaramos elas como `#!c const`. Ainda declaramos mais duas variáveis, essas que vão mudar: uma para o valor `arrecadado` e outra para a quantidade de `meses` - que vamos usar mais para frente.
 
-<!-- NOTE: Usar esses const pode confundir alguém que está começando? -->
-
-```c
+```c title="juros.c"
 #include <stdio.h>
 
 int main(void)
@@ -74,7 +95,7 @@ int main(void)
 }
 ```
 
-Mas como calculamos a quantidade de meses até a aplicação dobrar? Como vimos na revisão, podemos calcular o valor `arrecadado` de cada mês em relação ao anterior: no mês `#!c 0`, o valor `arrecadado` é o valor inicial da aplicação - por isso fazemos `#!c meses = 0` e `#!c arrecadado = valor_inicial`; para os próximos meses, o valor arrecadado **antigo** é multiplicado pelo fator de aumento (`#!c (1.0 + taxa)`) e armazenado de volta na mesma variável. Em C escrevemos isso assim:
+Como vimos na revisão, podemos calcular o valor `arrecadado` de cada mês em relação ao anterior: no mês `#!c 0`, o valor `arrecadado` é o valor inicial da aplicação - por isso fazemos `#!c meses = 0` e `#!c arrecadado = valor_inicial`; para os próximos meses, o valor arrecadado **antigo** é multiplicado pelo fator de aumento (`#!c (1.0 + taxa)`) e armazenado de volta na mesma variável. Em C escrevemos isso assim:
 
 ```c hl_lines="3"
 // ...
@@ -112,9 +133,7 @@ printf("Mês %d: R$ %.2f\n", meses, arrecadado);
 
 Quantas vezes temos que fazer essas operações? É isso que queremos descobrir! Mas a única coisa que sabemos é a **condição de parada**: o valor `arrecadado` tem que dobrar, portanto, `arrecadado` tem que ser **menor que** o seu dobro - armazenado em `meta`. Lendo de outra forma: **enquanto** `arrecado` for **menor que** `meta`, atualizamos `arrecadado` e a quantidade de meses. Utilizamos o `#!c while` para fazer exatamente isso. Veja o código completo:
 
-<!-- NOTE: Eu falei **como** calcular a quantidade de meses, mas não expliquei o **porque** tomamos essa decisão. Como o `while` nos ajuda a resolver esse problema? Eu tenho que deixar claro sua função. -->
-
-```c hl_lines="14-20"
+```c title="juros.c" hl_lines="14-20"
 #include <stdio.h>
 
 int main(void)
@@ -142,7 +161,7 @@ int main(void)
 
 Essa é a saída do programa:
 
-```console hl_lines="10"
+```console title="Saída" hl_lines="10"
 $ ./main
 Mês 1: R$ 1100.00
 Mês 2: R$ 1210.00
@@ -155,17 +174,17 @@ Mês 8: R$ 2143.59
 Demorou 8 meses para dobrar!
 ```
 
-A tabela a seguir mostra o valor de `arrecadado` antes da iteração, o resultado da condição, o valor atualizado e o mês, respectivamente. Os valores estão arredondados em duas casas decimais.
+A tabela a seguir mostra: o valor de `arrecadado` - a **variável de controle** - antes da iteração, o resultado da condição, o valor atualizado e o mês, respectivamente. Os valores estão arredondados em duas casas decimais.
 
 | Iteração | `arrecadado` (antes) | `#!c arrecadado < meta`? | **`arrecadado` (depois)** | meses |
 | :-: | :-: | :-: | :-: | :-: |
-| 1 | `#!c 1000.0` | Sim, `#!c 1000.0 < 2000.0` | `#!c 1100.0` | 1 |
-| 2 | `#!c 1100.0` | Sim, `#!c 1100.0 < 2000.0` | `#!c 1210.0` | 2 |
-| 3 | `#!c 1210.0` | Sim, `#!c 1210.0 < 2000.0` | `#!c 1331.0` | 3 |
+| 1 | `#!c 1000.00` | Sim, `#!c 1000.00 < 2000.00` | `#!c 1100.00` | 1 |
+| 2 | `#!c 1100.00` | Sim, `#!c 1100.00 < 2000.00` | `#!c 1210.00` | 2 |
+| 3 | `#!c 1210.00` | Sim, `#!c 1210.00 < 2000.00` | `#!c 1331.00` | 3 |
 | ... | ... | ... | ... | ... |
-| 7 | `#!c 1771.56` | Sim, `#!c 1771.56 < 2000.0` | `#!c 1948.72` | 7 |
-| 8 | `#!c 1948.72` | Sim, `#!c 1948.72 < 2000.0` | **`#!c 2143.59`** | 8 |
-| - | `#!c 2143.59` | **Não, `#!c 2143.59 < 2000.0`!** | **fim do loop (nada executado)** | 8 |
+| 7 | `#!c 1771.56` | Sim, `#!c 1771.56 < 2000.00` | `#!c 1948.72` | 7 |
+| 8 | `#!c 1948.72` | Sim, `#!c 1948.72 < 2000.00` | **`#!c 2143.59`** | 8 |
+| - | `#!c 2143.59` | **Não, `#!c 2143.59 < 2000.00`!** | **fim do loop (nada executado)** | 8 |
 
 Na última linha, a condição é falsa e o bloco **não executa**; o programa segue para o `#!c printf` final.
 
@@ -188,7 +207,7 @@ O programa tem duas variáveis que mudam a cada iteração, e que aparecem em qu
 
 Vamos voltar nossa atenção para a solução, mas agora **sem atualizar** `arrecadado`:
 
-```c hl_lines="16"
+```c title="juros" hl_lines="16"
 #include <stdio.h>
 
 int main(void)
@@ -246,24 +265,44 @@ Para evitar esse erro, **toda iteração deve aproximar a condição de se torna
 
 #### Condição frágil
 
-<!-- TODO: Explicar condições frágeis -->
+Mesmo que o valor **se aproxime** da meta a cada iteração, o loop ainda pode não terminar. Volte a taxa para `#!c 0.1` e troque apenas o operador da condição, de `#!c <` para `#!c !=`:
 
 ```c hl_lines="1"
 while (arrecadado != meta)
 {
-    // ...
+    arrecadado = arrecadado * (1.0 + taxa);
+    meses = meses + 1;
+
+    printf("Mês %d: R$ %.2f\n", meses, arrecadado);
 }
 ```
+
+A nova condição parece fazer sentido, porque podemos lê-la como "repita enquanto o valor arrecadado for **diferente** da meta". **Antes de rodar**, volte à tabela de iterações e tente prever em qual mês o programa para.
+
+A resposta é que ele **não para**. Esse é um trecho da saída, que você pode interromper com ++ctrl+c++:
+
+```console
+Mês 7: R$ 1948.72
+Mês 8: R$ 2143.59
+Mês 9: R$ 2357.95
+Mês 10: R$ 2593.74
+```
+
+Do mês 7 para o mês 8, o valor foi de R\$ 1948,72 para R\$ 2143,59, ou seja, ele **pulou** a meta de R\$ 2000. Como `arrecadado` nunca fica exatamente igual a `meta`, a condição `#!c arrecadado != meta` continua verdadeira. Com o `#!c <` isso não acontece, porque a condição fica falsa tanto quando o valor **alcança** a meta quanto quando **passa** dela.
+
+Chamamos de **condição frágil** aquela que só encerra o loop se o valor acertar **exatamente** o ponto de parada.
+
+!!! nota
+
+    O `#!c !=` não é proibido. Ele funciona bem quando o valor não tem como pular o ponto de parada, como em um contador inteiro que avança de 1 em 1. Já o `#!c <` garante que o loop dos juros termina, mas não corrige o arredondamento. Se o valor cair muito perto do limite, ainda pode acontecer uma iteração a mais ou a menos.
 
 ## Praticando o `#!c while`
 
 ### Soma de 1 a 100
 
-<!-- NOTE: Os comentários deixam esse exercício **muito** fácil? -->
-
 Agora resolva o seguinte problema: some os números de 1 a 100 usando o `#!c while`, isso é, calcule $1 + 2 + 3 + \dots + 99 + 100$. Esse problema mostra outra força das estruturas de repetição: repetir um trecho de código **uma quantidade conhecida de vezes**. No modelo a seguir, os comentários `#!c /* ... */` mostram o que precisa ser preenchido:
 
-```c
+```c title="soma.c"
 #include <stdio.h>
 
 int main(void)
@@ -313,7 +352,7 @@ Soma dos números de 1 a 100:
 
     Queremos que o `fim` **também seja somado**, então o `#!c while` deve rodar **enquanto** `contador` for **menor ou igual** a `fim`. Dentro do bloco, somamos o contador ao acumulador e **avançamos o contador** (sem essa atualização teríamos um loop infinito):
 
-    ```c hl_lines="8 10 12 14 16"
+    ```c title="soma.c" hl_lines="8 10 12 14 16"
     #include <stdio.h>
 
     int main(void)
@@ -365,7 +404,7 @@ Volte à solução anterior e troque o `#!c <=` por `#!c <` na condição do `#!
 
 Retomando a solução de [Soma de 1 a 100](#soma-de-1-a-100):
 
-```c linenums="1" hl_lines="10 12 16"
+```c title="soma.c" linenums="1" hl_lines="10 12 16"
 #include <stdio.h>
 
 int main(void)
@@ -393,11 +432,11 @@ int main(void)
 
 Repare que os três elementos de uma repetição por contagem ficaram **espalhados** pelo código:
 
-1. A **inicialização** do contador (`#!c int contador = comeco;`);
-2. A **condição** (`#!c contador <= fim;`) e
-3. A **atualização** (`#!c contador = contador + 1;`).
+1. A **inicialização** do contador - que é a variável de controle: `#!c int contador = comeco`;
+2. A **condição**: `#!c contador <= fim`; e
+3. A **atualização**: `#!c contador = contador + 1`.
 
-Como esse padrão é muito comum, o C oferece a estrutura de repetição `#!c for`, que os coloca **em uma única linha**. Compare o trecho do loop com o `#!c while` e o `#!c for`; perceba como os três elementos da repetição ficam juntos:
+Como esse padrão é muito comum, o C oferece a estrutura de repetição `#!c for`, que é basicamente um `#!c while` com os três elementos **em uma única linha**. Compare o trecho do loop com o `#!c while` e o `#!c for`:
 
 === "Usando o `#!c while`"
 
@@ -429,22 +468,161 @@ Como esse padrão é muito comum, o C oferece a estrutura de repetição `#!c fo
     // ...
     ```
 
-De uma forma mais genérica, o `#!c for` é possui essas partes:
-
-```c title="Modelo"
-for (init; cond; atua)
-{
-    // Roda enquanto cond for verdadeiro
-}
-```
-
-Em _init_ declaramos o contador, em _cond_ colocamos a condição de parada e em _atua_ atualizamos o contador - afim de aproximá-lo a condição de parada. Não separamos essas três partes com o ponto e vírgula (`#!c ;`) por acaso; mais para frente vamos ver o por quê.
-
 ### Nome do contador
 
 Para que o `#!c for` não fique em uma linha muito grande, é comum nomear a variável do contador como **uma única letra** (como `i`, `j` e `k`).
 Normalmente começamos do `i` e vamos até o `k`, dependendo do **nível de indentação** do `#!c for`, como no código a seguir:
 
-<!-- TODO: Lembrar que a separação do `while` e `for` é por conveniência. Expressamos coisas diferentes com cada uma. -->
+```c title="ola-mundo.c"
+#include <stdio.h>
 
-<!-- TODO: Falar sobre loops aninhados. -->
+int main(void)
+{
+    const int total = 10;
+
+    for (int i = 1; i <= total; i = i + 1)
+    {
+        printf("Olá, Mundo!\n");
+    }
+
+    return 0;
+}
+```
+
+Ainda há duas mudanças que são mais comuns para o loop acima: a primeira é começar o contador em `#!c 0` (motivo que ficará claro em [Arrays](./arrays.md)) e, portanto, trocar o `#!c <=` por `#!c <`; a segunda é usar de outra sintaxe para incrementar o `i`, que no caso é assim `#!c i += 1`:
+
+```c title="ola-mundo.c"
+#include <stdio.h>
+
+int main(void)
+{
+    const int total = 10;
+
+    for (int i = 0; i < total; i += 1)
+    {
+        printf("Olá, Mundo!\n");
+    }
+
+    return 0;
+}
+```
+
+Nesse problema, essas mudanças são estéticas, mas são as formas mais usadas.
+
+!!! dica "Simplificando ainda mais"
+
+    Ainda é possível usar `#!c i++` como substituto de `#!c i += 1` e `#!c i = i + 1`. Ao longo do guia usarei o `#!c i += 1` com mais frequência.
+
+## Loops aninhados
+
+<!-- TODO: Será que eu faço um vídeo explicando laços aninhados com um debugger no VS Code? -->
+
+!!! nota "Loops ou Laços?"
+
+    Os _loops_ também são chamados de **laços de repetição**. Eu prefiro o termo _loop_ - já que passa a ideia de algo "cíclico", que "dá voltas", por isso foi usar esse termo ao longo do guia.
+
+Os loops também podem ser colocados dentro de outros. Com isso em mente, implemente um programa que exiba a tabuada do `#!c 1` até `#!c total_tabuadas`, que no exemplo vai de `#!c 1` até `#!c 3`:
+
+```c title="tabuada.c"
+#include <stdio.h>
+
+int main(void)
+{
+    const int total_tabuadas = 3;
+    const int total_linhas = 10;
+
+    for (/* ... */)
+    {
+        /* ... */
+        for (/* ... */)
+        {
+            /* ... */
+        }
+        /* ... */
+    }
+
+    return 0;
+}
+```
+
+Essa é a saída esperada:
+
+```console title="Saída"
+$ ./tabuada
+== Tabuada do 1 ==
+1 * 1 = 1
+1 * 2 = 2
+1 * 3 = 3
+1 * 4 = 4
+1 * 5 = 5
+1 * 6 = 6
+1 * 7 = 7
+1 * 8 = 8
+1 * 9 = 9
+1 * 10 = 10
+
+== Tabuada do 2 ==
+2 * 1 = 2
+2 * 2 = 4
+2 * 3 = 6
+2 * 4 = 8
+2 * 5 = 10
+2 * 6 = 12
+2 * 7 = 14
+2 * 8 = 16
+2 * 9 = 18
+2 * 10 = 20
+
+== Tabuada do 3 ==
+3 * 1 = 3
+3 * 2 = 6
+3 * 3 = 9
+3 * 4 = 12
+3 * 5 = 15
+3 * 6 = 18
+3 * 7 = 21
+3 * 8 = 24
+3 * 9 = 27
+3 * 10 = 30
+```
+
+!!! dica
+
+    Note que a primeira coluna de cada tabuada possui o **mesmo valor**, e apenas a segunda coluna vai alterando de `#!c 1` até `#!c 10`.
+
+??? resposta
+
+    ```c title="tabuada.c"
+    #include <stdio.h>
+
+    int main(void)
+    {
+        const int total_tabuadas = 3;
+        const int total_linhas = 10;
+
+        for (int i = 1; i <= total_tabuadas; i += 1)
+        {
+            printf("== Tabuada do %d ==\n", i);
+
+            for (int j = 1; j <= total_linhas; j += 1)
+            {
+                int produto = i * j; // (1)!
+
+                printf("%d * %d = %d\n", i, j, produto);
+            }
+
+            printf("\n");
+        }
+
+        return 0;
+    }
+    ```
+
+    1. Essa é uma **variável auxilar**: utilizei ela para dar um nome à multiplicação `#!c i * j`, mas você poderia ter colocado direto no `printf` sem problema.
+
+    Na resposta, a variável de controle `i` indica a primeira coluna e a `j` a segunda. Após exibir a mensagem `#!c "== Tabuada do %d ==\n"`, o código entra no segundo `#!c for`; aqui a variável `i` continuará a mesma, enquanto `j` será atualizada dentro do loop - é isso que causa o efeito de "congelamento" da primeira coluna de uma tabuada. Após o `printf` final, `i` é incrementado por `#!c 1` e o loop continua até `total_tabuadas`.
+
+### Erros comuns
+
+
+<!-- TODO: Explicar os loops aninhados a partir desse exercícios e mostrar em subseções: (1) erro ao usar a mesma variável nos dois laços (como colocar `i <= total_linhas` sem querer ou incrementar `i` ao invés de `j`); (2) como a ordem importa, mostrar como trocar as linhas dos for e alterar um pouco o texto faz a tabuada ser exibida na horizontal. -->
