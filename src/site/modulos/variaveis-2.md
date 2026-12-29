@@ -1,3 +1,7 @@
+---
+status: andamento
+---
+
 # Variáveis II
 
 <!-- TODO: Falar sobre:
@@ -54,7 +58,7 @@ No final das contas, dados como fotos, vídeos e até os próprios programas sã
 - Os arquivos de texto, como o `.c` e `.txt`, são **sequências de carácteres**.
 - Cada pixel em uma foto pode ser representado usando diferentes intensidades de vermelho, verde e azul - esse é o padrão chamado RGB. O interessante é que cada uma dessas componentes pode ser representado com **1 byte**; com isso 1 pixel é representado por 3 bytes, com intensidades que variam de 0 a 255. Portanto, uma foto com 1000 pixels pode ser representada como uma sequência de 3000 bytes.
 
-Até os tipos primitivos só são uma sequência de bytes, só que diferente dos exemplos acima, os tamanhos deles são **fixos**. O operador `#!c sizeof`, do inglês "tamanho de", é usado para pegar o tamanho em bytes de um tipo. No código abaixo, imprimimos o tamanho de um `#!c int` com o formatador `%zu`:
+Até os tipos primitivos só são uma sequência de bytes, só que diferente dos exemplos acima, os tamanhos deles são **fixos**; definidos pelo sistema operacional. O operador `#!c sizeof`, do inglês "tamanho de", é usado para pegar o tamanho em bytes de um tipo. No código abaixo, imprimimos o tamanho de um `#!c int` com o formatador `%zu`:
 
 ```c title="tamanho.c"
 #include <stdio.h>
@@ -78,4 +82,19 @@ Tamanho do int: 4 bytes
 
     Em [Memória I](./memoria-1.md), veremos que a linguagem C não define os tamanhos dos tipos, mas sim os **tamanhos mínimos**. Esse mesmo código em um [Arduino Uno](https://docs.arduino.cc/hardware/uno-rev3) irá imprimir 2 bytes, e não 4.
 
-Isso vai nos ajudar a entender
+Também é possível ler o tamanho dos **tipos** das variáveis da seguinte maneira:
+
+```c title="tamanho.c"
+#include <stdio.h>
+
+int main(void)
+{
+    int idade = 10;
+
+    printf("Tamanho de idade (do tipo int): %zu bytes\n", sizeof(idade));
+
+    return 0;
+}
+```
+
+<!-- TODO: Adicionar representação em grade da memória no exemplo a cima. -->

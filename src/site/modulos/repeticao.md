@@ -841,4 +841,4 @@ $ ./tabuada
 
 ## Próximo Módulo
 
-Ainda nos falta ver mais uma estrutura de repetição, que também é muito parecida com o `#!c while`: o `#!c do while`. Em [Leitura](./leitura.md), vamos ver como usar esse tipo de loop para, finalmente, **ler dados dos usuários** - o que tornará nossos programas mais dinâmicos.
+Ainda nos falta ver mais uma estrutura de repetição, que também é muito parecida com o `#!c while`: o `#!c do while`. Em [Leitura](./leitura.md), vamos ver como usar esse tipo de loop para, finalmente, **ler dados dos usuários** - o que tornará nossos programas mais dinâmicos. Mas antes, devemos entender melhor oque **armazenar** valores na **memória do computador** realmente significa.
