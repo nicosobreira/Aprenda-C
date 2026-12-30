@@ -1,4 +1,4 @@
-# Variáveis
+# Variáveis I
 
 <!-- FIX: Introduzir o conceito de blocos de código sem funções. Mostrar o que acontece se declarar duas variáveis com o mesmo nome em escopos diferentes e no mesmo. -->
 
